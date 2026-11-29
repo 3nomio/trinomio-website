@@ -27,7 +27,7 @@ const labs = [
 const origin = [
   {
     title: "Mercado de capitales tradicional",
-    text: "Décadas en el mercado de capitales costarricense. Solo entre 2007 y 2016, nuestro fundador estructuró US$359 millones en financiamientos públicos y privados, en colones y en dólares. Ahí aprendimos lo que un inversionista necesita para comprar un flujo de caja.",
+    text: "Décadas en el mercado de capitales costarricense. Solo entre 2007 y 2016, nuestro fundador estructuró más de US$350 millones en financiamientos públicos y privados, en colones y en dólares. Ahí aprendimos lo que un inversionista necesita para comprar un flujo de caja.",
   },
   {
     title: "La capa de finanzas verdes",
