@@ -27,7 +27,7 @@ const labs = [
 const origin = [
   {
     title: "Mercado de capitales tradicional",
-    text: "Décadas estructurando y colocando financiamientos públicos y privados en Costa Rica, en colones y en dólares. Ahí aprendimos lo que un inversionista necesita para comprar un flujo de caja.",
+    text: "Décadas en el mercado de capitales costarricense. Solo entre 2007 y 2016, nuestro fundador estructuró US$359 millones en financiamientos públicos y privados, en colones y en dólares. Ahí aprendimos lo que un inversionista necesita para comprar un flujo de caja.",
   },
   {
     title: "La capa de finanzas verdes",
@@ -40,9 +40,9 @@ const origin = [
 ] as const;
 
 const notUs = [
-  "Una distribuidora eléctrica",
-  "Una constructora de plantas",
-  "Una empresa de generación",
+  "Una distribuidora eléctrica ni una empresa de generación",
+  "Una asesoría técnica de energía",
+  "Un instalador, integrador o constructor de plantas",
   "Representantes de una tecnología o de un fabricante",
 ] as const;
 
@@ -243,9 +243,11 @@ export default function AboutTrinomioPage() {
               </div>
             </div>
             <p className="accent-callout mt-10 border p-5 text-lg leading-8 text-white">
-              Pocos estructuradores en Costa Rica diseñan la salida al mercado de capitales desde el origen de cada
-              proyecto. Ese es nuestro aporte al sistema: nuevas oportunidades invertibles en la transición
-              energética, con flujos que el mercado puede clasificar, verificar y comparar.
+              Una asesoría de energía recomienda qué instalar; un instalador construye y entrega la obra. Nosotros
+              empezamos por el otro extremo: por lo que el mercado de capitales necesita para financiar. Pocos
+              estructuradores en Costa Rica diseñan esa salida desde el origen de cada proyecto. Ese es nuestro
+              aporte al sistema: nuevas oportunidades invertibles en la transición energética, con flujos que el
+              mercado puede clasificar, verificar y comparar.
             </p>
           </div>
         </section>
