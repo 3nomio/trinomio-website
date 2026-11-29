@@ -24,6 +24,34 @@ const labs = [
   { title: "Transformar", text: "Convertir la medida en empresa. Formamos una Empresa Energética: una empresa energética estructurada para ser financiable." },
 ] as const;
 
+const origin = [
+  {
+    title: "Mercado de capitales tradicional",
+    text: "Décadas estructurando y colocando financiamientos públicos y privados en Costa Rica, en colones y en dólares. Ahí aprendimos lo que un inversionista necesita para comprar un flujo de caja.",
+  },
+  {
+    title: "La capa de finanzas verdes",
+    text: "Hoy el capital pide algo más: activos clasificados frente a la taxonomía nacional, verificados con métodos de grado de certificado y comparables dentro de una cartera.",
+  },
+  {
+    title: "EFI desde el origen",
+    text: "Con distribuidoras eléctricas y con clientes comerciales e industriales, construimos esos activos desde la primera decisión, para que puedan llegar al mercado de capitales.",
+  },
+] as const;
+
+const notUs = [
+  "Una distribuidora eléctrica",
+  "Una constructora de plantas",
+  "Una empresa de generación",
+  "Representantes de una tecnología o de un fabricante",
+] as const;
+
+const us = [
+  "Estructuradores que vienen del mercado de capitales",
+  "Independientes de cualquier tecnología o proveedor",
+  "Constructores de oportunidades invertibles para la transición energética",
+] as const;
+
 const principles = [
   {
     title: "Visión",
@@ -172,6 +200,53 @@ export default function AboutTrinomioPage() {
             </div>
             <FlowDoctrine />
             <DiagramNavigation links={frameworkLinks.doctrine} />
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        <section className="institutional-section relative overflow-hidden bg-trinomio-navy-elevated px-5 py-24 sm:px-8 lg:py-32" id="de-donde-venimos">
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="De dónde venimos"
+              title="Venimos del mercado de capitales. Hoy lo llevamos a las finanzas verdes."
+              description="Trinomio no nació en el sector eléctrico. Nuestro oficio es el del mercado de capitales tradicional: estructurar, evaluar riesgo y retorno, y hacer que un flujo sea financiable. Ese oficio es el punto de partida; las finanzas verdes son la capa que hoy le agregamos."
+            />
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {origin.map((step, index) => (
+                <article
+                  className="flow-card relative overflow-hidden border border-white/12 bg-trinomio-navy-glass p-6 backdrop-blur"
+                  key={step.title}
+                >
+                  <p className="relative text-sm text-trinomio-cyan">0{index + 1}</p>
+                  <h2 className="relative mt-6 text-2xl font-semibold text-white">{step.title}</h2>
+                  <p className="relative mt-4 text-base leading-7 text-[#E2E6E9]/90">{step.text}</p>
+                </article>
+              ))}
+            </div>
+            <div className="mt-10 grid gap-5 md:grid-cols-2">
+              <div className="border border-white/12 p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#E2E6E9]/70">No somos</p>
+                <ul className="mt-4 space-y-3 text-base leading-7 text-[#E2E6E9]/90">
+                  {notUs.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+              <div className="border border-trinomio-green/40 p-6">
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-trinomio-green">Somos</p>
+                <ul className="mt-4 space-y-3 text-base leading-7 text-white">
+                  {us.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+            <p className="accent-callout mt-10 border p-5 text-lg leading-8 text-white">
+              Pocos estructuradores en Costa Rica diseñan la salida al mercado de capitales desde el origen de cada
+              proyecto. Ese es nuestro aporte al sistema: nuevas oportunidades invertibles en la transición
+              energética, con flujos que el mercado puede clasificar, verificar y comparar.
+            </p>
           </div>
         </section>
 
