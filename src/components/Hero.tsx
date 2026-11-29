@@ -24,9 +24,11 @@ export function Hero() {
               <span className="block">en infraestructura bancable.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-[#E2E6E9]/92 sm:text-lg sm:leading-8">
-              Trinomio estructura proyectos de energía distribuida desde
-              potencial técnico hacia flujos gobernados, contractuales y
-              probados por crédito que el capital institucional puede financiar.
+              Trinomio conecta la energía con el capital. Descubrimos el valor
+              que el sistema energético deja escondido, lo separamos y
+              normalizamos dentro de una empresa con fronteras medibles, y lo
+              transferimos a vehículos de inversión que el capital institucional
+              puede financiar.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/es/contacto#escribanos">
@@ -83,9 +85,9 @@ export function Hero() {
         <div className="grid gap-6 pb-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:pb-16">
           <div className="border-l border-trinomio-cyan/40 pl-5">
             <p className="max-w-xl text-base leading-7 text-[#E2E6E9]/86">
-              La energía crea valor físico. La Capa Empresa lo mide, reconoce,
-              contrata, gobierna y convierte en flujo de caja bancable antes de
-              llevarlo a capital.
+              Descubrir en el sistema, separar en el perímetro, transferir en
+              el portafolio. El valor solo se reconoce donde hay una frontera
+              que se puede medir.
             </p>
           </div>
           <div className="diagram-card grid overflow-hidden backdrop-blur md:grid-cols-3">

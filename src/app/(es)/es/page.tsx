@@ -351,8 +351,8 @@ export default function SpanishHome() {
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Sobre Trinomio"
-              title="Un laboratorio que diseña; una vasija que forma."
-              description="Trinomio, a través de 3Labs, es el laboratorio: diseña la arquitectura Energía → Empresa ← Capital y el método. Aureon Nexus es la vasija que opera lo que el laboratorio diseña: forma las Empresas Energéticas, tiene los contratos y lleva los activos a operación."
+              title="Trinomio descubre; la empresa sostiene; Aureon Nexus transfiere."
+              description="Venimos del mercado de capitales, no de la industria energética. Trinomio aporta el capital intelectual —el método EFI, los modelos y la calibración por país— que permite descubrir el valor y fija las reglas para separarlo, sin ser dueño de activos. La empresa estructurada, como SANSES, captura y sostiene ese valor como un flujo medido. Aureon Nexus forma esas empresas, las agrupa en una cartera y las lleva al capital."
             />
           </div>
         </section>
