@@ -1,16 +1,19 @@
 export const spanishNav = [
+  { label: "Inicio", href: "/es" },
   { label: "Transición", href: "/es/transicion" },
-  {
-    label: "Energía → Empresa ← Capital",
-    mobileLabel: "E→E←C",
-    href: "/es/energia-empresa-capital",
-  },
-  { label: "EFI", href: "/es/efi" },
   { label: "3Labs", href: "/es/3labs" },
-  { label: "Glosario", href: "/es/glosario" },
+  { label: "EFI", href: "/es/efi" },
+  { label: "Empresas", href: "/es/energia-empresa-capital" },
   { label: "Insights", href: "/es/insights" },
-  { label: "Sobre Trinomio", href: "/es/sobre-trinomio" },
   { label: "Contacto", href: "/es/contacto" },
+] as const;
+
+// Rutas existentes que salen de la navegación principal pero se conservan.
+export const spanishSecondaryLinks = [
+  { label: "Sobre Trinomio", href: "/es/sobre-trinomio" },
+  { label: "Sector energético", href: "/es/sector-energetico" },
+  { label: "Glosario", href: "/es/glosario" },
+  { label: "Síntesis", href: "/es/sintesis" },
 ] as const;
 
 export type ContextualLink = {
@@ -33,7 +36,7 @@ export const primaryLoopLinks = [
   {
     label: "Explorar EFI",
     href: "/es/efi",
-    meta: "La solución para empresas distribuidoras",
+    meta: "Demostrar y estructurar el valor energético",
   },
   {
     label: "Ver ejecución SANSES",
@@ -46,12 +49,12 @@ export const primaryLoopLinks = [
     meta: "Marco escrito de Energía → Empresa ← Capital",
   },
   {
-    label: "Assess your energy function",
+    label: "Consultar el glosario",
     href: "/es/glosario",
     meta: "Lenguaje para energía, empresa, riesgo y capital",
   },
   {
-    label: "Turn energy surplus into assets",
+    label: "Iniciar una conversación",
     href: "/es/contacto",
     meta: "Rutas para estructurar oportunidad y capital",
   },
@@ -88,7 +91,7 @@ export const frameworkLinks = {
     {
       label: "Explorar EFI",
       href: "/es/efi",
-      meta: "Energy Finance Integration para distribuidoras y cooperativas",
+      meta: "Validar hipótesis: descubrir, separar y transferir valor",
     },
     primaryLoopLinks[1],
     {
@@ -141,7 +144,7 @@ export const audienceLoops = [
   {
     match: "Grandes consumidores energéticos",
     label: "Ver el método 3Labs",
-    href: "/es/3labs#efi",
+    href: "/es/3labs",
   },
 ] as const;
 

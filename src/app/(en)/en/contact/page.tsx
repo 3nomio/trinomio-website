@@ -1,13 +1,14 @@
 import { ButtonLink } from "@/components/ButtonLink";
 import { EnglishMicroNav } from "@/components/EnglishMicroNav";
 import { Footer } from "@/components/Footer";
+import { PersonaRouterV2SectionEN } from "@/components/PersonaRouterV2SectionEN";
 import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Contact Trinomio | International Energy Structuring",
   description:
-    "Contact Trinomio to explore Costa Rica's energy-transition opportunity and bankable long-term energy cash-flow assets.",
+    "Let's talk about preparing your organization for the next opportunities of the energy transition.",
 };
 
 export default function EnglishContactPage() {
@@ -20,15 +21,17 @@ export default function EnglishContactPage() {
       <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.78fr_0.72fr] lg:items-start lg:py-24">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-trinomio-cyan">
-            International inquiry
+            Contact
           </p>
           <h1 className="mt-6 max-w-4xl text-4xl font-semibold leading-tight sm:text-6xl">
-            Contact Trinomio
+            Let&apos;s talk about preparing your organization for the next
+            opportunities of the energy transition.
           </h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-[#E2E6E9]/90">
-            Explore how long-term Costa Rican energy contracts can be structured
-            into bankable cash-flow assets with a pathway toward capital
-            recycling.
+            We talk with companies, utilities and cooperatives, financial
+            institutions, investors and technical, legal and strategic partners
+            who want to anticipate where value is moving, demonstrate it and
+            build enterprises able to capture it.
           </p>
           <p className="mt-6 max-w-3xl text-base leading-7 text-[#E2E6E9]/86">
             Explore Costa Rica&apos;s energy-transition opportunity with
@@ -145,7 +148,7 @@ export default function EnglishContactPage() {
             className="border border-white/12 bg-white/[0.04] px-4 py-3 text-[#E2E6E9] transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan"
             href="/en/costa-rica-opportunity"
           >
-            Costa Rica Opportunity
+            Transition
           </Link>
           <Link
             className="border border-white/12 bg-white/[0.04] px-4 py-3 text-[#E2E6E9] transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan"
@@ -155,6 +158,7 @@ export default function EnglishContactPage() {
           </Link>
         </nav>
       </section>
+      <PersonaRouterV2SectionEN />
     </main>
     <Footer locale="en" />
     </>

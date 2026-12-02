@@ -1,9 +1,34 @@
 import { Logo } from "@/components/Logo";
 import Link from "next/link";
 
+type EnglishNavKey =
+  | "home"
+  | "opportunity"
+  | "3labs"
+  | "efi"
+  | "enterprises"
+  | "insights"
+  | "contact"
+  | "synthesis";
+
 type EnglishMicroNavProps = {
-  active?: "home" | "opportunity" | "efi" | "3labs" | "insights" | "contact" | "synthesis";
+  active?: EnglishNavKey;
 };
+
+// Seven tabs, mirroring the Spanish navigation. "Transition" keeps the
+// existing /en/costa-rica-opportunity URL; Synthesis lives in the footer.
+const englishNav: readonly { key: EnglishNavKey; label: string; href: string }[] = [
+  { key: "home", label: "Home", href: "/en" },
+  { key: "opportunity", label: "Transition", href: "/en/costa-rica-opportunity" },
+  { key: "3labs", label: "3Labs", href: "/en/3labs" },
+  { key: "efi", label: "EFI", href: "/en/efi" },
+  { key: "enterprises", label: "Enterprises", href: "/en/enterprises" },
+  { key: "insights", label: "Insights", href: "/en/insights" },
+  { key: "contact", label: "Contact", href: "/en/contact" },
+];
+
+const linkClass =
+  "border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white";
 
 export function EnglishMicroNav({ active = "home" }: EnglishMicroNavProps) {
   return (
@@ -21,59 +46,17 @@ export function EnglishMicroNav({ active = "home" }: EnglishMicroNavProps) {
           aria-label="English navigation"
           className="flex flex-wrap items-center gap-2 text-sm text-[#E2E6E9]/90"
         >
-          <Link
-            aria-current={active === "home" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en"
-          >
-            Home
-          </Link>
-          <Link
-            aria-current={active === "opportunity" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/costa-rica-opportunity"
-          >
-            Costa Rica Opportunity
-          </Link>
-          <Link
-            aria-current={active === "efi" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/efi"
-          >
-            EFI
-          </Link>
-          <Link
-            aria-current={active === "3labs" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/3labs"
-          >
-            3Labs
-          </Link>
-          <Link
-            aria-current={active === "insights" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/insights"
-          >
-            Insights
-          </Link>
-          <Link
-            aria-current={active === "contact" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/contact"
-          >
-            Contact
-          </Link>
-          <Link
-            aria-current={active === "synthesis" ? "page" : undefined}
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan aria-[current=page]:border-trinomio-cyan/40 aria-[current=page]:bg-white/[0.075] aria-[current=page]:text-white"
-            href="/en/synthesis"
-          >
-            Synthesis
-          </Link>
-          <Link
-            className="border border-white/10 bg-white/[0.035] px-3 py-2 transition hover:border-trinomio-cyan/45 hover:text-trinomio-cyan"
-            href="/es"
-          >
+          {englishNav.map((item) => (
+            <Link
+              aria-current={active === item.key ? "page" : undefined}
+              className={linkClass}
+              href={item.href}
+              key={item.href}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link className={linkClass} href="/es" hrefLang="es" lang="es">
             Español
           </Link>
         </nav>

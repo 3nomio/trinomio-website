@@ -1,4 +1,5 @@
 import { Logo } from "@/components/Logo";
+import { spanishSecondaryLinks } from "@/lib/navigation";
 import Link from "next/link";
 
 type FooterProps = {
@@ -26,12 +27,29 @@ export function Footer({ locale = "es" }: FooterProps) {
             <span className="text-trinomio-cyan">←</span>{" "}
             Capital
           </p>
-          <Link
-            className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E2E6E9]/68 transition hover:text-trinomio-cyan-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan"
-            href={isEnglish ? "/en/synthesis" : "/es/sintesis"}
-          >
-            {isEnglish ? "Synthesis" : "Síntesis"}
-          </Link>
+          {isEnglish ? (
+            <Link
+              className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E2E6E9]/68 transition hover:text-trinomio-cyan-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan"
+              href="/en/synthesis"
+            >
+              Synthesis
+            </Link>
+          ) : (
+            <nav
+              aria-label="Más sobre Trinomio"
+              className="flex flex-wrap gap-x-5 gap-y-2 sm:justify-end"
+            >
+              {spanishSecondaryLinks.map((link) => (
+                <Link
+                  className="text-xs font-semibold uppercase tracking-[0.18em] text-[#E2E6E9]/68 transition hover:text-trinomio-cyan-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan"
+                  href={link.href}
+                  key={link.href}
+                >
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+          )}
         </div>
       </div>
     </footer>

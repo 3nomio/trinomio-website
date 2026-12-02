@@ -11,6 +11,7 @@ import { ProjectContinuitySection } from "@/components/ProjectContinuitySection"
 import { ScrollNavigation } from "@/components/ScrollNavigation";
 import { SectionHeading } from "@/components/SectionHeading";
 import { TerritorialTransitionCard } from "@/components/TerritorialTransitionCard";
+import { ValueLoopDiagram } from "@/components/ValueLoopDiagram";
 import { getGlossaryHref, getGlossaryTermByLabel } from "@/lib/glossary";
 import { frameworkLinks, primaryLoopLinks, spanishNav } from "@/lib/navigation";
 import type { Metadata } from "next";
@@ -38,9 +39,9 @@ const valueThread = [
 ] as const;
 
 export const metadata: Metadata = {
-  title: "Energía → Empresa ← Capital | Trinomio",
+  title: "Empresas — Incubación de Empresas Energéticas | Trinomio",
   description:
-    "Trinomio convierte oportunidades energéticas greenfield en activos brownfield bancables mediante la Empresa Energética, Project Finance y mercados de capital.",
+    "Trinomio incuba Empresas Energéticas: empresas energéticas estructuradas para ser financiables, capaces de capturar y renovar el valor de la transición a lo largo del tiempo.",
 };
 
 const valueArchitectureLayers = [
@@ -74,18 +75,54 @@ const valueArchitectureLayers = [
   },
 ] as const;
 
-const labs = [
+const firmLayers = [
   {
-    title: "Sentir",
-    text: "lee lo que todavía no tiene precio.",
+    label: "Capa Activo · SPV",
+    title: "Protege y organiza un activo.",
+    points: [
+      "Un activo, un contrato, un apalancamiento definido.",
+      "Su rigidez es útil para la disciplina de deuda.",
+      "No está diseñado para moverse cuando la oportunidad se mueve.",
+    ],
   },
   {
-    title: "Dimensionar",
-    text: "le da medida a lo que se sintió.",
+    label: "Capa Empresa · EE",
+    title: "Organiza capacidades para capturar sucesivas oportunidades.",
+    points: [
+      "Reúne activos, contratos, datos, reservas, conocimiento y relaciones.",
+      "Gobierno y medición que el capital puede evaluar.",
+      "Capacidades dinámicas para reconfigurarse a tiempo.",
+    ],
+  },
+] as const;
+
+const renewalCycle = [
+  { title: "Capturar", text: "Realizar el valor de la oportunidad vigente con disciplina operativa." },
+  { title: "Medir", text: "Seguir el diferencial entre rentabilidad y costo de capital." },
+  { title: "Preparar", text: "Validar la siguiente oportunidad en 3Labs y EFI mientras la actual aún crea valor." },
+  { title: "Reconfigurar", text: "Usar reservas, conocimiento, relaciones y opciones tecnológicas para renovar la empresa." },
+] as const;
+
+const roles = [
+  {
+    name: "Trinomio · 3Labs",
+    role: "Descubre",
+    text: "Laboratorio de conocimiento, incubación y estructuración. Aporta el capital intelectual —el método EFI, los modelos y la calibración por país— sin ser dueño de activos.",
   },
   {
-    title: "Transformar",
-    text: "convierte la medida en empresa.",
+    name: "Aureon Nexus",
+    role: "Transfiere · Plataforma empresarial (HoldCo)",
+    text: "Forma las Empresas Energéticas, las agrupa en una cartera y las lleva al capital.",
+  },
+  {
+    name: "SANSES",
+    role: "Sostiene · Caso de aplicación en desarrollo",
+    text: "Primer caso de aplicación del marco. Contrato de compra de energía firmado, en proceso hacia su fecha de operación comercial (COD). Informamos cada etapa cuando se verifica.",
+  },
+  {
+    name: "FICR",
+    role: "Vehículo potencial de capital institucional",
+    text: "Un vehículo, no el origen del valor: el valor se crea antes, en la empresa. Lo administra una SAFI y su comité de inversión decide; Aureon Nexus puede actuar como gestor especializado, según corresponda.",
   },
 ] as const;
 
@@ -183,22 +220,121 @@ export default function EnergyFirmCapitalPage() {
               priority
             />
             <p className="text-sm font-semibold uppercase tracking-[0.24em] text-trinomio-green">
-              Energía → Empresa ← Capital
+              Empresas · Energía → Empresa ← Capital
             </p>
             <h1 className="mt-10 max-w-6xl text-[clamp(2.5rem,10.8vw,3.25rem)] font-semibold leading-[1.04] sm:text-7xl sm:leading-[1.02] lg:text-8xl">
-              De oportunidad greenfield a activo energético bancable
+              Incubamos empresas para capturar el valor de hoy y del futuro.
             </h1>
             <p className="mt-8 max-w-4xl text-xl leading-8 text-[#E2E6E9]/92">
-              Trinomio convierte excedente energético en activos bancables:
-              identifica funciones energéticas con excedente operativo y las
-              estructura como EE / SPV, Project Finance, FICR y plataformas de
-              capital.
+              La Empresa Energética (EE) es una empresa energética
+              estructurada para ser financiable. No es solo un proyecto: reúne
+              activos, contratos, datos, reservas, conocimiento, relaciones y
+              capacidades dinámicas para aprovechar sucesivas oportunidades.
             </p>
             <p className="mt-7 max-w-4xl text-lg leading-8 text-[#E2E6E9]/90">
               La transición energética no se financia únicamente con activos ni
               con kWh. Se financia cuando la Capa Empresa traduce funciones
               energéticas y disciplina de capital en contratos, gobierno,
               información, Project Finance y vehículos de mercado.
+            </p>
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        <section
+          className="institutional-section relative scroll-mt-24 overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
+          id="capa-empresa"
+        >
+          <div className="orbital-field absolute -right-28 top-16 size-80 rounded-full opacity-18" />
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="Activo y empresa"
+              title="El SPV protege un activo. La empresa captura sucesivas oportunidades."
+              description="Ambos son necesarios. El vehículo de proyecto aporta disciplina de crédito; la capa empresa aporta la capacidad de adaptarse cuando el valor se mueve."
+            />
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              {firmLayers.map((item, index) => (
+                <article
+                  className={`flow-card border p-6 ${index === 1 ? "border-trinomio-cyan/35 bg-white/[0.06]" : "border-white/12 bg-white/[0.035]"}`}
+                  key={item.label}
+                >
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
+                    {item.label}
+                  </p>
+                  <h3 className="mt-4 text-2xl font-semibold leading-tight text-white">
+                    {item.title}
+                  </h3>
+                  <ul className="mt-5 grid gap-2">
+                    {item.points.map((point) => (
+                      <li className="text-sm leading-6 text-[#E2E6E9]/88" key={point}>
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        <section
+          className="institutional-section relative scroll-mt-24 overflow-hidden bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
+          id="renovacion"
+        >
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="Ciclo de renovación"
+              title="Renovar antes de que la rentabilidad converja al costo de capital."
+              description="Toda ventaja se erosiona: la competencia y la madurez de los activos acercan la rentabilidad al costo de capital. Una empresa adaptativa prepara la siguiente oportunidad mientras la actual todavía crea valor."
+            />
+            <ol className="mt-12 grid gap-4 md:grid-cols-4">
+              {renewalCycle.map((step, index) => (
+                <li className="context-node border p-5" key={step.title}>
+                  <span className="text-sm text-trinomio-cyan">0{index + 1}</span>
+                  <h3 className="mt-3 text-lg font-semibold text-white">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{step.text}</p>
+                </li>
+              ))}
+            </ol>
+            <p className="accent-callout mt-8 border p-5 text-sm leading-6 text-[#E2E6E9]/90">
+              No prometemos crecimiento automático. La empresa se renueva
+              cuando existen oportunidades justificadas, y cada decisión se mide
+              por su valor incremental y con disciplina de capital.
+            </p>
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        <section
+          className="institutional-section relative scroll-mt-24 overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
+          id="roles"
+        >
+          <div className="orbital-field absolute -left-24 top-20 size-96 rounded-full opacity-18" />
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="Roles"
+              title="Quién hace qué."
+              description="Trinomio descubre; la empresa sostiene; Aureon Nexus transfiere. Cada actor tiene un rol distinto, y lo declaramos de forma abierta."
+            />
+            <ul className="mt-12 grid gap-4 md:grid-cols-2">
+              {roles.map((item) => (
+                <li className="diagram-card p-6" key={item.name}>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">
+                    {item.role}
+                  </p>
+                  <h3 className="mt-3 text-xl font-semibold text-white">{item.name}</h3>
+                  <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-6 max-w-4xl text-sm leading-6 text-[#E2E6E9]/72">
+              Ni Trinomio ni Aureon Nexus administran fondos ni actúan como
+              fiduciarios. Este contenido no constituye una oferta ni una
+              solicitud de inversión.
             </p>
           </div>
         </section>
@@ -389,29 +525,14 @@ export default function EnergyFirmCapitalPage() {
         <OrbitalDivider />
 
         <section className="institutional-section relative overflow-hidden bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32">
-          <div className="animated-flow-line absolute left-0 right-0 top-1/2" />
           <div className="orbital-field absolute right-[-10rem] top-16 size-96 rounded-full opacity-22" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="Conexión con 3Labs"
-              title="Sentir, Dimensionar y Transformar convierten doctrina en capacidad operativa."
+              eyebrow="3Labs · EFI · Empresas"
+              title="Anticipar, demostrar y capturar forman un mismo ciclo."
+              description="3Labs anticipa hacia dónde se mueve el valor; EFI lo demuestra y lo estructura; la empresa lo captura, y sus resultados vuelven al laboratorio."
             />
-            <div className="mt-12 grid gap-5 lg:grid-cols-3">
-              {labs.map((lab, index) => (
-                <article
-                  className="flow-card border border-white/12 bg-white/[0.045] p-6"
-                  key={lab.title}
-                >
-                  <p className="text-sm text-trinomio-cyan">0{index + 1}</p>
-                  <h2 className="mt-8 text-3xl font-semibold text-white">
-                    {lab.title}
-                  </h2>
-                  <p className="mt-4 text-lg leading-7 text-[#E2E6E9]/90">
-                    {lab.text}
-                  </p>
-                </article>
-              ))}
-            </div>
+            <ValueLoopDiagram />
             <DiagramNavigation links={frameworkLinks.labs} />
           </div>
         </section>

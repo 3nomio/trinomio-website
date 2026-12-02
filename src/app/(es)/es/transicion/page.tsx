@@ -43,14 +43,6 @@ const macroForces = [
   "rebalanceo institucional",
 ];
 
-const efiSignals = [
-  "activo medible",
-  "contrato exigible",
-  "gobierno operativo",
-  "flujo trazable",
-  "capital suscribible",
-];
-
 const transitionSequence = [
   "función energética",
   "excedente operativo",
@@ -412,73 +404,36 @@ export default function TransitionPage() {
 
         <OrbitalDivider />
 
-        <section className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32">
+        <section
+          className="institutional-section relative scroll-mt-24 overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
+          id="del-contexto-al-metodo"
+        >
           <div className="adaptive-grid absolute inset-0 opacity-45" />
-          <div className="orbital-field absolute right-[-10rem] top-16 size-96 rounded-full opacity-20" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="Umbral de financiabilidad"
-              title="La oportunidad cruza el umbral cuando puede producir flujo gobernado."
-              description="El índice EFI, el indicador central de la solución EFI, identifica si una función energética crea excedente operativo. La oportunidad se vuelve financiable solo cuando ese excedente puede sostener contratos, trazabilidad y disciplina de capital."
+              eyebrow="Del contexto al método"
+              title="Costa Rica es el entorno de aplicación. Centroamérica, el horizonte de calibración."
+              description="Una oportunidad no es todavía un hecho confirmado. El método de Trinomio distingue lo que ya rige de lo que se discute, y pone cada hipótesis a prueba antes de estructurarla. Cada país requiere su propia calibración; Centroamérica es un horizonte, no una expansión consumada."
             />
-            <div className="accent-callout mt-10 border border-trinomio-cyan/30 bg-white/[0.04] p-6 backdrop-blur">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-trinomio-cyan">
-                Índice EFI = MEV / LCOE
-              </p>
-              <div className="mt-5 grid gap-6 md:grid-cols-3">
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-trinomio-green">
-                    MEV
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/88">
-                    Valor de Energía Marginal: el valor económico que una
-                    función energética libera al sistema en un momento y
-                    ubicación específicos — tarifa evitada, reducción de punta,
-                    capacidad, flexibilidad.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-trinomio-green">
-                    LCOE
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/88">
-                    Costo Nivelado de Energía: el costo de entregar esa función
-                    durante su vida útil. Cae estructuralmente conforme maduran
-                    solar y BESS.
-                  </p>
-                </div>
-                <div>
-                  <p className="text-sm font-semibold uppercase tracking-[0.14em] text-trinomio-green">
-                    EFI &gt; 1
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/88">
-                    Cuando MEV supera LCOE existe excedente operativo. Ese
-                    excedente es la base sobre la que la Capa Empresa construye
-                    contratos, gobierno y disciplina de capital.
-                  </p>
-                </div>
-              </div>
-            </div>
-            <div className="diagram-stage relative mt-14 overflow-hidden p-5 sm:p-8">
-              <div className="conversion-rail absolute left-[8%] right-[8%] top-1/2 hidden md:block" />
-              <div className="relative grid gap-4 lg:grid-cols-5">
-              {efiSignals.map((signal, index) => (
-                <div
-                  className="diagram-card relative min-h-52 overflow-hidden p-5 backdrop-blur"
-                  key={signal}
+            <div className="mt-12 grid gap-4 md:grid-cols-3">
+              {[
+                { name: "3Labs", text: "Anticipa hacia dónde se mueve el valor.", href: "/es/3labs" },
+                { name: "EFI", text: "Demuestra y estructura ese valor.", href: "/es/efi" },
+                { name: "Empresas", text: "Lo capturan y lo renuevan a lo largo del tiempo.", href: "/es/energia-empresa-capital" },
+              ].map((item) => (
+                <Link
+                  className="diagram-card group p-5 transition hover:-translate-y-0.5 hover:border-trinomio-cyan/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan"
+                  href={item.href}
+                  key={item.name}
                 >
-                  <div className="orbital-field absolute -right-14 -top-14 size-32 rounded-full opacity-20" />
-                  <p className="relative text-sm text-trinomio-cyan">
-                    0{index + 1}
-                  </p>
-                  <GlossaryTermLink className="relative mt-5 block text-sm font-semibold uppercase tracking-[0.12em] text-[#E2E6E9]/95">
-                    {signal}
-                  </GlossaryTermLink>
-                </div>
+                  <p className="text-2xl font-semibold text-white">{item.name}</p>
+                  <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
+                  <span className="mt-5 block text-sm font-semibold text-trinomio-cyan group-hover:text-white">
+                    Ver -&gt;
+                  </span>
+                </Link>
               ))}
-              </div>
             </div>
-            <DiagramNavigation links={frameworkLinks.labs} />
           </div>
         </section>
 

@@ -2,12 +2,13 @@ import { EnglishMicroNav } from "@/components/EnglishMicroNav";
 import { Footer } from "@/components/Footer";
 import { ScrollNavigation } from "@/components/ScrollNavigation";
 import { ThreeLabsMethod } from "@/components/ThreeLabsMethod";
+import { ValueForces } from "@/components/ValueForces";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "3Labs | Trinomio",
+  title: "3Labs — Sector foresight | Trinomio",
   description:
-    "3Labs is the laboratory where Trinomio reads the opportunities of the energy transition, gives them measure and turns them into firms that capital can finance.",
+    "3Labs anticipates where value is moving: geopolitics, technology, regulation and climate, read through Sense, Size and Transform.",
 };
 
 export default function EnglishThreeLabsPage() {
@@ -21,7 +22,7 @@ export default function EnglishThreeLabsPage() {
           menuHref="/en"
           menuLabel="← Home"
         />
-        <ThreeLabsMethod locale="en" />
+        <ThreeLabsMethod afterHero={<ValueForces locale="en" />} locale="en" />
       </main>
       <Footer locale="en" />
     </>

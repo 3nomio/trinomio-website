@@ -1,3 +1,4 @@
+import { EfiFramework } from "@/components/EfiFramework";
 import { EfiSolution } from "@/components/EfiSolution";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
@@ -8,7 +9,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "EFI — Energy Finance Integration | Trinomio",
   description:
-    "EFI une la física de las plantas de una empresa eléctrica con los libros de la empresa: qué activos pagan su costo, cuánto puede crecer sin deuda nueva y cuánto vale adaptarse.",
+    "EFI — Energy Finance Integration transforma oportunidades energéticas en activos y carteras evaluables, comparables y estructurables para el capital: descubrir, separar y normalizar, estructurar y transferir.",
 };
 
 export default function SpanishEfiPage() {
@@ -17,7 +18,8 @@ export default function SpanishEfiPage() {
       <Header navItems={spanishNav} />
       <main>
         <ScrollNavigation indexLabel="↑ Subir" menuHref="/es" menuLabel="← Volver" />
-        <EfiSolution locale="es" />
+        <EfiFramework />
+        <EfiSolution locale="es" variant="application" />
       </main>
       <Footer />
     </>

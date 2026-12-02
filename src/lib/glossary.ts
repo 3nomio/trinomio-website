@@ -360,9 +360,9 @@ export const glossaryTerms = [
     slug: "efi",
     category: "Marcos Trinomio",
     definition:
-      "Energy Finance Integration: la solución de Trinomio para empresas distribuidoras y cooperativas que une la física de sus plantas con los libros de la empresa. Su indicador central es el índice EFI = MEV / LCOE, que compara el valor económico marginal de una función energética con su costo nivelado de entrega.",
+      "Energy Finance Integration: el marco de Trinomio que transforma oportunidades energéticas en activos y carteras evaluables, comparables y estructurables para el capital, en tres dimensiones: D1 Descubrir (sistema), D2 Evaluar, separar y normalizar (perímetro) y D3 Estructurar y transferir (portafolio). Es un marco de integración, no un índice.",
     trinomioLens:
-      "Un índice EFI mayor que 1 indica excedente operativo. La creación de valor financiable comienza cuando ese excedente puede satisfacer WACC, DSCR, tenor, apetito de riesgo y bancabilidad.",
+      "El índice EFI = MEV / LCOE es un diagnóstico: un valor mayor que 1 indica que puede existir valor capturable. La decisión corresponde al valor presente neto incremental del portafolio, ajustado por riesgo.",
   },
   {
     term: "LCOE",

@@ -265,20 +265,20 @@ const content: Record<EfiLocale, EfiContent> = {
     },
     how: {
       eyebrow: "How it works",
-      title: "Sense. Size. Transform.",
+      title: "How the engine works.",
       intro:
         "EFI lets us put what we think we know to the test. We turn assumptions about energy, regulation and capital into scenarios that can be evaluated, to understand when an opportunity creates value, who can capture it, what conditions it needs to last and how it can be financed. Every evaluation and every observed result strengthens the next investment decision.",
       steps: [
         {
-          title: "Sense",
+          title: "Read",
           text: "We read your last five years of financial statements and operating data, plant by plant, to discover where and when value lies.",
         },
         {
-          title: "Size",
+          title: "Simulate and value",
           text: "The engine simulates your fleet hour by hour, values each plant, projects ten years of cash under climate, technology and regulatory scenarios, and separates the value each investment creates as an asset.",
         },
         {
-          title: "Transform",
+          title: "Rebalance and finance",
           text: "We turn the results into a rebalancing plan and transfer each asset to the capital best placed to finance it.",
         },
       ],
@@ -333,17 +333,17 @@ const content: Record<EfiLocale, EfiContent> = {
       waterline: "Below the surface",
       tip: [
         {
-          label: "Sense",
+          label: "D1 · Discover",
           title: "Discover where value lies",
           text: "We find where and when an asset creates real value, and check that the value holds at the real price of energy.",
         },
         {
-          label: "Size",
+          label: "D2 · Separate",
           title: "Separate it as an asset",
           text: "We isolate that value from day-to-day operations and package it in a standard format a bank can read.",
         },
         {
-          label: "Transform",
+          label: "D3 · Transfer",
           title: "Transfer it to capital",
           text: "We hand it to whoever is best placed to hold it: first a bank, later bond or fund investors.",
         },
@@ -588,20 +588,20 @@ const content: Record<EfiLocale, EfiContent> = {
     },
     how: {
       eyebrow: "Cómo funciona",
-      title: "Sentir. Dimensionar. Transformar.",
+      title: "Cómo funciona el motor.",
       intro:
         "EFI permite poner a prueba lo que creemos saber. Convertimos supuestos sobre energía, regulación y capital en escenarios evaluables para comprender cuándo una oportunidad crea valor, quién puede capturarlo, qué condiciones necesita para sostenerse y cómo puede financiarse. Cada evaluación y cada resultado observado fortalecen la siguiente decisión de inversión.",
       steps: [
         {
-          title: "Sentir",
+          title: "Leer",
           text: "Leemos sus últimos cinco años de estados financieros y datos operativos, planta por planta, para descubrir dónde y cuándo hay valor.",
         },
         {
-          title: "Dimensionar",
+          title: "Simular y valorar",
           text: "El motor simula su parque hora por hora, valora cada planta, proyecta diez años de caja bajo escenarios climáticos, tecnológicos y regulatorios y separa el valor de cada inversión como un activo.",
         },
         {
-          title: "Transformar",
+          title: "Rebalancear y financiar",
           text: "Convertimos los resultados en un plan de rebalanceo y transferimos cada activo al capital que mejor puede financiarlo.",
         },
       ],
@@ -656,17 +656,17 @@ const content: Record<EfiLocale, EfiContent> = {
       waterline: "Bajo la superficie",
       tip: [
         {
-          label: "Sentir",
+          label: "D1 · Descubrir",
           title: "Descubrir dónde hay valor",
           text: "Encontramos dónde y cuándo un activo crea valor real, y comprobamos que ese valor resiste el precio real de la energía.",
         },
         {
-          label: "Dimensionar",
+          label: "D2 · Separar",
           title: "Separarlo como un activo",
           text: "Aislamos ese valor de la operación diaria y lo empaquetamos en un formato estándar que un banco puede leer.",
         },
         {
-          label: "Transformar",
+          label: "D3 · Transferir",
           title: "Transferirlo al capital",
           text: "Lo entregamos a quien mejor puede mantenerlo: primero un banco; después, inversionistas de bonos o de fondos.",
         },
@@ -860,8 +860,44 @@ function IcebergSection({ labels }: { labels: IcebergLabels }) {
   );
 }
 
-export function EfiSolution({ locale }: { locale: EfiLocale }) {
+type EfiSolutionProps = {
+  locale: EfiLocale;
+  /**
+   * "standalone" renders the page hero (h1, logo). "application" renders the
+   * same content as a section placed after the EFI framework on /es/efi.
+   */
+  variant?: "standalone" | "application";
+};
+
+export function EfiSolution({ locale, variant = "standalone" }: EfiSolutionProps) {
   const t = content[locale];
+
+  if (variant === "application") {
+    return (
+      <>
+        <OrbitalDivider />
+        <section
+          className="institutional-section scroll-mt-24 bg-trinomio-navy-elevated px-5 py-24 sm:px-8 lg:py-32"
+          id="aplicacion"
+        >
+          <div className="mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow={locale === "es" ? "EFI aplicado · Empresas distribuidoras y cooperativas" : "EFI applied · Utilities and cooperatives"}
+              title={t.hero.title}
+              description={t.hero.subhead}
+            />
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <ButtonLink href="#start">{t.hero.primary}</ButtonLink>
+              <ButtonLink href="#how-it-works" variant="secondary">
+                {t.hero.secondary}
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+        <EfiSolutionBody t={t} />
+      </>
+    );
+  }
 
   return (
     <>
@@ -891,6 +927,14 @@ export function EfiSolution({ locale }: { locale: EfiLocale }) {
         </div>
       </section>
 
+      <EfiSolutionBody t={t} />
+    </>
+  );
+}
+
+function EfiSolutionBody({ t }: { t: EfiContent }) {
+  return (
+    <>
       <OrbitalDivider />
 
       {/* 2. The track */}
