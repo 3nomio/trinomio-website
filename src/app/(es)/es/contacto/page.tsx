@@ -15,7 +15,7 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Contacto | Trinomio",
   description:
-    "Rutas de conversación institucional con Trinomio para convertir oportunidades energéticas en activos bancables.",
+    "Conversemos sobre cómo preparar su organización para las próximas oportunidades de la transición energética.",
 };
 
 const contactRoutes = [
@@ -67,14 +67,14 @@ export default function ContactPage() {
               Contacto
             </p>
             <h1 className="mt-10 max-w-6xl text-[clamp(2.5rem,10.8vw,3.25rem)] font-semibold leading-[1.04] sm:text-7xl sm:leading-[1.02] lg:text-8xl">
-              Convirtamos presión energética en activos bancables
+              Conversemos sobre cómo preparar su organización para las
+              próximas oportunidades de la transición energética.
             </h1>
             <p className="mt-8 max-w-4xl text-lg leading-8 text-[#E2E6E9]/90">
-              Trinomio conversa con cooperativas eléctricas, gestores regulados,
-              bancos, inversionistas, empresas y aliados estratégicos que buscan
-              estructurar tierra, carga, Solar-UPS, small hydro, BESS, DERs,
-              eficiencia o energía excedente mediante Capa Empresa, Project
-              Finance, vehículos regulados de inversión y flujos bancables.
+              Conversamos con empresas, distribuidoras y cooperativas,
+              instituciones financieras, inversionistas y aliados técnicos,
+              legales y estratégicos que quieren anticipar hacia dónde se mueve
+              el valor, demostrarlo y construir empresas capaces de capturarlo.
             </p>
           </div>
         </section>

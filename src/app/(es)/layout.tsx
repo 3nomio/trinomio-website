@@ -4,7 +4,7 @@ import "../globals.css";
 export const metadata: Metadata = {
   title: "Trinomio | Energía → Empresa ← Capital",
   description:
-    "Trinomio convierte excedente energético en activos bancables mediante la Capa Empresa entre funciones energéticas y disciplina de capital.",
+    "El valor se mueve. Trinomio anticipa las fuerzas que transforman la economía, demuestra y estructura el valor energético e incuba empresas capaces de capturarlo.",
 };
 
 export default function SpanishRootLayout({

@@ -1,31 +1,35 @@
+import { ButtonLink } from "@/components/ButtonLink";
 import { Footer } from "@/components/Footer";
-import { FlowDoctrine } from "@/components/FlowDoctrine";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { HomepagePathway } from "@/components/HomepagePathway";
 import { InstitutionalTraction } from "@/components/InstitutionalTraction";
-import { EcosystemArchitectureMap } from "@/components/EcosystemArchitectureMap";
 import { OrbitalDivider } from "@/components/OrbitalDivider";
-import { PillarCard } from "@/components/PillarCard";
-import { ProjectContinuitySection } from "@/components/ProjectContinuitySection";
 import { SectionHeading } from "@/components/SectionHeading";
-import { AudienceSection } from "@/components/AudienceSection";
-import { ButtonLink } from "@/components/ButtonLink";
-import { CollaborationAreas } from "@/components/CollaborationAreas";
-import { TerritorialTransitionCard } from "@/components/TerritorialTransitionCard";
-import { threeLabsCopy } from "@/components/ThreeLabsMethod";
-import { labs, pillars } from "@/lib/content";
-import { DiagramNavigation, RelatedFrameworks } from "@/components/ContextualNavigation";
+import { ValueLoopDiagram } from "@/components/ValueLoopDiagram";
+import { capabilities, interlocutors } from "@/lib/content";
 import { getSpanishInsights } from "@/lib/insights";
-import { frameworkLinks, primaryLoopLinks, spanishNav } from "@/lib/navigation";
+import { spanishNav } from "@/lib/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Trinomio | Energía → Empresa ← Capital",
   description:
-    "Trinomio convierte potencial energético estratégico en activos bancables mediante Energía → Empresa ← Capital, estructura contractual y disciplina de capital.",
+    "El valor se mueve. Trinomio anticipa las fuerzas que transforman la economía, descubre dónde emerge el valor energético y estructura empresas capaces de capturarlo, facilitando su acceso al capital sostenible.",
 };
+
+const firmContrast = [
+  {
+    label: "Activo individual",
+    title: "Protege y organiza un activo.",
+    text: "El vehículo de proyecto (SPV) ordena un activo, un contrato y su deuda. Esa rigidez es útil para la disciplina de crédito, pero no se adapta cuando la oportunidad se mueve.",
+  },
+  {
+    label: "Empresa adaptativa",
+    title: "Reúne capacidades para capturar sucesivas oportunidades.",
+    text: "La Empresa Energética reúne activos, contratos, datos, reservas, conocimiento y relaciones. Puede reconfigurarse antes de que la ventaja vigente se agote, siempre que cada decisión cree valor incremental.",
+  },
+] as const;
 
 export default function SpanishHome() {
   const recentInsights = getSpanishInsights().slice(0, 3);
@@ -34,268 +38,155 @@ export default function SpanishHome() {
     <>
       <Header navItems={spanishNav} />
       <main>
-        <div id="transicion">
-          <Hero />
-        </div>
+        {/* 1. Tesis y propuesta de valor */}
+        <Hero />
 
+        {/* 2. Contexto breve */}
         <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-          id="labs"
+          className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-28"
+          id="contexto"
         >
-          <div className="orbital-field absolute right-[-10rem] top-16 size-96 rounded-full opacity-24" />
+          <div className="orbital-field absolute -right-28 top-16 size-80 rounded-full opacity-18" />
+          <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1fr_0.8fr] lg:items-end">
+            <SectionHeading
+              eyebrow="Transición"
+              title="La transición no es un destino fijo. Es un movimiento continuo del valor."
+              description="Tecnología, geopolítica, regulación y clima cambian las condiciones bajo las cuales se crea valor. Lo que hoy es rentable puede dejar de serlo, y nuevas oportunidades aparecen antes de tener precio. Las empresas deben poder adaptarse para capturarlas."
+            />
+            <div>
+              <ButtonLink href="/es/transicion" variant="secondary">
+                Por qué está cambiando la economía -&gt;
+              </ButtonLink>
+            </div>
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        {/* 3. Tres capacidades de igual jerarquía */}
+        <section
+          className="institutional-section relative scroll-mt-24 overflow-hidden bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
+          id="capacidades"
+        >
+          <div className="orbital-field absolute left-[-10rem] top-20 size-96 rounded-full opacity-18" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="3Labs"
-              title={threeLabsCopy.es.method.title}
-              description={`${threeLabsCopy.es.hero.intro} ${threeLabsCopy.es.method.description}`}
+              eyebrow="Tres capacidades complementarias"
+              title="Anticipar. Demostrar y estructurar. Capturar."
+              description="3Labs anticipa hacia dónde se mueve el valor; EFI lo demuestra y lo estructura; las Empresas Energéticas lo capturan y lo renuevan a lo largo del tiempo."
             />
-            <div className="diagram-stage relative mt-14 p-5 md:hidden">
-              <div className="adaptive-grid absolute inset-0 opacity-24" />
-              <div className="relative">
-                <div className="accent-callout border p-5 text-center backdrop-blur">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
-                    3Labs
-                  </p>
-                  <p className="mt-3 text-xl font-semibold leading-tight text-white">
-                    Señal de Transición → Capa Empresa ← capital
-                  </p>
-                </div>
-                <div className="mx-auto my-4 h-8 w-px bg-trinomio-cyan/38" />
-                <div className="grid gap-4">
-                  {labs.map((lab, index) => (
-                    <article
-                      className="diagram-card p-5"
-                      key={lab.title}
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-trinomio-cyan">
-                          0{index + 1}
-                        </p>
-                        <p className="text-right text-xs font-semibold uppercase tracking-[0.14em] text-[#E2E6E9]/72">
-                          {lab.label}
-                        </p>
-                      </div>
-                      <h3 className="mt-4 text-2xl font-semibold text-white">
-                        {lab.title}
-                      </h3>
-                      <p className="mt-4 text-sm leading-6 text-[#E2E6E9]/88">
-                        {lab.description}
-                      </p>
-                    </article>
-                  ))}
-                </div>
-              </div>
-            </div>
-            <div className="diagram-stage relative mt-14 hidden overflow-hidden p-8 md:block">
-              <div className="adaptive-grid absolute inset-0 opacity-30" />
-              <div className="orbit-map orbital-drift relative mx-auto max-w-2xl" />
-              <div className="absolute inset-8">
-                <div className="accent-callout absolute left-1/2 top-1/2 w-48 -translate-x-1/2 -translate-y-1/2 border p-5 text-center backdrop-blur">
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
-                    3Labs
-                  </p>
-                  <p className="mt-3 text-2xl font-semibold text-white">
-                    Señal de Transición → Capa Empresa ← capital
-                  </p>
-                </div>
-                {labs.map((lab, index) => {
-                  const positions = [
-                    "left-1/2 top-[10%]",
-                    "left-[18%] top-[72%]",
-                    "left-[82%] top-[72%]",
-                  ];
-
-                  return (
-                    <article
-                      className={`orbit-node diagram-card absolute w-56 p-5 ${positions[index]}`}
-                      key={lab.title}
-                    >
-                      <p className="text-xs font-semibold uppercase tracking-[0.16em] text-trinomio-cyan">
-                        {lab.label}
-                      </p>
-                      <h3 className="mt-4 text-2xl font-semibold text-white">
-                        {lab.title}
-                      </h3>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-            <DiagramNavigation links={frameworkLinks.labs} />
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {labs.map((lab, index) => (
-                <div
-                  className="flow-card border p-5 text-sm leading-6 text-[#E2E6E9]/86"
-                  key={lab.title}
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {capabilities.map((item) => (
+                <article
+                  className="diagram-card flex flex-col p-6"
+                  key={item.name}
                 >
-                  <span className="text-trinomio-cyan">0{index + 1}</span>{" "}
-                  {lab.description}
-                </div>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">
+                    {item.verb}
+                  </p>
+                  <h3 className="mt-4 text-3xl font-semibold text-white">
+                    {item.name}
+                  </h3>
+                  <p className="mt-2 text-sm font-semibold text-trinomio-cyan">
+                    {item.question}
+                  </p>
+                  <p className="mt-5 text-sm leading-6 text-[#E2E6E9]/88">
+                    {item.text}
+                  </p>
+                  <p className="mt-5 border-t border-white/10 pt-4 text-sm leading-6 text-[#E2E6E9]/78">
+                    <span className="font-semibold text-white">Resultado: </span>
+                    {item.result}
+                  </p>
+                  <div className="mt-auto pt-6">
+                    <ButtonLink href={item.href} variant="secondary">
+                      {item.cta} -&gt;
+                    </ButtonLink>
+                  </div>
+                </article>
               ))}
             </div>
-            <div className="mt-10">
-              <ButtonLink href="/es/3labs">Leer el método 3Labs -&gt;</ButtonLink>
-            </div>
+            <ValueLoopDiagram caption="La relación es iterativa. La prospectiva genera hipótesis y escenarios; EFI los pone a prueba; las decisiones se convierten en estructuras empresariales, y sus resultados alimentan una nueva prospectiva." />
           </div>
         </section>
 
         <OrbitalDivider />
 
-        <HomepagePathway />
-
+        {/* 4. La empresa como centro */}
         <section
           className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-          id="doctrine"
+          id="empresa"
         >
-          <div className="orbital-field absolute -right-28 top-24 size-80 rounded-full opacity-16" />
+          <div className="orbital-field absolute -right-24 top-20 size-96 rounded-full opacity-18" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="Doctrina"
-              title="La nueva economía energética requiere una Capa Empresa institucional."
-              description="Los activos distribuidos no se convierten por sí solos en productos de inversión. Trinomio mueve potencial energético estratégico hacia activos tecno-económicos bancables mediante Capa Empresa, contratos, bancabilidad y disciplina de capital."
+              eyebrow="La empresa como centro"
+              title="El capital no llega a la energía directamente. Llega a una empresa preparada para recibirlo."
+              description="La empresa es la unidad que traduce la física de la energía en flujos, contratos y gobierno que el capital puede evaluar."
             />
-            <FlowDoctrine simplified />
-            <DiagramNavigation links={frameworkLinks.doctrine} />
-            <div className="mt-16 grid gap-4 md:grid-cols-3">
-              {pillars.map((pillar, index) => (
-                <PillarCard
-                  description={pillar.description}
-                  eyebrow={pillar.eyebrow}
-                  index={index}
-                  key={pillar.title}
-                  title={pillar.title}
-                />
-              ))}
-            </div>
-          </div>
-        </section>
-
-        <OrbitalDivider />
-
-        <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy-deep px-5 py-24 text-white sm:px-8 lg:py-32"
-          id="firm-layer"
-        >
-          <div className="absolute inset-x-0 top-0 h-px bg-[linear-gradient(90deg,transparent,var(--cyan),var(--electric-blue),transparent)]" />
-          <div className="orbital-field absolute left-[-12rem] top-1/2 size-96 rounded-full opacity-18" />
-          <div className="relative mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Capa Empresa"
-              title="De potencial energético estratégico a activo energético bancable."
-              description="El sistema se entiende mejor como arquitectura: función energética, estructura de ejecución, vehículo de proyecto, bancabilidad y disciplina de mercado de capitales operando como un ecosistema."
-            />
-            <EcosystemArchitectureMap simplified />
-            <DiagramNavigation links={frameworkLinks.doctrine} />
-            <div className="mt-6 grid gap-5 md:grid-cols-3">
-              {[
-                "El potencial estratégico revela recurso, demanda, resiliencia o energía excedente.",
-                "La Empresa Energética traduce excedente operativo en contratos, vehículo de proyecto y reporting.",
-                "La bancabilidad disciplina el activo individual; los mercados de capital crean escala.",
-              ].map((item, index) => (
-                <p
-                  className="flow-card border p-5 text-sm leading-6 text-[#E2E6E9]/88"
-                  key={item}
+            <div className="mt-12 grid gap-5 lg:grid-cols-2">
+              {firmContrast.map((item, index) => (
+                <article
+                  className={`flow-card border p-6 ${index === 1 ? "border-trinomio-cyan/35 bg-white/[0.06]" : "border-white/12 bg-white/[0.035]"}`}
+                  key={item.label}
                 >
-                  <span className="text-[#609DFF]">0{index + 1}</span> {item}
-                </p>
+                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
+                    {item.label}
+                  </p>
+                  <h3 className="mt-4 text-2xl font-semibold leading-tight text-white">
+                    {item.title}
+                  </h3>
+                  <p className="mt-4 text-sm leading-6 text-[#E2E6E9]/88">
+                    {item.text}
+                  </p>
+                </article>
               ))}
+            </div>
+            <p className="accent-callout mt-8 border p-5 text-sm leading-6 text-[#E2E6E9]/90">
+              Un laboratorio que diseña; una vasija que forma. Trinomio, a
+              través de 3Labs, es el laboratorio de conocimiento, incubación y
+              estructuración. Aureon Nexus, plataforma empresarial (HoldCo), es
+              la vasija que forma las Empresas Energéticas y lleva los activos
+              a operación.
+            </p>
+            <div className="mt-8">
+              <ButtonLink href="/es/energia-empresa-capital">
+                Cómo incubamos empresas -&gt;
+              </ButtonLink>
             </div>
           </div>
         </section>
 
         <OrbitalDivider />
 
-        <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-          id="proyecto-ee"
-        >
-          <div className="relative mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Para desarrolladores, generadores y propietarios"
-              title="Su oportunidad no desaparece dentro de la estructura."
-              description="La Empresa Energética es una capa institucional aditiva: conserva el proyecto y le suma gobierno, financiamiento, intermediación de mercado y escala."
-            />
-            <ProjectContinuitySection simplified />
-            <RelatedFrameworks links={frameworkLinks.proof} />
-          </div>
-        </section>
-
-        <OrbitalDivider />
-
+        {/* 5. De la tesis a la realidad */}
         <section
           className="institutional-section relative overflow-hidden bg-trinomio-navy-elevated px-5 py-24 sm:px-8 lg:py-32"
-          id="traccion-institucional"
+          id="casos"
         >
           <div className="orbital-field absolute -right-24 top-16 size-80 rounded-full opacity-20" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
-              eyebrow="Tracción institucional"
-              title="El marco Energía → Empresa ← Capital ya se aplica en estructuras reales."
-              description="Trinomio trabaja en la conversión de oportunidades energéticas en Empresa Energética, Capa Empresa y Capa Capital bajo criterios institucionales de bancabilidad."
+              eyebrow="De la tesis a la realidad"
+              title="Iniciativas en curso, con su estado verificable."
+              description="Presentamos solo hechos y etapas comprobadas. Cada iniciativa se actualiza cuando alcanza su siguiente etapa."
             />
             <InstitutionalTraction />
-            <RelatedFrameworks links={frameworkLinks.proof} />
           </div>
         </section>
 
         <OrbitalDivider />
 
-        <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
-          id="transicion-territorial"
-        >
-          <div className="relative mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Transición territorial"
-              title="Tierra, carga e infraestructura distribuida como origen de activos bancables."
-              description="La lectura territorial conecta propietarios, grandes consumidores, Solar-UPS, BESS, small hydro, eficiencia y activos distribuidos con Capa Empresa, financiamiento y vehículos de inversión."
-            />
-            <TerritorialTransitionCard />
-            <RelatedFrameworks links={frameworkLinks.transition} />
-          </div>
-        </section>
-
-        <OrbitalDivider />
-
+        {/* 6. Últimos Insights */}
         <section
           className="institutional-section relative overflow-hidden bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-          id="para-quien"
-        >
-          <div className="orbital-field absolute -left-24 top-20 size-80 rounded-full opacity-18" />
-          <div className="relative mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Con quién y cómo trabajamos"
-              title="Instituciones y propietarios que necesitan convertir presión energética en activos bancables."
-              description="Trinomio trabaja con actores que enfrentan tierra, carga, resiliencia, regulación, inversión o capital y necesitan estructurarlos como Capa Empresa antes de escalar hacia vehículos de inversión y mercados de capital."
-            />
-            <AudienceSection />
-            <div className="scroll-mt-24 pt-20" id="areas-colaboracion">
-              <h3 className="text-sm font-semibold uppercase tracking-[0.22em] text-trinomio-cyan">
-                Formas concretas de trabajar con Trinomio
-              </h3>
-              <p className="mt-4 max-w-3xl text-base leading-7 text-[#E2E6E9]/90 sm:text-lg">
-                Cada colaboración parte de una pregunta institucional: cómo leer
-                la transición, cómo estructurar potencial energético estratégico
-                y cómo moverlo hacia activos bancables y escalables.
-              </p>
-              <CollaborationAreas />
-            </div>
-            <RelatedFrameworks links={primaryLoopLinks} />
-          </div>
-        </section>
-
-        <OrbitalDivider />
-
-        <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy-elevated px-5 py-24 sm:px-8 lg:py-32"
           id="insights"
         >
           <div className="orbital-field absolute -right-24 -top-24 size-80 rounded-full opacity-20" />
           <div className="relative mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Insights"
-              title="Lecturas institucionales sobre energía, empresa y capital."
-              description="Análisis sobre potencial energético estratégico, activos tecno-económicos bancables, Solar-UPS, small hydro, BESS, DERs, financiamiento y formación de capital para el Régimen de Transición."
+              title="Lo que estamos observando y aprendiendo."
+              description="Análisis sobre prospectiva sectorial, inteligencia energética y financiera y transformación empresarial."
             />
             <div className="mt-14 grid gap-5 lg:grid-cols-3">
               {recentInsights.map((insight, index) => (
@@ -339,35 +230,39 @@ export default function SpanishHome() {
                 </Link>
               ))}
             </div>
+            <div className="mt-10">
+              <ButtonLink href="/es/insights" variant="secondary">
+                Ver todos los artículos -&gt;
+              </ButtonLink>
+            </div>
           </div>
         </section>
 
         <OrbitalDivider />
 
+        {/* 7. Invitación a conversar */}
         <section
-          className="institutional-section relative overflow-hidden bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
-          id="sobre"
-        >
-          <div className="relative mx-auto max-w-7xl">
-            <SectionHeading
-              eyebrow="Sobre Trinomio"
-              title="Un laboratorio que diseña; una vasija que forma."
-              description="Trinomio, a través de 3Labs, es el laboratorio: diseña la arquitectura Energía → Empresa ← Capital y el método. Aureon Nexus es la vasija que opera lo que el laboratorio diseña: forma las Empresas Energéticas, tiene los contratos y lleva los activos a operación."
-            />
-          </div>
-        </section>
-
-        <section
-          className="relative overflow-hidden bg-trinomio-navy px-5 py-20 sm:px-8 lg:py-28"
+          className="relative overflow-hidden bg-trinomio-navy-deep px-5 py-20 sm:px-8 lg:py-28"
           id="contacto"
         >
           <div className="accent-callout relative mx-auto max-w-7xl border p-8">
             <SectionHeading
               eyebrow="Contacto"
-              title="Estructure su oportunidad energética."
-              description="Para convertir tierra, carga, resiliencia, energía excedente o presión de crecimiento en activos bancables, Empresas Energéticas y plataformas de transición financiables."
+              title="Conversemos sobre cómo preparar su organización para las próximas oportunidades de la transición energética."
             />
-            <RelatedFrameworks links={primaryLoopLinks} />
+            <ul className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              {interlocutors.map((item) => (
+                <li className="context-node border p-4" key={item.title}>
+                  <p className="text-sm font-semibold text-white">{item.title}</p>
+                  <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/80">
+                    {item.text}
+                  </p>
+                </li>
+              ))}
+            </ul>
+            <div className="mt-10">
+              <ButtonLink href="/es/contacto">Iniciar una conversación -&gt;</ButtonLink>
+            </div>
           </div>
         </section>
       </main>

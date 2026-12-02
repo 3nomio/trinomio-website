@@ -43,15 +43,15 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
   es: {
     hero: {
       eyebrow: "3Labs",
-      title: "3Labs: el laboratorio de Trinomio",
+      title: "Anticipamos hacia dónde se mueve el valor.",
       intro:
-        "La transición energética abre oportunidades antes de que tengan precio, contrato o regla. 3Labs es el laboratorio donde Trinomio las lee, les da medida y las convierte en empresas que el capital puede financiar.",
+        "3Labs es la capacidad de prospectiva sectorial de Trinomio. La transición abre oportunidades antes de que tengan precio, contrato o regla: leemos las fuerzas que las crean, dimensionamos sus ventanas y preparamos a las empresas para capturarlas.",
     },
     method: {
       eyebrow: "Método",
-      title: "Nuestro método tiene tres pasos: Sentir, Dimensionar y Transformar.",
+      title: "Sentir, Dimensionar y Transformar: los verbos operativos de Trinomio y de la empresa.",
       description:
-        "No es una secuencia que termina. Es un ciclo: lo que aprendemos al construir vuelve al laboratorio y afina lo que sentimos después.",
+        "No es una secuencia que termina. Es un ciclo: lo que aprendemos al construir vuelve al laboratorio y afina lo que sentimos después. EFI es el marco técnico-financiero que pone a prueba lo que estos verbos producen.",
     },
     cycle: { label: "Ciclo 3Labs", text: "lo aprendido vuelve al laboratorio" },
     loop: ["Energía", "Empresa", "Capital"],
@@ -64,10 +64,10 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
         subtitle: "Leer lo que todavía no tiene precio",
         paragraphs: [
           "Antes de que una oportunidad aparezca en un contrato o en una tarifa, ya se está formando. Se forma en proyectos de ley, en cambios tecnológicos, en el cambio climático, en la preocupación pública y en las tensiones de la geopolítica.",
-          "Sentir es leer esas fuerzas a tiempo. Nos preguntamos cuáles podrían incorporarse a la estructura actual del sistema eléctrico y cuáles podrían cambiarla por completo.",
+          "Sentir es detectar señales y cambios incipientes a tiempo, incluidos los indicadores periféricos: los bordes del sistema donde algo empieza a moverse antes de que lo confirmen los indicadores principales.",
         ],
         closing:
-          "El resultado no es una opinión: es una dirección. Sentir nos dice qué activos conviene formar y cuándo.",
+          "El resultado no es una opinión: es una dirección. Sentir nos dice dónde mirar y cuándo.",
         panelLabel: "Dónde se forma una oportunidad",
         cues: [
           "proyectos de ley",
@@ -83,11 +83,11 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
         title: "DIMENSIONAR",
         subtitle: "Darle medida a lo que se sintió",
         paragraphs: [
-          "Una dirección todavía no es un negocio. Dimensionar es trazarle límites: separar lo que genera ingreso de lo que solo promete, medir el riesgo y decidir qué tamaño puede sostener.",
-          "Dimensionar también es recombinar. A veces el valor aparece cuando unimos piezas que por separado son débiles.",
+          "Una dirección todavía no es un negocio. Dimensionar es medir la ventana de oportunidad: sus escenarios, sus efectos económicos, su duración probable y los recursos que requiere.",
+          "Dimensionar también es recombinar. A veces el valor aparece cuando unimos piezas que por separado son débiles. Un panel de instrumentos permite profundizar en cada eslabón de la cadena.",
         ],
         closing:
-          "Solo avanzan las oportunidades cuyo valor energético cubre su costo. Las demás se quedan en el laboratorio.",
+          "Solo avanzan hacia EFI las hipótesis cuyo valor energético puede cubrir su costo. Las demás se quedan en el laboratorio.",
         panelLabel: "Un ejemplo",
         example: [
           "El sol produce más en los años secos. El agua de una pequeña central hidroeléctrica produce más en los años lluviosos.",
@@ -98,10 +98,10 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
       {
         id: "transformar",
         title: "TRANSFORMAR",
-        subtitle: "Convertir la medida en empresa",
+        subtitle: "Prepararse antes de que la ventaja se agote",
         paragraphs: [
-          "Transformar es actuar. Formamos una Empresa Energética: una empresa energética estructurada para ser financiable. Tiene modelo de negocio, contratos, derechos, medición y gobierno, de modo que el capital puede entenderla, medirla y financiarla.",
-          "Luego la empresa construye su primer activo, prueba su flujo de caja y accede a financiamiento de mercado. El capital que se libera vuelve a trabajar en el siguiente activo o en una nueva Empresa Energética.",
+          "Transformar es actuar a tiempo: preparar capacidades y reconfigurar recursos y modelos de negocio antes de que se agote la ventaja vigente. Para eso cuentan el capital intelectual, el capital relacional y las opciones tecnológicas.",
+          "Cuando una hipótesis supera la validación, formamos una Empresa Energética: una empresa energética estructurada para ser financiable, con modelo de negocio, contratos, derechos, medición y gobierno.",
         ],
         closing:
           "Cada ciclo deja aprendizaje. Ese aprendizaje regresa al laboratorio y mejora lo que sentimos y dimensionamos después.",
@@ -265,6 +265,7 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
 type ThreeLabsMethodProps = {
   locale: "es" | "en";
   /** Rendered under the cycle diagram, e.g. diagram navigation links. */
+  afterHero?: ReactNode;
   afterDiagram?: ReactNode;
   /** Rendered at the end of the practice section, e.g. related links. */
   afterPractice?: ReactNode;
@@ -272,6 +273,7 @@ type ThreeLabsMethodProps = {
 
 export function ThreeLabsMethod({
   locale,
+  afterHero,
   afterDiagram,
   afterPractice,
 }: ThreeLabsMethodProps) {
@@ -297,6 +299,8 @@ export function ThreeLabsMethod({
           </p>
         </div>
       </section>
+
+      {afterHero}
 
       <OrbitalDivider />
 

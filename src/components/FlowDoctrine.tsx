@@ -7,7 +7,7 @@ const doctrineDetails = [
     label: "Función energética",
     metric: "MEV/LCOE",
     text: "Dispatch, flexibilidad, resiliencia y costo revelan excedente operativo.",
-    href: "/es/energia-empresa-capital#energia",
+    href: "/es/energia-empresa-capital#cadena-valor",
     ariaLabel: "Explorar la capa Energía dentro de la arquitectura Energía Empresa Capital",
   },
   {
@@ -21,7 +21,7 @@ const doctrineDetails = [
     label: "Disciplina",
     metric: "WACC/DSCR",
     text: "Tenor, covenants, FICR y bankability disciplinan la estructura antes de financiar.",
-    href: "/es/energia-empresa-capital#capital",
+    href: "/es/energia-empresa-capital#capa-capital",
     ariaLabel: "Explorar la capa Capital como disciplina institucional",
   },
 ] as const;

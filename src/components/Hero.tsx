@@ -1,8 +1,7 @@
-import { doctrine, metrics } from "@/lib/content";
+import { doctrine, pillars } from "@/lib/content";
 import { ButtonLink } from "@/components/ButtonLink";
 import { TRINOMIO_LOGO_SRC } from "@/components/Logo";
 import Image from "next/image";
-import Link from "next/link";
 
 export function Hero() {
   return (
@@ -18,22 +17,21 @@ export function Hero() {
               Energía → Empresa ← Capital
             </p>
             <h1 className="text-[clamp(2.35rem,8.5vw,3.5rem)] font-semibold leading-[1.04] text-white sm:text-[clamp(3.25rem,6vw,4.75rem)] sm:leading-[1.02] lg:text-[clamp(3.7rem,5.1vw,5.35rem)]">
-              <span className="block">
-                Convertimos valor energético
-              </span>
-              <span className="block">en infraestructura bancable.</span>
+              <span className="block">El valor se mueve.</span>
+              <span className="block">Construimos empresas para capturarlo.</span>
             </h1>
             <p className="mt-6 max-w-2xl text-base leading-7 text-[#E2E6E9]/92 sm:text-lg sm:leading-8">
-              Trinomio estructura proyectos de energía distribuida desde
-              potencial técnico hacia flujos gobernados, contractuales y
-              probados por crédito que el capital institucional puede financiar.
+              Anticipamos las fuerzas que transforman la economía, descubrimos
+              dónde emerge el valor energético y estructuramos empresas capaces
+              de capturarlo a lo largo del tiempo, facilitando su acceso al
+              capital sostenible.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/es/contacto#escribanos">
-                Estructure su oportunidad energética
+              <ButtonLink href="#capacidades">
+                Conozca cómo trabajamos
               </ButtonLink>
-              <ButtonLink href="/es/energia-empresa-capital" variant="secondary">
-                Explore Energía → Empresa ← Capital
+              <ButtonLink href="/es/contacto#escribanos" variant="secondary">
+                Conversemos
               </ButtonLink>
             </div>
           </div>
@@ -83,36 +81,24 @@ export function Hero() {
         <div className="grid gap-6 pb-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-end lg:pb-16">
           <div className="border-l border-trinomio-cyan/40 pl-5">
             <p className="max-w-xl text-base leading-7 text-[#E2E6E9]/86">
-              La energía crea valor físico. La Capa Empresa lo mide, reconoce,
-              contrata, gobierna y convierte en flujo de caja bancable antes de
-              llevarlo a capital.
+              La empresa es la interfaz entre la física de la energía y la
+              lógica de riesgo del capital. Por eso la ponemos al centro.
             </p>
           </div>
           <div className="diagram-card grid overflow-hidden backdrop-blur md:grid-cols-3">
-            {metrics.map((metric) => (
-              <Link
-                className="group flex min-h-[10.75rem] cursor-pointer flex-col border-b border-white/10 bg-white/[0.012] p-5 transition duration-200 hover:border-trinomio-cyan/45 hover:bg-white/[0.065] hover:shadow-[0_0_32px_rgba(23,215,255,0.14)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
-                href={metric.href}
-                key={metric.value}
+            {pillars.map((pillar, index) => (
+              <div
+                className="flex min-h-[10.75rem] flex-col border-b border-white/10 bg-white/[0.012] p-5 last:border-b-0 md:border-b-0 md:border-r md:last:border-r-0"
+                key={pillar.title}
               >
-                <div className="flex items-start justify-between gap-4">
-                  <p className="text-sm text-trinomio-cyan transition group-hover:text-trinomio-green">
-                    {metric.value}
-                  </p>
-                  <span
-                    aria-hidden="true"
-                    className="translate-x-0 text-sm text-trinomio-cyan/70 transition group-hover:translate-x-1 group-hover:text-trinomio-cyan-soft"
-                  >
-                    -&gt;
-                  </span>
-                </div>
-                <p className="mt-3 text-sm font-medium uppercase tracking-[0.12em] text-[#E2E6E9]/94 transition group-hover:text-white">
-                  {metric.label}
+                <p className="text-sm text-trinomio-cyan">0{index + 1}</p>
+                <p className="mt-3 text-sm font-medium uppercase tracking-[0.12em] text-[#E2E6E9]/94">
+                  {pillar.title} · {pillar.eyebrow}
                 </p>
-                <p className="mt-auto pt-5 text-sm leading-6 text-[#E2E6E9]/72 transition group-hover:text-[#E2E6E9]/92">
-                  {metric.description}
+                <p className="mt-auto pt-5 text-sm leading-6 text-[#E2E6E9]/72">
+                  {pillar.description}
                 </p>
-              </Link>
+              </div>
             ))}
           </div>
         </div>

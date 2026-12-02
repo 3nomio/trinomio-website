@@ -21,44 +21,66 @@ export const pillars = [
   },
 ] as const;
 
-export const metrics = [
+// Tres capacidades complementarias (no tres metodologías independientes).
+export const capabilities = [
   {
-    value: "01",
-    label: "Potencial energético estratégico",
-    description: "Tierra, carga, BESS, Solar-UPS, small hydro o eficiencia con potencial estructurable.",
-    href: "/es/transicion",
+    name: "3Labs",
+    verb: "Anticipar",
+    question: "¿Hacia dónde se mueve el valor?",
+    text: "Prospectiva sectorial y capacidades dinámicas: leemos las fuerzas que transforman la economía antes de que tengan precio.",
+    result: "Hipótesis, escenarios, señales y prioridades de preparación.",
+    href: "/es/3labs",
+    cta: "Ver 3Labs",
   },
   {
-    value: "02",
-    label: "Empresa Energética",
-    description: "De excedente operativo a estructura financiable, contratos y flujos bancables.",
-    href: "/es/energia-empresa-capital",
+    name: "EFI",
+    verb: "Demostrar y estructurar",
+    question: "¿Cómo demostramos y estructuramos ese valor?",
+    text: "Energy Finance Integration: descubrimos, evaluamos, normalizamos y transferimos el valor energético hacia el capital.",
+    result: "Activos y carteras evaluables, comparables y estructurables.",
+    href: "/es/efi",
+    cta: "Ver EFI",
   },
   {
-    value: "03",
-    label: "Activos bancables",
-    description: "Bancabilidad, vehículos de inversión y disciplina de mercado.",
+    name: "Empresas",
+    verb: "Capturar",
+    question: "¿Quién captura el valor a lo largo del tiempo?",
+    text: "Incubación de Empresas Energéticas: empresas adaptativas capaces de realizar y renovar ese valor.",
+    result: "Empresas financiables que aprenden y se reconfiguran.",
     href: "/es/energia-empresa-capital",
+    cta: "Ver Empresas",
   },
 ] as const;
 
-export const labs = [
+// Bucle iterativo: no es una correspondencia uno a uno entre etapas.
+export const valueLoop = [
+  "Prospectiva",
+  "Hipótesis y escenarios",
+  "EFI",
+  "Decisiones y estructuras empresariales",
+  "Resultados operativos y aprendizaje",
+] as const;
+
+export const interlocutors = [
   {
-    title: "Sentir",
-    label: "Leer lo que todavía no tiene precio",
-    description: "Sentir nos dice qué activos conviene formar y cuándo.",
+    title: "Empresas",
+    text: "Que quieren convertir su exposición energética en una ventaja competitiva medible.",
   },
   {
-    title: "Dimensionar",
-    label: "Darle medida a lo que se sintió",
-    description:
-      "Solo avanzan las oportunidades cuyo valor energético cubre su costo.",
+    title: "Distribuidoras y cooperativas",
+    text: "Que enfrentan generación distribuida, electrificación y nuevas reglas de mercado.",
   },
   {
-    title: "Transformar",
-    label: "Convertir la medida en empresa",
-    description:
-      "Formamos una Empresa Energética: una empresa energética estructurada para ser financiable.",
+    title: "Instituciones financieras",
+    text: "Que buscan exposición legible y verificable a la transición energética.",
+  },
+  {
+    title: "Inversionistas",
+    text: "Que evalúan empresas y carteras energéticas con disciplina de riesgo y rendimiento.",
+  },
+  {
+    title: "Aliados",
+    text: "Técnicos, legales y estratégicos que colaboran en la estructuración.",
   },
 ] as const;
 

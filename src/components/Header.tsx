@@ -30,7 +30,9 @@ function isActivePath(pathname: string, href: string) {
   const currentPath = normalizePath(pathname);
   const itemPath = normalizePath(href);
 
-  if (itemPath === "/") {
+  // Locale roots ("/", "/es", "/en") only match themselves, so "Inicio" is
+  // not marked active on every page of the locale.
+  if (itemPath === "/" || itemPath === "/es" || itemPath === "/en") {
     return currentPath === itemPath;
   }
 
