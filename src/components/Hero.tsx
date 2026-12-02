@@ -7,7 +7,7 @@ const heroCopy = {
   es: {
     eyebrow: "Energía → Empresa ← Capital",
     titleA: "El valor se mueve.",
-    titleB: "Construimos empresas para capturarlo.",
+    titleB: "Creamos Modelos de Negocio —Empresas Energéticas— para capturarlo.",
     text: "Anticipamos las fuerzas que transforman la economía, descubrimos dónde emerge el valor energético y estructuramos empresas capaces de capturarlo a lo largo del tiempo, facilitando su acceso al capital sostenible.",
     primary: "Conozca cómo trabajamos",
     secondary: "Conversemos",
@@ -22,7 +22,7 @@ const heroCopy = {
   en: {
     eyebrow: "Energy → Firm ← Capital",
     titleA: "Value moves.",
-    titleB: "We build enterprises to capture it.",
+    titleB: "We create business models — Energy Enterprises — to capture it.",
     text: "We anticipate the forces reshaping the economy, discover where energy value emerges and structure enterprises able to capture it over time, opening their access to sustainable capital.",
     primary: "See how we work",
     secondary: "Let's talk",
