@@ -17,6 +17,27 @@ import { frameworkLinks, primaryLoopLinks, spanishNav } from "@/lib/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 
+const valueThread = [
+  {
+    term: "Energía",
+    verb: "Descubrir",
+    boundary: "Frontera: el sistema",
+    text: "Al liberar una restricción física del sistema energético aparece el valor económico marginal: cuánto ahorra el sistema si ese límite se relaja. Es una señal, no todavía un ingreso.",
+  },
+  {
+    term: "Empresa",
+    verb: "Separar",
+    boundary: "Frontera: el perímetro",
+    text: "La empresa aísla la parte de ese valor que puede capturarse, la mide, la verifica y la normaliza bajo un solo estándar. Así se convierte en un flujo comparable.",
+  },
+  {
+    term: "Capital",
+    verb: "Transferir",
+    boundary: "Frontera: el portafolio",
+    text: "Los flujos normalizados se agrupan en vehículos estructurados e invertibles. El inversionista recibe un derecho sobre esos flujos y, a cambio, el capital llega a la empresa.",
+  },
+] as const;
+
 export const metadata: Metadata = {
   title: "Empresas — Incubación de Empresas Energéticas | Trinomio",
   description:
@@ -85,17 +106,17 @@ const renewalCycle = [
 const roles = [
   {
     name: "Trinomio · 3Labs",
-    role: "Laboratorio",
-    text: "Laboratorio de conocimiento, incubación y estructuración. Diseña la arquitectura y el método, y desarrolla EFI.",
+    role: "Descubre",
+    text: "Laboratorio de conocimiento, incubación y estructuración. Aporta el capital intelectual —el método EFI, los modelos y la calibración por país— sin ser dueño de activos.",
   },
   {
     name: "Aureon Nexus",
-    role: "Plataforma empresarial · HoldCo",
-    text: "La vasija que forma las Empresas Energéticas, tiene los contratos y lleva los activos a operación.",
+    role: "Transfiere · Plataforma empresarial (HoldCo)",
+    text: "Forma las Empresas Energéticas, las agrupa en una cartera y las lleva al capital.",
   },
   {
     name: "SANSES",
-    role: "Caso de aplicación en desarrollo",
+    role: "Sostiene · Caso de aplicación en desarrollo",
     text: "Primer caso de aplicación del marco. Contrato de compra de energía firmado, en proceso hacia su fecha de operación comercial (COD). Informamos cada etapa cuando se verifica.",
   },
   {
@@ -297,7 +318,7 @@ export default function EnergyFirmCapitalPage() {
             <SectionHeading
               eyebrow="Roles"
               title="Quién hace qué."
-              description="Un laboratorio que diseña; una vasija que forma. Cada actor tiene un rol distinto, y lo declaramos de forma abierta."
+              description="Trinomio descubre; la empresa sostiene; Aureon Nexus transfiere. Cada actor tiene un rol distinto, y lo declaramos de forma abierta."
             />
             <ul className="mt-12 grid gap-4 md:grid-cols-2">
               {roles.map((item) => (
@@ -314,6 +335,39 @@ export default function EnergyFirmCapitalPage() {
               Ni Trinomio ni Aureon Nexus administran fondos ni actúan como
               fiduciarios. Este contenido no constituye una oferta ni una
               solicitud de inversión.
+            </p>
+          </div>
+        </section>
+
+        <OrbitalDivider />
+
+        <section
+          className="institutional-section relative overflow-hidden bg-trinomio-navy-elevated px-5 py-24 sm:px-8 lg:py-32"
+          id="hilo-del-valor"
+        >
+          <div className="relative mx-auto max-w-7xl">
+            <SectionHeading
+              eyebrow="El hilo del valor"
+              title="Un marco para conectar la energía con el capital"
+              description="Liberar las restricciones físicas del sistema energético revela el valor económico marginal; la empresa aísla la parte capturable y la normaliza bajo un solo estándar; y ese valor se transfiere a vehículos estructurados e invertibles, a cambio del capital que llega a la empresa."
+            />
+            <div className="mt-12 grid gap-5 lg:grid-cols-3">
+              {valueThread.map((step) => (
+                <article
+                  className="flow-card relative overflow-hidden border border-white/12 bg-trinomio-navy-glass p-6 backdrop-blur"
+                  key={step.term}
+                >
+                  <p className="text-sm font-semibold uppercase tracking-[0.2em] text-trinomio-cyan">{step.term}</p>
+                  <h2 className="mt-6 text-3xl font-semibold text-white">{step.verb}</h2>
+                  <p className="mt-2 text-sm text-trinomio-green">{step.boundary}</p>
+                  <p className="mt-4 text-base leading-7 text-[#E2E6E9]/90">{step.text}</p>
+                </article>
+              ))}
+            </div>
+            <p className="accent-callout mt-10 border p-5 text-lg leading-8 text-white">
+              Este es el marco EFI (Energy Finance Integration): el mismo valor recorre los tres términos de la tesis.
+              Nace como valor marginal en el sistema energético, se vuelve un flujo normalizado en la empresa y
+              termina como un activo que el mercado de capitales puede comprar.
             </p>
           </div>
         </section>

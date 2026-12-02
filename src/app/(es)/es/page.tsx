@@ -142,11 +142,12 @@ export default function SpanishHome() {
               ))}
             </div>
             <p className="accent-callout mt-8 border p-5 text-sm leading-6 text-[#E2E6E9]/90">
-              Un laboratorio que diseña; una vasija que forma. Trinomio, a
-              través de 3Labs, es el laboratorio de conocimiento, incubación y
-              estructuración. Aureon Nexus, plataforma empresarial (HoldCo), es
-              la vasija que forma las Empresas Energéticas y lleva los activos
-              a operación.
+              Trinomio descubre; la empresa sostiene; Aureon Nexus transfiere.
+              Trinomio aporta el capital intelectual —el método EFI, los modelos
+              y la calibración por país— sin ser dueño de activos. La Empresa
+              Energética, como SANSES, captura y sostiene el valor como un flujo
+              medido. Aureon Nexus forma esas empresas, las agrupa en una
+              cartera y las lleva al capital.
             </p>
             <div className="mt-8">
               <ButtonLink href="/es/energia-empresa-capital">

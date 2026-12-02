@@ -379,7 +379,7 @@ const content: Record<EfiLocale, EfiContent> = {
       ],
       closing: "Money alone fixes none of these obstacles. Translation, standard packaging and early risk review do.",
       articleLabel: "Read the article: Eligible Is Not Bankable",
-      articleHref: "",
+      articleHref: "/en/insights/eligible-is-not-bankable",
     },
     rules: {
       eyebrow: "Ready for the new rules",
@@ -702,7 +702,7 @@ const content: Record<EfiLocale, EfiContent> = {
       ],
       closing: "El dinero, por sí solo, no resuelve ninguno de estos obstáculos. Los resuelven la traducción, el empaque estándar y la revisión temprana del riesgo.",
       articleLabel: "Lea el artículo: Elegible no es financiable",
-      articleHref: "",
+      articleHref: "/es/insights/elegible-no-es-financiable",
     },
     rules: {
       eyebrow: "Preparada para las nuevas reglas",

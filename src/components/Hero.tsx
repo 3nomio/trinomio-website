@@ -82,7 +82,8 @@ export function Hero() {
           <div className="border-l border-trinomio-cyan/40 pl-5">
             <p className="max-w-xl text-base leading-7 text-[#E2E6E9]/86">
               La empresa es la interfaz entre la física de la energía y la
-              lógica de riesgo del capital. Por eso la ponemos al centro.
+              lógica de riesgo del capital. Descubrir en el sistema, separar en
+              el perímetro, transferir en el portafolio.
             </p>
           </div>
           <div className="diagram-card grid overflow-hidden backdrop-blur md:grid-cols-3">
