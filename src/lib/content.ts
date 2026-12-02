@@ -84,6 +84,89 @@ export const interlocutors = [
   },
 ] as const;
 
+// English counterparts (same structure as the Spanish data above).
+export const pillarsEn = [
+  {
+    title: "Energy",
+    eyebrow: "Energy function",
+    description:
+      "Distributed generation, storage, load, dispatch and flexibility define where operating surplus can appear.",
+  },
+  {
+    title: "Firm",
+    eyebrow: "Translation unit",
+    description:
+      "Energy Enterprises, the asset layer, contracts, governance and cash-flow discipline turn energy surplus into financeable structures.",
+  },
+  {
+    title: "Capital",
+    eyebrow: "Discipline of scale",
+    description:
+      "Debt capacity, tenor, risk, credit discipline and portfolio construction define which flows can support institutional capital.",
+  },
+] as const;
+
+export const capabilitiesEn = [
+  {
+    name: "3Labs",
+    verb: "Anticipate",
+    question: "Where is value moving?",
+    text: "Sector foresight and dynamic capabilities: we read the forces reshaping the economy before they have a price.",
+    result: "Hypotheses, scenarios, signals and readiness priorities.",
+    href: "/en/3labs",
+    cta: "See 3Labs",
+  },
+  {
+    name: "EFI",
+    verb: "Demonstrate and structure",
+    question: "How do we demonstrate and structure that value?",
+    text: "Energy Finance Integration: we discover, evaluate, normalize and transfer energy value toward capital.",
+    result: "Assets and portfolios that can be evaluated, compared and structured.",
+    href: "/en/efi",
+    cta: "See EFI",
+  },
+  {
+    name: "Enterprises",
+    verb: "Capture",
+    question: "Who captures the value over time?",
+    text: "Incubating Energy Enterprises: adaptive companies able to realize and renew that value.",
+    result: "Financeable enterprises that learn and reconfigure.",
+    href: "/en/enterprises",
+    cta: "See Enterprises",
+  },
+] as const;
+
+export const valueLoopEn = [
+  "Foresight",
+  "Hypotheses and scenarios",
+  "EFI",
+  "Decisions and enterprise structures",
+  "Operating results and learning",
+] as const;
+
+export const interlocutorsEn = [
+  {
+    title: "Companies",
+    text: "That want to turn their energy exposure into a measurable competitive advantage.",
+  },
+  {
+    title: "Utilities and cooperatives",
+    text: "Facing distributed generation, electrification and new market rules.",
+  },
+  {
+    title: "Financial institutions",
+    text: "Seeking legible, verifiable exposure to the energy transition.",
+  },
+  {
+    title: "Investors",
+    text: "Evaluating energy enterprises and portfolios with risk-return discipline.",
+  },
+  {
+    title: "Partners",
+    text: "Technical, legal and strategic allies who collaborate on structuring.",
+  },
+] as const;
+
 export const collaborationAreas = [
   {
     title: "Diagnóstico de Transición",

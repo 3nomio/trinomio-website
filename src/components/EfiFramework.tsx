@@ -3,96 +3,233 @@ import { Logo } from "@/components/Logo";
 import { OrbitalDivider } from "@/components/OrbitalDivider";
 import { SectionHeading } from "@/components/SectionHeading";
 
-const boundaries = [
-  {
-    code: "D1",
-    name: "Discover · Descubrir",
-    boundary: "Sistema",
-    text: "Dónde y cuándo existe valor en el sistema energético.",
-  },
-  {
-    code: "D2",
-    name: "Separate · Evaluar, separar y normalizar",
-    boundary: "Perímetro",
-    text: "Qué parte de ese valor captura la empresa, medida a un estándar común.",
-  },
-  {
-    code: "D3",
-    name: "Transfer · Estructurar y transferir",
-    boundary: "Portafolio",
-    text: "Cómo se agrupa y se entrega a quien mejor puede financiarlo.",
-  },
-] as const;
+type Locale = "es" | "en";
+type Item = { title: string; text: string };
 
-const d1 = [
-  "Identificamos las restricciones que limitan el sistema energético y el valor marginal de relajarlas, mediante modelos de optimización y análisis de escenarios.",
-  "Evaluamos alternativas tecnológicas, costos evitados y señales por lugar y por momento, y las traducimos bajo las tarifas reales.",
-  "Comparamos las condiciones presentes con escenarios futuros plausibles provenientes de 3Labs.",
-] as const;
+type FrameworkCopy = {
+  homeHref: string;
+  hero: { eyebrow: string; title: string; text: string; primary: string; secondary: string };
+  dims: { eyebrow: string; title: string; description: string; gate: string; boundaryLabel: string; thread: string; caption: string };
+  boundaries: readonly { code: string; name: string; boundary: string; text: string }[];
+  d1: { title: string; points: readonly string[]; index: string; indexText: string; resultLabel: string; result: string };
+  d2: {
+    title: string;
+    points: readonly Item[];
+    heartLabel: string;
+    heart: string;
+    normalization: readonly string[];
+    precedentLabel: string;
+    precedent: string;
+    localLabel: string;
+    local: string;
+    protocol: string;
+  };
+  d3: { title: string; quote: string; quote2: string; points: readonly string[]; note: string };
+  rules: { eyebrow: string; title: string; items: readonly Item[]; outputLabel: string; output: string; back: string; backHref: string; next: string; nextHref: string };
+};
 
-const d2 = [
-  {
-    title: "Evaluar dentro de la empresa",
-    text: "Flujos incrementales, liquidez, solvencia, riesgos financieros y no financieros, materialidad financiera y materialidad de impactos ambientales y sociales.",
+const copy: Record<Locale, FrameworkCopy> = {
+  es: {
+    homeHref: "/es",
+    hero: {
+      eyebrow: "EFI — Energy Finance Integration",
+      title: "Del valor energético al capital sostenible.",
+      text: "EFI transforma oportunidades energéticas en activos y carteras evaluables, comparables y estructurables para el capital. Es un marco de integración, no un índice.",
+      primary: "Ver las tres dimensiones",
+      secondary: "EFI aplicado a distribuidoras",
+    },
+    dims: {
+      eyebrow: "Tres dimensiones, tres fronteras",
+      title: "Descubrir en el sistema. Medir y financiar en el perímetro. Agrupar y transferir en el portafolio.",
+      description:
+        "Cada dimensión trabaja sobre una frontera de medición declarada. Una puerta de admisión va primero; la trazabilidad recorre todo el ciclo.",
+      gate: "Puerta de admisión: legalidad · elegibilidad · aceptabilidad · sostenibilidad",
+      boundaryLabel: "Frontera",
+      thread: "Hilo de trazabilidad durante toda la vida de la inversión",
+      caption:
+        "Sistema → perímetro → portafolio. La gestión energética (EMS) es una capa operativa que habilita la interfaz entre D2 y D3; no es una cuarta dimensión.",
+    },
+    boundaries: [
+      { code: "D1", name: "Discover · Descubrir", boundary: "Sistema", text: "Dónde y cuándo existe valor en el sistema energético." },
+      { code: "D2", name: "Separate · Evaluar, separar y normalizar", boundary: "Perímetro", text: "Qué parte de ese valor captura la empresa, medida a un estándar común." },
+      { code: "D3", name: "Transfer · Estructurar y transferir", boundary: "Portafolio", text: "Cómo se agrupa y se entrega a quien mejor puede financiarlo." },
+    ],
+    d1: {
+      title: "Descubrir: dónde y cuándo existe valor.",
+      points: [
+        "Identificamos las restricciones que limitan el sistema energético y el valor marginal de relajarlas, mediante modelos de optimización y análisis de escenarios.",
+        "Evaluamos alternativas tecnológicas, costos evitados y señales por lugar y por momento, y las traducimos bajo las tarifas reales.",
+        "Comparamos las condiciones presentes con escenarios futuros plausibles provenientes de 3Labs.",
+      ],
+      index: "Índice EFI = MEV / LCOE",
+      indexText:
+        "El índice compara el valor energético marginal (MEV) con el costo nivelado de la energía (LCOE). Es un diagnóstico: orienta. La decisión corresponde al valor presente neto incremental del portafolio, ajustado por riesgo.",
+      resultLabel: "Resultado: ",
+      result: "oportunidades y evidencia de valor incremental. No es una aprobación de crédito.",
+    },
+    d2: {
+      title: "Evaluar, separar y normalizar.",
+      points: [
+        { title: "Evaluar dentro de la empresa", text: "Flujos incrementales, liquidez, solvencia, riesgos financieros y no financieros, materialidad financiera y materialidad de impactos ambientales y sociales." },
+        { title: "Delimitar el perímetro", text: "Declaramos dónde se mide. Si varios recursos interactúan, evaluamos la configuración conjunta y evitamos la doble contabilización." },
+        { title: "Medir y verificar", text: "Frente a líneas base declaradas, ajustando las condiciones relevantes, identificando la incertidumbre y documentando la trazabilidad, durante toda la vida de la inversión." },
+      ],
+      heartLabel: "El corazón de D2",
+      heart: "La normalización conecta la infraestructura energética distribuida con las finanzas verdes institucionales.",
+      normalization: [
+        "No homogeneizamos tecnologías: homogeneizamos criterios, unidades comparables y calidad de evidencia.",
+        "Distinguimos energía eléctrica, energía térmica, potencia y flexibilidad, flujos monetarios y resultados ambientales. No sumamos magnitudes incompatibles.",
+        "Estandarizamos la información contractual, financiera y no financiera para agregar activos heterogéneos en carteras comparables, sin ocultar sus diferencias de riesgo.",
+      ],
+      precedentLabel: "Un precedente institucional",
+      precedent:
+        "España reconoce ahorros de energía verificados mediante sus certificados de ahorro energético (CAE, conocidos como certificados blancos). Es una referencia de cómo se normaliza un ahorro: línea base, frontera, método y verificación independiente. Un certificado de ahorro no es un crédito de carbono ni un flujo de caja.",
+      localLabel: "La referencia local",
+      local:
+        "La Taxonomía de Finanzas Sostenibles de Costa Rica orienta la evaluación: criterios técnicos de cada actividad, contribución sustancial, no causar daño significativo y salvaguardas aplicables. Ser elegible no es lo mismo que demostrar alineamiento, y una evaluación de doble materialidad no equivale por sí sola a una certificación taxonómica.",
+      protocol:
+        "Trinomio trabaja en un protocolo de medición y verificación inspirado en los principios IPMVP. Es una propuesta en desarrollo, no una norma certificada.",
+    },
+    d3: {
+      title: "Estructurar y transferir.",
+      quote: "La viabilidad no garantiza la bancabilidad. La bancabilidad se construye.",
+      quote2: "Tampoco la bancabilidad garantiza la elegibilidad verde.",
+      points: [
+        "Convertimos la información acumulada en arquitectura contractual, financiera e institucional.",
+        "Agregamos activos y evidencias; asignamos y mitigamos riesgos; evaluamos correlación y concentración.",
+        "Diseñamos flujos de pago, garantías, reservas, covenants y coberturas según el instrumento y los riesgos.",
+        "Evaluamos capacidad de servicio de deuda, contrapartes, permisos, gobernanza, riesgos físicos y de transición, impactos ambientales y sociales y requisitos prudenciales.",
+        "Consideramos crédito, bonos, titularización o fondos según corresponda, alineando cada estructura al perfil de riesgo-rendimiento y al mandato de sostenibilidad del financiador.",
+      ],
+      note:
+        "La medición, el monitoreo y la divulgación continúan durante la vida de la inversión. EFI no garantiza la aprobación de un financiamiento, una reducción del costo de capital ni el acceso al capital: prepara los activos para que los financiadores puedan evaluarlos.",
+    },
+    rules: {
+      eyebrow: "Reglas transversales",
+      title: "Cuatro reglas que recorren las tres dimensiones.",
+      items: [
+        { title: "Puerta de admisión", text: "Antes de cualquier valoración detallada: legalidad, elegibilidad, aceptabilidad y criterios de sostenibilidad." },
+        { title: "Evidencia antes de la etiqueta", text: "El alineamiento se completa y se verifica antes de afirmar una etiqueta verde." },
+        { title: "Hilo de trazabilidad", text: "Lo que se mide al inicio acompaña al activo durante todo el ciclo, hasta el financiador." },
+        { title: "La agregación no genera energía", text: "Puede mejorar la diversificación y la eficiencia financiera. No crea energía adicional." },
+      ],
+      outputLabel: "Salida de EFI: ",
+      output:
+        "activos o portafolios preparados para la evaluación y eventual aprobación de los financiadores, con documentación financiera y no financiera verificable.",
+      back: "De dónde vienen las hipótesis",
+      backHref: "/es/3labs",
+      next: "Quién captura el valor",
+      nextHref: "/es/energia-empresa-capital",
+    },
   },
-  {
-    title: "Delimitar el perímetro",
-    text: "Declaramos dónde se mide. Si varios recursos interactúan, evaluamos la configuración conjunta y evitamos la doble contabilización.",
+  en: {
+    homeHref: "/en",
+    hero: {
+      eyebrow: "EFI — Energy Finance Integration",
+      title: "From energy value to sustainable capital.",
+      text: "EFI turns energy opportunities into assets and portfolios that capital can evaluate, compare and structure. It is an integration framework, not an index.",
+      primary: "See the three dimensions",
+      secondary: "EFI applied to utilities",
+    },
+    dims: {
+      eyebrow: "Three dimensions, three boundaries",
+      title: "Discover at the system. Measure and finance at the perimeter. Pool and transfer at the portfolio.",
+      description:
+        "Each dimension works on a declared measurement boundary. An admission gate comes first; traceability runs through the whole cycle.",
+      gate: "Admission gate: legality · eligibility · acceptability · sustainability",
+      boundaryLabel: "Boundary",
+      thread: "Traceability thread over the whole life of the investment",
+      caption:
+        "System → perimeter → portfolio. Energy management (EMS) is an operating layer that enables the interface between D2 and D3; it is not a fourth dimension.",
+    },
+    boundaries: [
+      { code: "D1", name: "Discover", boundary: "System", text: "Where and when value exists in the energy system." },
+      { code: "D2", name: "Separate · Evaluate, separate and normalize", boundary: "Perimeter", text: "Which part of that value the enterprise captures, measured to a common standard." },
+      { code: "D3", name: "Transfer · Structure and transfer", boundary: "Portfolio", text: "How it is pooled and handed to whoever is best placed to finance it." },
+    ],
+    d1: {
+      title: "Discover: where and when value exists.",
+      points: [
+        "We identify the constraints that bind the energy system and the marginal value of relaxing them, using optimization models and scenario analysis.",
+        "We evaluate technology alternatives, avoided costs and location- and time-specific signals, and translate them under real tariffs.",
+        "We compare present conditions with plausible future scenarios coming from 3Labs.",
+      ],
+      index: "EFI index = MEV / LCOE",
+      indexText:
+        "The index compares marginal energy value (MEV) with the levelized cost of energy (LCOE). It is a diagnostic: it guides. The decision rests on the risk-adjusted incremental net present value of the portfolio.",
+      resultLabel: "Result: ",
+      result: "opportunities and evidence of incremental value. It is not a credit approval.",
+    },
+    d2: {
+      title: "Evaluate, separate and normalize.",
+      points: [
+        { title: "Evaluate inside the enterprise", text: "Incremental cash flows, liquidity, solvency, financial and non-financial risks, financial materiality and the materiality of environmental and social impacts." },
+        { title: "Set the perimeter", text: "We declare where measurement happens. When several resources interact, we evaluate the joint configuration and avoid double counting." },
+        { title: "Measure and verify", text: "Against declared baselines, adjusting for relevant conditions, identifying uncertainty and documenting traceability, over the whole life of the investment." },
+      ],
+      heartLabel: "The heart of D2",
+      heart: "Normalization connects distributed energy infrastructure with institutional green finance.",
+      normalization: [
+        "We do not make technologies uniform: we make criteria, comparable units and the quality of evidence uniform.",
+        "We distinguish electricity, heat, capacity and flexibility, monetary flows and environmental results. We never add up incompatible quantities.",
+        "We standardize contractual, financial and non-financial information so that heterogeneous assets can be pooled into comparable portfolios without hiding their differences in risk.",
+      ],
+      precedentLabel: "An institutional precedent",
+      precedent:
+        "Spain recognizes verified energy savings through its energy-saving certificates (CAE, known as white certificates). They show how a saving is normalized: baseline, boundary, method and independent verification. A savings certificate is neither a carbon credit nor a cash flow.",
+      localLabel: "The local reference",
+      local:
+        "Costa Rica's Sustainable Finance Taxonomy guides the assessment: the technical criteria for each activity, substantial contribution, do no significant harm and the applicable safeguards. Being eligible is not the same as demonstrating alignment, and a double-materiality assessment is not, by itself, a taxonomy certification.",
+      protocol:
+        "Trinomio is working on a measurement and verification protocol inspired by IPMVP principles. It is a proposal in development, not a certified standard.",
+    },
+    d3: {
+      title: "Structure and transfer.",
+      quote: "Viability does not guarantee bankability. Bankability is built.",
+      quote2: "Nor does bankability guarantee green eligibility.",
+      points: [
+        "We turn the accumulated information into contractual, financial and institutional architecture.",
+        "We pool assets and evidence; allocate and mitigate risks; assess correlation and concentration.",
+        "We design payment waterfalls, guarantees, reserves, covenants and hedges according to the instrument and the risks.",
+        "We assess debt-service capacity, counterparties, permits, governance, physical and transition risks, environmental and social impacts and prudential requirements.",
+        "We consider loans, bonds, securitization or funds as appropriate, aligning each structure with the financier's risk-return profile and sustainability mandate.",
+      ],
+      note:
+        "Measurement, monitoring and disclosure continue over the life of the investment. EFI does not guarantee a financing approval, a lower cost of capital or access to capital: it prepares assets so that financiers can evaluate them.",
+    },
+    rules: {
+      eyebrow: "Cross-cutting rules",
+      title: "Four rules that run through all three dimensions.",
+      items: [
+        { title: "Admission gate", text: "Before any detailed valuation: legality, eligibility, acceptability and sustainability criteria." },
+        { title: "Evidence before the label", text: "Alignment is completed and verified before any green label is claimed." },
+        { title: "Traceability thread", text: "What is measured at the start stays with the asset through the whole cycle, all the way to the financier." },
+        { title: "Pooling does not create energy", text: "It can improve diversification and financial efficiency. It creates no additional energy." },
+      ],
+      outputLabel: "EFI output: ",
+      output:
+        "assets or portfolios ready for financiers' evaluation and possible approval, with verifiable financial and non-financial documentation.",
+      back: "Where hypotheses come from",
+      backHref: "/en/3labs",
+      next: "Who captures the value",
+      nextHref: "/en/enterprises",
+    },
   },
-  {
-    title: "Medir y verificar",
-    text: "Frente a líneas base declaradas, ajustando las condiciones relevantes, identificando la incertidumbre y documentando la trazabilidad, durante toda la vida de la inversión.",
-  },
-] as const;
-
-const normalization = [
-  "No homogeneizamos tecnologías: homogeneizamos criterios, unidades comparables y calidad de evidencia.",
-  "Distinguimos energía eléctrica, energía térmica, potencia y flexibilidad, flujos monetarios y resultados ambientales. No sumamos magnitudes incompatibles.",
-  "Estandarizamos la información contractual, financiera y no financiera para agregar activos heterogéneos en carteras comparables, sin ocultar sus diferencias de riesgo.",
-] as const;
-
-const d3 = [
-  "Convertimos la información acumulada en arquitectura contractual, financiera e institucional.",
-  "Agregamos activos y evidencias; asignamos y mitigamos riesgos; evaluamos correlación y concentración.",
-  "Diseñamos flujos de pago, garantías, reservas, covenants y coberturas según el instrumento y los riesgos.",
-  "Evaluamos capacidad de servicio de deuda, contrapartes, permisos, gobernanza, riesgos físicos y de transición, impactos ambientales y sociales y requisitos prudenciales.",
-  "Consideramos crédito, bonos, titularización o fondos según corresponda, alineando cada estructura al perfil de riesgo-rendimiento y al mandato de sostenibilidad del financiador.",
-] as const;
-
-const rules = [
-  {
-    title: "Puerta de admisión",
-    text: "Antes de cualquier valoración detallada: legalidad, elegibilidad, aceptabilidad y criterios de sostenibilidad.",
-  },
-  {
-    title: "Evidencia antes de la etiqueta",
-    text: "El alineamiento se completa y se verifica antes de afirmar una etiqueta verde.",
-  },
-  {
-    title: "Hilo de trazabilidad",
-    text: "Lo que se mide al inicio acompaña al activo durante todo el ciclo, hasta el financiador.",
-  },
-  {
-    title: "La agregación no genera energía",
-    text: "Puede mejorar la diversificación y la eficiencia financiera. No crea energía adicional.",
-  },
-] as const;
+};
 
 function DimensionHeader({ code, title }: { code: string; title: string }) {
   return (
     <div className="flex items-baseline gap-4">
-      <span className="text-3xl font-semibold text-trinomio-cyan sm:text-4xl">
-        {code}
-      </span>
-      <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-        {title}
-      </h2>
+      <span className="text-3xl font-semibold text-trinomio-cyan sm:text-4xl">{code}</span>
+      <h2 className="text-3xl font-semibold leading-tight text-white sm:text-4xl">{title}</h2>
     </div>
   );
 }
 
-// Marco institucional EFI (D1–D3). Español; la versión inglesa sigue en EfiSolution.
-export function EfiFramework() {
+// Marco institucional EFI (D1–D3), en español e inglés.
+export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
+  const t = copy[locale];
+
   return (
     <>
       <section className="relative overflow-hidden bg-trinomio-navy-deep px-5 py-20 text-white sm:px-8 lg:py-28">
@@ -101,25 +238,19 @@ export function EfiFramework() {
         <div className="relative mx-auto max-w-7xl">
           <Logo
             className="mb-12 rounded-full bg-white/[0.035] p-2 ring-1 ring-white/10"
-            href="/es"
+            href={t.homeHref}
             imageClassName="h-14 w-auto sm:h-16"
             priority
           />
-          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-trinomio-green">
-            EFI — Energy Finance Integration
-          </p>
+          <p className="text-sm font-semibold uppercase tracking-[0.24em] text-trinomio-green">{t.hero.eyebrow}</p>
           <h1 className="mt-10 max-w-6xl text-[clamp(2.3rem,9vw,3.25rem)] font-semibold leading-[1.05] sm:text-6xl sm:leading-[1.03] lg:text-7xl">
-            Del valor energético al capital sostenible.
+            {t.hero.title}
           </h1>
-          <p className="mt-8 max-w-4xl text-xl leading-8 text-[#E2E6E9]/92">
-            EFI transforma oportunidades energéticas en activos y carteras
-            evaluables, comparables y estructurables para el capital. Es un
-            marco de integración, no un índice.
-          </p>
+          <p className="mt-8 max-w-4xl text-xl leading-8 text-[#E2E6E9]/92">{t.hero.text}</p>
           <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href="#dimensiones">Ver las tres dimensiones</ButtonLink>
+            <ButtonLink href="#dimensiones">{t.hero.primary}</ButtonLink>
             <ButtonLink href="#aplicacion" variant="secondary">
-              EFI aplicado a distribuidoras
+              {t.hero.secondary}
             </ButtonLink>
           </div>
         </div>
@@ -127,37 +258,24 @@ export function EfiFramework() {
 
       <OrbitalDivider />
 
-      <section
-        className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-        id="dimensiones"
-      >
+      <section className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32" id="dimensiones">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Tres dimensiones, tres fronteras"
-            title="Descubrir en el sistema. Medir y financiar en el perímetro. Agrupar y transferir en el portafolio."
-            description="Cada dimensión trabaja sobre una frontera de medición declarada. Una puerta de admisión va primero; la trazabilidad recorre todo el ciclo."
-          />
+          <SectionHeading eyebrow={t.dims.eyebrow} title={t.dims.title} description={t.dims.description} />
           <figure className="diagram-stage relative mt-12 overflow-hidden p-5 sm:p-8">
             <div className="adaptive-grid absolute inset-0 opacity-30" />
             <p className="relative border border-dashed border-white/25 px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#E2E6E9]/80">
-              Puerta de admisión: legalidad · elegibilidad · aceptabilidad · sostenibilidad
+              {t.dims.gate}
             </p>
             <ol className="relative mt-4 grid gap-4 md:grid-cols-3">
-              {boundaries.map((item, index) => (
+              {t.boundaries.map((item, index) => (
                 <li className="diagram-card relative p-5" key={item.code}>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">
-                    Frontera: {item.boundary}
+                    {t.dims.boundaryLabel}: {item.boundary}
                   </p>
-                  <p className="mt-4 text-2xl font-semibold text-trinomio-cyan">
-                    {item.code}
-                  </p>
-                  <p className="mt-1 text-lg font-semibold leading-snug text-white">
-                    {item.name}
-                  </p>
-                  <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">
-                    {item.text}
-                  </p>
-                  {index < boundaries.length - 1 ? (
+                  <p className="mt-4 text-2xl font-semibold text-trinomio-cyan">{item.code}</p>
+                  <p className="mt-1 text-lg font-semibold leading-snug text-white">{item.name}</p>
+                  <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
+                  {index < t.boundaries.length - 1 ? (
                     <span
                       aria-hidden="true"
                       className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-trinomio-cyan md:block"
@@ -169,61 +287,43 @@ export function EfiFramework() {
               ))}
             </ol>
             <p className="relative mt-4 border-t border-trinomio-cyan/35 pt-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
-              Hilo de trazabilidad durante toda la vida de la inversión
+              {t.dims.thread}
             </p>
-            <figcaption className="relative mt-5 text-sm leading-6 text-[#E2E6E9]/72">
-              Sistema → perímetro → portafolio. La gestión energética (EMS) es
-              una capa operativa que habilita la interfaz entre D2 y D3; no es
-              una cuarta dimensión.
-            </figcaption>
+            <figcaption className="relative mt-5 text-sm leading-6 text-[#E2E6E9]/72">{t.dims.caption}</figcaption>
           </figure>
         </div>
       </section>
 
       <OrbitalDivider />
 
-      <section
-        className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
-        id="d1"
-      >
+      <section className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32" id="d1">
         <div className="mx-auto max-w-7xl">
-          <DimensionHeader code="D1" title="Descubrir: dónde y cuándo existe valor." />
+          <DimensionHeader code="D1" title={t.d1.title} />
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {d1.map((text) => (
+            {t.d1.points.map((text) => (
               <li className="context-node border p-5 text-sm leading-6 text-[#E2E6E9]/88" key={text}>
                 {text}
               </li>
             ))}
           </ul>
           <div className="accent-callout mt-8 grid gap-6 border p-6 md:grid-cols-[auto_1fr] md:items-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-trinomio-cyan">
-              Índice EFI = MEV / LCOE
-            </p>
-            <p className="text-sm leading-6 text-[#E2E6E9]/90">
-              El índice compara el valor energético marginal (MEV) con el costo
-              nivelado de la energía (LCOE). Es un diagnóstico: orienta. La
-              decisión corresponde al valor presente neto incremental del
-              portafolio, ajustado por riesgo.
-            </p>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-trinomio-cyan">{t.d1.index}</p>
+            <p className="text-sm leading-6 text-[#E2E6E9]/90">{t.d1.indexText}</p>
           </div>
           <p className="mt-6 text-sm leading-6 text-[#E2E6E9]/78">
-            <span className="font-semibold text-white">Resultado: </span>
-            oportunidades y evidencia de valor incremental. No es una
-            aprobación de crédito.
+            <span className="font-semibold text-white">{t.d1.resultLabel}</span>
+            {t.d1.result}
           </p>
         </div>
       </section>
 
       <OrbitalDivider />
 
-      <section
-        className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-        id="d2"
-      >
+      <section className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32" id="d2">
         <div className="mx-auto max-w-7xl">
-          <DimensionHeader code="D2" title="Evaluar, separar y normalizar." />
+          <DimensionHeader code="D2" title={t.d2.title} />
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {d2.map((item) => (
+            {t.d2.points.map((item) => (
               <li className="context-node border p-5" key={item.title}>
                 <h3 className="text-lg font-semibold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
@@ -232,15 +332,10 @@ export function EfiFramework() {
           </ul>
 
           <div className="diagram-stage relative mt-10 overflow-hidden border-trinomio-green/45 p-6 sm:p-8">
-            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-trinomio-green">
-              El corazón de D2
-            </p>
-            <p className="mt-4 text-2xl font-semibold leading-snug text-white sm:text-3xl">
-              La normalización conecta la infraestructura energética distribuida
-              con las finanzas verdes institucionales.
-            </p>
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-trinomio-green">{t.d2.heartLabel}</p>
+            <p className="mt-4 text-2xl font-semibold leading-snug text-white sm:text-3xl">{t.d2.heart}</p>
             <ul className="mt-8 grid gap-4 md:grid-cols-3">
-              {normalization.map((text) => (
+              {t.d2.normalization.map((text) => (
                 <li className="text-sm leading-6 text-[#E2E6E9]/88" key={text}>
                   {text}
                 </li>
@@ -249,89 +344,48 @@ export function EfiFramework() {
           </div>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
-            <article className="flow-card border border-white/12 bg-white/[0.035] p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
-                Un precedente institucional
-              </p>
-              <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/88">
-                España reconoce ahorros de energía verificados mediante sus
-                certificados de ahorro energético (CAE, conocidos como
-                certificados blancos). Es una referencia de cómo se normaliza un
-                ahorro: línea base, frontera, método y verificación
-                independiente. Un certificado de ahorro no es un crédito de
-                carbono ni un flujo de caja.
-              </p>
-            </article>
-            <article className="flow-card border border-white/12 bg-white/[0.035] p-6">
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
-                La referencia local
-              </p>
-              <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/88">
-                La Taxonomía de Finanzas Sostenibles de Costa Rica orienta la
-                evaluación: criterios técnicos de cada actividad, contribución
-                sustancial, no causar daño significativo y salvaguardas
-                aplicables. Ser elegible no es lo mismo que demostrar
-                alineamiento, y una evaluación de doble materialidad no equivale
-                por sí sola a una certificación taxonómica.
-              </p>
-            </article>
+            {[
+              { label: t.d2.precedentLabel, text: t.d2.precedent },
+              { label: t.d2.localLabel, text: t.d2.local },
+            ].map((item) => (
+              <article className="flow-card border border-white/12 bg-white/[0.035] p-6" key={item.label}>
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">{item.label}</p>
+                <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/88">{item.text}</p>
+              </article>
+            ))}
           </div>
-          <p className="mt-6 text-sm leading-6 text-[#E2E6E9]/72">
-            Trinomio trabaja en un protocolo de medición y verificación
-            inspirado en los principios IPMVP. Es una propuesta en desarrollo,
-            no una norma certificada.
-          </p>
+          <p className="mt-6 text-sm leading-6 text-[#E2E6E9]/72">{t.d2.protocol}</p>
         </div>
       </section>
 
       <OrbitalDivider />
 
-      <section
-        className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32"
-        id="d3"
-      >
+      <section className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32" id="d3">
         <div className="mx-auto max-w-7xl">
-          <DimensionHeader code="D3" title="Estructurar y transferir." />
+          <DimensionHeader code="D3" title={t.d3.title} />
           <div className="accent-callout mt-10 border p-6">
-            <p className="text-2xl font-semibold leading-snug text-white sm:text-3xl">
-              La viabilidad no garantiza la bancabilidad. La bancabilidad se
-              construye.
-            </p>
-            <p className="mt-3 text-base leading-7 text-[#E2E6E9]/88">
-              Tampoco la bancabilidad garantiza la elegibilidad verde.
-            </p>
+            <p className="text-2xl font-semibold leading-snug text-white sm:text-3xl">{t.d3.quote}</p>
+            <p className="mt-3 text-base leading-7 text-[#E2E6E9]/88">{t.d3.quote2}</p>
           </div>
           <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-            {d3.map((text, index) => (
+            {t.d3.points.map((text, index) => (
               <li className="context-node border p-5" key={text}>
                 <span className="text-sm text-trinomio-cyan">0{index + 1}</span>
                 <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/88">{text}</p>
               </li>
             ))}
           </ul>
-          <p className="mt-6 max-w-4xl text-sm leading-6 text-[#E2E6E9]/72">
-            La medición, el monitoreo y la divulgación continúan durante la
-            vida de la inversión. EFI no garantiza la aprobación de un
-            financiamiento, una reducción del costo de capital ni el acceso al
-            capital: prepara los activos para que los financiadores puedan
-            evaluarlos.
-          </p>
+          <p className="mt-6 max-w-4xl text-sm leading-6 text-[#E2E6E9]/72">{t.d3.note}</p>
         </div>
       </section>
 
       <OrbitalDivider />
 
-      <section
-        className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32"
-        id="reglas"
-      >
+      <section className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32" id="reglas">
         <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Reglas transversales"
-            title="Cuatro reglas que recorren las tres dimensiones."
-          />
+          <SectionHeading eyebrow={t.rules.eyebrow} title={t.rules.title} />
           <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {rules.map((item) => (
+            {t.rules.items.map((item) => (
               <li className="diagram-card p-5" key={item.title}>
                 <h3 className="text-lg font-semibold text-white">{item.title}</h3>
                 <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
@@ -340,15 +394,13 @@ export function EfiFramework() {
           </ul>
           <div className="mt-12 grid gap-6 lg:grid-cols-[1fr_auto] lg:items-center">
             <p className="text-base leading-7 text-[#E2E6E9]/90">
-              <span className="font-semibold text-white">Salida de EFI: </span>
-              activos o portafolios preparados para la evaluación y eventual
-              aprobación de los financiadores, con documentación financiera y
-              no financiera verificable.
+              <span className="font-semibold text-white">{t.rules.outputLabel}</span>
+              {t.rules.output}
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/es/3labs">De dónde vienen las hipótesis</ButtonLink>
-              <ButtonLink href="/es/energia-empresa-capital" variant="secondary">
-                Quién captura el valor
+              <ButtonLink href={t.rules.backHref}>{t.rules.back}</ButtonLink>
+              <ButtonLink href={t.rules.nextHref} variant="secondary">
+                {t.rules.next}
               </ButtonLink>
             </div>
           </div>

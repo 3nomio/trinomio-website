@@ -4,7 +4,7 @@ import "../globals.css";
 export const metadata: Metadata = {
   title: "Trinomio | Energy → Firm ← Capital",
   description:
-    "Trinomio turns energy surplus into bankable assets through the firm layer between energy functions and capital-market discipline.",
+    "Value moves. Trinomio anticipates the forces reshaping the economy, demonstrates and structures energy value, and incubates enterprises able to capture it.",
 };
 
 export default function EnglishRootLayout({

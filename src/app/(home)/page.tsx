@@ -23,9 +23,9 @@ export default function Home() {
         <LanguageGatewayDiagram />
 
         <p className="mt-7 max-w-2xl text-base font-semibold leading-7 text-white sm:text-lg">
-          Energy value into bankable infrastructure.
-          <span className="block text-[#E2E6E9]/86">
-            Valor energético en infraestructura bancable.
+          Value moves. We build enterprises to capture it.
+          <span className="block text-[#E2E6E9]/86" lang="es">
+            El valor se mueve. Construimos empresas para capturarlo.
           </span>
         </p>
 

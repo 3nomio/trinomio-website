@@ -1,15 +1,15 @@
 import { ButtonLink } from "@/components/ButtonLink";
-import { CapitalLayerDiagram } from "@/components/CapitalLayerDiagram";
 import { RegulatoryFramework } from "@/components/RegulatoryFramework";
 import { EnglishMicroNav } from "@/components/EnglishMicroNav";
 import { Footer } from "@/components/Footer";
 import { SectionHeading } from "@/components/SectionHeading";
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Costa Rica Energy Transition Opportunity | Trinomio",
+  title: "Transition — Costa Rica | Trinomio",
   description:
-    "Costa Rica's energy transition as a capital-market opportunity for structured cash-flow assets, bankable contracts, and capital recycling.",
+    "Why the economy is changing: technology, energy security, regulation and climate, with Costa Rica as the application environment and Central America as the calibration horizon.",
 };
 
 const audienceCards = [
@@ -35,13 +35,6 @@ const audienceCards = [
   },
 ] as const;
 
-const structuringSteps = [
-  "Structure asset",
-  "Govern cash flow",
-  "Compress risk",
-  "Refinance, pool, securitize, or transfer into capital-market vehicles",
-] as const;
-
 export default function CostaRicaOpportunityPage() {
   return (
     <>
@@ -52,15 +45,17 @@ export default function CostaRicaOpportunityPage() {
       <section className="relative z-10 mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:px-8 lg:grid-cols-[0.9fr_0.62fr] lg:items-end lg:py-24">
         <div>
           <p className="text-sm font-semibold uppercase tracking-[0.24em] text-trinomio-cyan">
-            Costa Rica opportunity
+            Transition · Costa Rica
           </p>
           <h1 className="mt-6 max-w-5xl text-4xl font-semibold leading-tight sm:text-6xl">
-            Costa Rica&apos;s Energy Transition as a Capital-Market Opportunity
+            Why the economy is changing, and what it means for energy value.
           </h1>
           <p className="mt-7 max-w-3xl text-lg leading-8 text-[#E2E6E9]/90">
-            Trinomio helps international partners convert long-term energy
-            contracts into structured, bankable cash-flow assets with a pathway
-            toward capital recycling.
+            Technology, energy security, regulation and climate are shifting
+            the economic and energy regime, with effects on competitiveness,
+            investment and how firms are organized. The transition is not a
+            fixed destination: value moves, and enterprises must be able to
+            follow it.
           </p>
         </div>
 
@@ -69,38 +64,9 @@ export default function CostaRicaOpportunityPage() {
             Energy → Firm ← Capital
           </p>
           <p className="mt-4 text-xl font-semibold leading-tight text-white">
-            Trinomio is the local structuring partner that connects energy
-            potential, governed execution, and capital discipline.
+            The enterprise is the interface between the physics of energy and
+            the risk logic of capital.
           </p>
-        </div>
-      </section>
-
-      <section className="relative z-10 border-y border-white/10 bg-white/[0.025] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1fr]">
-          <SectionHeading
-            eyebrow="Opportunity thesis"
-            title="Not only project development. Capital structuring."
-            description="Costa Rica's energy transition can be read as a platform for long-term contractual cash flows. The strategic question is how those cash flows are governed, risk-adjusted, and structured so they can become bankable investment assets."
-          />
-          <div className="grid gap-4 sm:grid-cols-2">
-            <article className="border border-white/10 bg-white/[0.04] p-5">
-              <h2 className="text-xl font-semibold text-white">
-                Traditional model
-              </h2>
-              <p className="mt-4 text-sm leading-6 text-[#E2E6E9]/84">
-                Build asset → sign PPA/EaaS → hold to maturity.
-              </p>
-            </article>
-            <article className="border border-trinomio-cyan/24 bg-trinomio-cyan/10 p-5">
-              <h2 className="text-xl font-semibold text-white">
-                Trinomio-oriented model
-              </h2>
-              <p className="mt-4 text-sm leading-6 text-[#E2E6E9]/88">
-                Structure asset → govern cash flow → compress risk → create a
-                pathway toward liquidity and faster capital recycling.
-              </p>
-            </article>
-          </div>
         </div>
       </section>
 
@@ -134,53 +100,6 @@ export default function CostaRicaOpportunityPage() {
         <RegulatoryFramework locale="en" />
       </section>
 
-      <section className="relative z-10 border-y border-white/10 bg-white/[0.025] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto max-w-7xl">
-          <SectionHeading
-            eyebrow="Structured cash-flow assets"
-            title="From long-term PPAs to capital-market participation"
-            description="Long-term PPA and EaaS contracts do not become bankable automatically. They need governance, underwriting discipline, enforceable controls, and an execution layer that capital can evaluate."
-          />
-          <div className="mt-10 grid gap-4 md:grid-cols-4">
-            {structuringSteps.map((step, index) => (
-              <article
-                className="min-h-40 border border-white/10 bg-white/[0.04] p-5"
-                key={step}
-              >
-                <span className="text-sm text-trinomio-cyan">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <h2 className="mt-6 text-lg font-semibold leading-tight text-white">
-                  {step}
-                </h2>
-              </article>
-            ))}
-          </div>
-          <p className="mt-8 max-w-4xl text-base leading-7 text-[#E2E6E9]/88">
-            The target is not a guaranteed exit. It is a capital-recycling
-            pathway: structure the cash-flow asset today so future refinancing,
-            pooling, securitization, and capital-market participation can be
-            evaluated with stronger institutional evidence.
-          </p>
-        </div>
-      </section>
-
-      <section
-        className="relative z-10 mx-auto max-w-7xl scroll-mt-24 px-5 py-16 sm:px-8 lg:py-20"
-        id="capital-layer"
-      >
-        <SectionHeading
-          eyebrow="Capital layer"
-          title="The capital layer: more than a fund"
-          description="Capital does not arrive through a single route, nor does it stay forever. It enters, is held, is realised and goes back to work."
-        />
-        <CapitalLayerDiagram locale="en" />
-        <p className="mt-10 max-w-4xl text-sm leading-6 text-[#E2E6E9]/70">
-          Structures subject to the applicable legal and regulatory framework.
-          This content is not an offer or a solicitation of investment.
-        </p>
-      </section>
-
       <section className="relative z-10 mx-auto max-w-7xl px-5 py-16 sm:px-8 lg:py-20">
         <SectionHeading
           eyebrow="Who this is for"
@@ -201,32 +120,34 @@ export default function CostaRicaOpportunityPage() {
         </div>
       </section>
 
-      <section className="relative z-10 border-t border-white/10 bg-white/[0.03] px-5 py-16 sm:px-8 lg:py-20">
-        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[0.72fr_1fr] lg:items-center">
+      <section className="relative z-10 border-t border-white/10 bg-white/[0.03] px-5 py-16 sm:px-8 lg:py-20" id="context-to-method">
+        <div className="mx-auto max-w-7xl">
           <SectionHeading
-            eyebrow="Trinomio's role"
-            title="The governed firm layer between energy and capital"
-            description="Trinomio works as the local structuring partner for energy potential that needs to become executable, monitored, risk-compressed, and financeable."
+            eyebrow="From context to method"
+            title="Costa Rica is the application environment. Central America, the calibration horizon."
+            description="An opportunity is not yet a confirmed fact. Trinomio's method separates what is already in force from what is under discussion, and tests each hypothesis before structuring it. Each country needs its own calibration; Central America is a horizon, not a completed expansion."
           />
-          <div className="border border-trinomio-cyan/22 bg-trinomio-cyan/10 p-6">
-            <p className="text-3xl font-semibold leading-tight text-white sm:text-4xl">
-              Energy → Firm ← Capital
-            </p>
-            <p className="mt-5 text-base leading-7 text-[#E2E6E9]/88">
-              The firm layer converts long-term energy contracts into structured
-              cash-flow assets that banks, funds, DFIs, strategic partners, and
-              regional capital-market actors can underwrite with greater
-              discipline.
-            </p>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href="/en/contact">
-                Explore Costa Rica&apos;s energy-transition opportunity with
-                Trinomio -&gt;
-              </ButtonLink>
-              <ButtonLink href="/en" variant="secondary">
-                Back to English overview -&gt;
-              </ButtonLink>
-            </div>
+          <div className="mt-10 grid gap-4 md:grid-cols-3">
+            {[
+              { name: "3Labs", text: "Anticipates where value is moving.", href: "/en/3labs" },
+              { name: "EFI", text: "Demonstrates and structures that value.", href: "/en/efi" },
+              { name: "Enterprises", text: "Capture and renew it over time.", href: "/en/enterprises" },
+            ].map((item) => (
+              <Link
+                className="group border border-white/10 bg-white/[0.04] p-5 transition hover:-translate-y-0.5 hover:border-trinomio-cyan/45 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-trinomio-cyan"
+                href={item.href}
+                key={item.name}
+              >
+                <p className="text-2xl font-semibold text-white">{item.name}</p>
+                <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
+                <span className="mt-5 block text-sm font-semibold text-trinomio-cyan group-hover:text-white">
+                  See -&gt;
+                </span>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-10">
+            <ButtonLink href="/en/contact">Start a conversation -&gt;</ButtonLink>
           </div>
         </div>
       </section>

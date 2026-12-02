@@ -110,18 +110,18 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
       },
     ],
     roles: {
-      eyebrow: "Laboratorio y vasija",
-      title: "Quién diseña y quién opera",
+      eyebrow: "Roles",
+      title: "Trinomio descubre; la empresa sostiene; Aureon Nexus transfiere.",
       items: [
         {
           name: "Trinomio · 3Labs",
-          role: "El laboratorio",
-          text: "Diseña la arquitectura Energía → Empresa ← Capital y el método.",
+          role: "Descubre",
+          text: "Aporta el capital intelectual —el método EFI, los modelos y la calibración por país— sin ser dueño de activos.",
         },
         {
           name: "Aureon Nexus",
-          role: "La vasija",
-          text: "Opera lo que el laboratorio diseña: forma las Empresas Energéticas, tiene los contratos y lleva los activos a operación.",
+          role: "Transfiere",
+          text: "Forma las Empresas Energéticas, las agrupa en una cartera y las lleva al capital.",
         },
       ],
       availability:
@@ -151,15 +151,15 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
   en: {
     hero: {
       eyebrow: "3Labs",
-      title: "3Labs: Trinomio's laboratory",
+      title: "We anticipate where value is moving.",
       intro:
-        "The energy transition opens opportunities before they have a price, a contract or a rule. 3Labs is the laboratory where Trinomio reads them, gives them measure and turns them into firms that capital can finance.",
+        "3Labs is Trinomio's sector-foresight capability. The transition opens opportunities before they have a price, a contract or a rule: we read the forces that create them, size their windows and prepare enterprises to capture them.",
     },
     method: {
       eyebrow: "Method",
-      title: "Our method has three steps: Sense, Size and Transform.",
+      title: "Sense, Size and Transform: the operating verbs of Trinomio and of the enterprise.",
       description:
-        "It is not a sequence that ends. It is a cycle: what we learn by building returns to the laboratory and sharpens what we sense next.",
+        "It is not a sequence that ends. It is a cycle: what we learn by building returns to the laboratory and sharpens what we sense next. EFI is the technical and financial framework that tests what these verbs produce.",
     },
     cycle: { label: "3Labs cycle", text: "what we learn returns to the laboratory" },
     loop: ["Energy", "Firm", "Capital"],
@@ -171,10 +171,10 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
         subtitle: "Reading what has no price yet",
         paragraphs: [
           "Before an opportunity shows up in a contract or a tariff, it is already forming. It forms in draft laws, in technological change, in climate change, in public concern and in the pressures of geopolitics.",
-          "Sensing means reading those forces in time. We ask which of them could fit into the current structure of the electricity system, and which could change it altogether.",
+          "Sensing means detecting signals and early changes in time, including peripheral indicators: the edges of the system where something starts to move before the core indicators confirm it.",
         ],
         closing:
-          "The result is not an opinion: it is a direction. Sensing tells us which assets are worth forming, and when.",
+          "The result is not an opinion: it is a direction. Sensing tells us where to look, and when.",
         panelLabel: "Where an opportunity forms",
         cues: [
           "draft laws",
@@ -189,11 +189,11 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
         title: "SIZE",
         subtitle: "Giving measure to what was sensed",
         paragraphs: [
-          "A direction is not yet a business. Sizing means drawing its limits: separating what earns revenue from what only promises it, measuring the risk and deciding what size it can support.",
-          "Sizing is also recombining. Sometimes value appears when we join pieces that are weak on their own.",
+          "A direction is not yet a business. Sizing means measuring the window of opportunity: its scenarios, its economic effects, its likely duration and the resources it requires.",
+          "Sizing is also recombining. Sometimes value appears when we join pieces that are weak on their own. An instrument panel lets us go deeper into each link of the chain.",
         ],
         closing:
-          "Only opportunities whose energy value covers their cost move forward. The rest stay in the laboratory.",
+          "Only hypotheses whose energy value can cover their cost move on to EFI. The rest stay in the laboratory.",
         panelLabel: "An example",
         example: [
           "The sun produces more in dry years. Water in a small hydro plant produces more in wet years.",
@@ -204,10 +204,10 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
       {
         id: "transform",
         title: "TRANSFORM",
-        subtitle: "Turning measure into a firm",
+        subtitle: "Preparing before the advantage runs out",
         paragraphs: [
-          "Transforming means acting. We form an Energy Enterprise: an energy company structured to be financeable. It has a business model, contracts, rights, measurement and governance, so capital can understand it, measure it and finance it.",
-          "The enterprise then builds its first asset, proves its cash flow and reaches market financing. The capital released goes back to work in the next asset or in a new Energy Enterprise.",
+          "Transforming means acting in time: building capabilities and reconfiguring resources and business models before the current advantage runs out. Intellectual capital, relational capital and technology options are what make that possible.",
+          "When a hypothesis passes validation, we form an Energy Enterprise: an energy company structured to be financeable, with a business model, contracts, rights, measurement and governance.",
         ],
         closing:
           "Each cycle leaves learning behind. That learning returns to the laboratory and improves what we sense and size next.",
@@ -222,18 +222,18 @@ export const threeLabsCopy: Record<"es" | "en", ThreeLabsCopy> = {
       },
     ],
     roles: {
-      eyebrow: "Laboratory and vessel",
-      title: "Who designs and who operates",
+      eyebrow: "Roles",
+      title: "Trinomio discovers; the enterprise sustains; Aureon Nexus transfers.",
       items: [
         {
           name: "Trinomio · 3Labs",
-          role: "The laboratory",
-          text: "Designs the Energy → Firm ← Capital architecture and the method.",
+          role: "Discovers",
+          text: "Provides the intellectual capital — the EFI method, the models and country calibration — without owning assets.",
         },
         {
           name: "Aureon Nexus",
-          role: "The vessel",
-          text: "Operates what the laboratory designs: it forms the Energy Enterprises, holds the contracts and brings the assets into operation.",
+          role: "Transfers",
+          text: "Forms the Energy Enterprises, pools them into a portfolio and brings them to capital.",
         },
       ],
       availability:
