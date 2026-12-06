@@ -2,6 +2,7 @@ import { ButtonLink } from "@/components/ButtonLink";
 import { Logo } from "@/components/Logo";
 import { OrbitalDivider } from "@/components/OrbitalDivider";
 import { SectionHeading } from "@/components/SectionHeading";
+import { Fragment } from "react";
 
 type Locale = "es" | "en";
 type Item = { title: string; text: string };
@@ -9,8 +10,19 @@ type Item = { title: string; text: string };
 type FrameworkCopy = {
   homeHref: string;
   hero: { eyebrow: string; title: string; text: string; primary: string; secondary: string };
-  dims: { eyebrow: string; title: string; description: string; gate: string; boundaryLabel: string; thread: string; caption: string };
-  boundaries: readonly { code: string; name: string; boundary: string; text: string }[];
+  dims: {
+    eyebrow: string;
+    title: string;
+    description: string;
+    figureTitle: string;
+    gate: string;
+    boundaryLabel: string;
+    connectors: readonly [string, string];
+    statement: string;
+    thread: string;
+    caption: string;
+  };
+  boundaries: readonly { code: string; name: string; boundary: string; text: string; steps: readonly string[] }[];
   d1: {
     title: string;
     lead: string;
@@ -36,6 +48,13 @@ type FrameworkCopy = {
   rules: { eyebrow: string; title: string; items: readonly Item[]; outputLabel: string; output: string; back: string; backHref: string; next: string; nextHref: string };
 };
 
+// EFI 02 tones: Energy (cyan), Firm (green), Capital (electric blue).
+const DIMENSION_TONES = [
+  { border: "border-t-trinomio-cyan", text: "text-trinomio-cyan" },
+  { border: "border-t-trinomio-green", text: "text-trinomio-green" },
+  { border: "border-t-trinomio-blue", text: "text-trinomio-blue" },
+] as const;
+
 const copy: Record<Locale, FrameworkCopy> = {
   es: {
     homeHref: "/es",
@@ -51,16 +70,19 @@ const copy: Record<Locale, FrameworkCopy> = {
       title: "Descubrir el valor en el sistema. Evaluar cuánto captura la empresa. Estructurarlo para atraer capital.",
       description:
         "Cada dimensión trabaja sobre una frontera de medición declarada. Una puerta de admisión va primero; la trazabilidad recorre todo el ciclo.",
+      figureTitle: "Del potencial energético al valor invertible",
       gate: "Puerta de admisión: legalidad · elegibilidad · aceptabilidad · sostenibilidad",
       boundaryLabel: "Frontera",
+      connectors: ["Tarifas · regulación · contratos", "Estructuración · riesgos"],
+      statement: "El valor del sistema no se convierte automáticamente en flujo de caja de la empresa.",
       thread: "Hilo de trazabilidad durante toda la vida de la inversión",
       caption:
         "Sistema → perímetro → portafolio. La gestión energética (EMS) es una capa operativa que habilita la interfaz entre D2 y D3; no es una cuarta dimensión.",
     },
     boundaries: [
-      { code: "D1", name: "Descubrimiento de Valor", boundary: "Energía · Sistema", text: "¿Dónde, cuándo y cómo puede crearse valor económico?" },
-      { code: "D2", name: "Evaluación del Valor", boundary: "Empresa · Perímetro", text: "¿Cuánto de ese valor puede capturar la empresa?" },
-      { code: "D3", name: "Estructuración del Valor", boundary: "Capital · Portafolio", text: "¿Cómo puede ese valor atraer capital?" },
+      { code: "D1", name: "Descubrimiento de Valor", boundary: "Energía · Sistema", text: "¿Dónde, cuándo y cómo puede crearse valor económico?", steps: ["Potencial de los recursos", "Valor económico para el sistema"] },
+      { code: "D2", name: "Evaluación del Valor", boundary: "Empresa · Perímetro", text: "¿Cuánto de ese valor puede capturar la empresa?", steps: ["Valor económico capturable", "Flujos de caja de la empresa", "Oportunidades de inversión normalizadas"] },
+      { code: "D3", name: "Estructuración del Valor", boundary: "Capital · Portafolio", text: "¿Cómo puede ese valor atraer capital?", steps: ["Asignación de riesgos y financiamiento", "Activos estructurados para ser financiables e invertibles"] },
     ],
     d1: {
       title: "Descubrimiento de Valor: dónde, cuándo y cómo puede crearse valor económico.",
@@ -156,16 +178,19 @@ const copy: Record<Locale, FrameworkCopy> = {
       title: "Discover value in the system. Evaluate how much the enterprise captures. Structure it to attract capital.",
       description:
         "Each dimension works on a declared measurement boundary. An admission gate comes first; traceability runs through the whole cycle.",
+      figureTitle: "From energy potential to investable value",
       gate: "Admission gate: legality · eligibility · acceptability · sustainability",
       boundaryLabel: "Boundary",
+      connectors: ["Tariffs · regulation · contracts", "Structuring · risk"],
+      statement: "System value does not automatically become enterprise cash flow.",
       thread: "Traceability thread over the whole life of the investment",
       caption:
         "System → perimeter → portfolio. Energy management (EMS) is an operating layer that enables the interface between D2 and D3; it is not a fourth dimension.",
     },
     boundaries: [
-      { code: "D1", name: "Value Discovery", boundary: "Energy · System", text: "Where, when and how can economic value be created?" },
-      { code: "D2", name: "Value Evaluation", boundary: "Firm · Perimeter", text: "How much of that value can the enterprise capture?" },
-      { code: "D3", name: "Value Structuring", boundary: "Capital · Portfolio", text: "How can that value attract capital?" },
+      { code: "D1", name: "Value Discovery", boundary: "Energy · System", text: "Where, when and how can economic value be created?", steps: ["Physical resource potential", "Economic value for the system"] },
+      { code: "D2", name: "Value Evaluation", boundary: "Firm · Perimeter", text: "How much of that value can the enterprise capture?", steps: ["Capturable economic value", "Enterprise cash flows", "Normalized investment opportunities"] },
+      { code: "D3", name: "Value Structuring", boundary: "Capital · Portfolio", text: "How can that value attract capital?", steps: ["Risk allocation and financing", "Assets structured to be bankable and investable"] },
     ],
     d1: {
       title: "Value Discovery: where, when and how economic value can be created.",
@@ -298,26 +323,58 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
             <p className="relative border border-dashed border-white/25 px-4 py-2 text-center text-xs font-semibold uppercase tracking-[0.18em] text-[#E2E6E9]/80">
               {t.dims.gate}
             </p>
-            <ol className="relative mt-4 grid gap-4 md:grid-cols-3">
-              {t.boundaries.map((item, index) => (
-                <li className="diagram-card relative p-5" key={item.code}>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">
-                    {item.boundary}
-                  </p>
-                  <p className="mt-4 text-2xl font-semibold text-trinomio-cyan">{item.code}</p>
-                  <p className="mt-1 text-lg font-semibold leading-snug text-white">{item.name}</p>
-                  <p className="mt-3 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
-                  {index < t.boundaries.length - 1 ? (
-                    <span
-                      aria-hidden="true"
-                      className="absolute -right-3 top-1/2 z-10 hidden -translate-y-1/2 text-trinomio-cyan md:block"
-                    >
-                      →
-                    </span>
-                  ) : null}
-                </li>
-              ))}
+            <p className="relative mt-6 text-sm font-semibold uppercase tracking-[0.18em] text-white">{t.dims.figureTitle}</p>
+            <ol className="relative mt-4 grid items-stretch gap-3 lg:grid-cols-[1fr_6.5rem_1fr_6.5rem_1fr] lg:gap-2">
+              {t.boundaries.map((item, index) => {
+                const tone = DIMENSION_TONES[index];
+                return (
+                  <Fragment key={item.code}>
+                    <li className={`diagram-card relative flex flex-col border-t-4 p-5 ${tone.border}`}>
+                      <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${tone.text}`}>
+                        {item.boundary} · {item.code}
+                      </p>
+                      <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{item.name}</h3>
+                      <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
+                      <ol className="mt-5 grid gap-1">
+                        {item.steps.map((step, stepIndex) => (
+                          <li className="grid gap-1" key={step}>
+                            <span
+                              className={`border border-white/12 bg-white/[0.05] px-3 py-2 text-center text-sm leading-5 ${
+                                stepIndex === item.steps.length - 1 ? "font-semibold text-white" : "text-[#E2E6E9]/90"
+                              }`}
+                            >
+                              {step}
+                            </span>
+                            {stepIndex < item.steps.length - 1 ? (
+                              <span aria-hidden="true" className={`text-center text-sm leading-none ${tone.text}`}>
+                                ↓
+                              </span>
+                            ) : null}
+                          </li>
+                        ))}
+                      </ol>
+                    </li>
+                    {index < t.boundaries.length - 1 ? (
+                      <li
+                        aria-label={`${item.code} → ${t.boundaries[index + 1].code}: ${t.dims.connectors[index]}`}
+                        className="flex flex-col items-center justify-center gap-1 py-1 text-center lg:py-0"
+                      >
+                        <span aria-hidden="true" className="text-2xl leading-none text-trinomio-cyan">
+                          <span className="lg:hidden">↓</span>
+                          <span className="hidden lg:inline">→</span>
+                        </span>
+                        <span aria-hidden="true" className="text-xs font-semibold leading-5 text-[#E2E6E9]/82">
+                          {t.dims.connectors[index]}
+                        </span>
+                      </li>
+                    ) : null}
+                  </Fragment>
+                );
+              })}
             </ol>
+            <p className="relative mt-5 border border-trinomio-green/40 bg-trinomio-green/[0.07] px-4 py-3 text-center text-base font-semibold leading-7 text-white">
+              {t.dims.statement}
+            </p>
             <p className="relative mt-4 border-t border-trinomio-cyan/35 pt-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
               {t.dims.thread}
             </p>

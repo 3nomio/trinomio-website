@@ -363,14 +363,21 @@ export function PlantsToCapital({ labels }: { labels: PlantsToCapitalLabels }) {
   );
 }
 
-/* V6 — Inside the engine */
+/* V6 — Inside the engine (EFI 01: one integrated optimization) */
+type EngineBox = { title: string; text: string };
 export type EngineLabels = {
   title: string;
   energyLane: string;
   financeLane: string;
-  energySteps: readonly string[];
+  input: EngineBox;
+  integrated: string;
+  design: EngineBox;
+  value: EngineBox;
+  loop: string;
+  output: EngineBox;
   financeSteps: readonly string[];
   bypass: string;
+  capture: string;
   merged: readonly string[];
   caption: string;
 };
@@ -389,21 +396,53 @@ function Chip({ children, tone }: { children: React.ReactNode; tone: "energy" | 
   );
 }
 
+function EngineNode({ box, strong = false }: { box: EngineBox; strong?: boolean }) {
+  return (
+    <div className={`border px-4 py-3 text-center ${strong ? "border-trinomio-cyan/70 bg-trinomio-cyan/10" : "border-white/20 bg-white/[0.04]"}`}>
+      <p className="text-sm font-semibold leading-5 text-white">{box.title}</p>
+      <p className="mt-1 text-xs leading-5 text-[#E2E6E9]/78">{box.text}</p>
+    </div>
+  );
+}
+
+function DownArrow({ className = "text-trinomio-cyan" }: { className?: string }) {
+  return (
+    <span aria-hidden="true" className={`block text-center text-lg leading-none ${className}`}>
+      ↓
+    </span>
+  );
+}
+
 export function EngineDiagram({ labels }: { labels: EngineLabels }) {
   return (
     <figure className="diagram-stage mt-10 p-5 sm:p-7">
       <p className="text-sm font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">{labels.title}</p>
-      <div className="mt-6 grid items-center gap-5 lg:grid-cols-[1.5fr_auto_1fr]">
+      <div className="mt-6 grid items-center gap-5 lg:grid-cols-[1.6fr_auto_1fr]">
         <div className="grid gap-4">
           <div className="border-l-4 border-trinomio-cyan bg-white/[0.03] p-4">
             <p className="text-xs font-bold uppercase tracking-[0.18em] text-trinomio-cyan">{labels.energyLane}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2">
-              {labels.energySteps.map((step, index) => (
-                <span className="inline-flex items-center gap-2" key={step}>
-                  <Chip tone="energy">{step}</Chip>
-                  {index < labels.energySteps.length - 1 ? <span aria-hidden="true" className="text-trinomio-cyan">→</span> : null}
-                </span>
-              ))}
+            <div className="mt-3 grid gap-2">
+              <EngineNode box={labels.input} />
+              <DownArrow />
+              <div className="border border-trinomio-cyan/45 bg-trinomio-cyan/[0.05] p-3 sm:p-4">
+                <p className="text-center text-xs font-bold uppercase tracking-[0.18em] text-trinomio-cyan">{labels.integrated}</p>
+                <div className="mt-3 grid items-stretch gap-2 sm:grid-cols-[1fr_auto_1fr]">
+                  <div className="border border-trinomio-cyan/50 bg-trinomio-navy-deep/60 px-3 py-3 text-center">
+                    <p className="text-sm font-semibold text-white">{labels.design.title}</p>
+                    <p className="mt-1 text-xs leading-5 text-[#E2E6E9]/80">{labels.design.text}</p>
+                  </div>
+                  <p className="flex flex-col items-center justify-center px-1 text-center text-[0.7rem] leading-4 text-[#E2E6E9]/72">
+                    <span aria-hidden="true" className="text-xl leading-none text-trinomio-cyan">⇄</span>
+                    <span className="mt-1 max-w-24">{labels.loop}</span>
+                  </p>
+                  <div className="border border-trinomio-green/50 bg-trinomio-navy-deep/60 px-3 py-3 text-center">
+                    <p className="text-sm font-semibold text-white">{labels.value.title}</p>
+                    <p className="mt-1 text-xs leading-5 text-[#E2E6E9]/80">{labels.value.text}</p>
+                  </div>
+                </div>
+              </div>
+              <DownArrow />
+              <EngineNode box={labels.output} strong />
             </div>
           </div>
           <div className="border-l-4 border-trinomio-green bg-white/[0.03] p-4">
@@ -422,10 +461,13 @@ export function EngineDiagram({ labels }: { labels: EngineLabels }) {
             </div>
           </div>
         </div>
-        <span aria-hidden="true" className="justify-self-center text-2xl text-white/80">
-          <span className="lg:hidden">↓</span>
-          <span className="hidden lg:inline">⇒</span>
-        </span>
+        <p className="flex flex-col items-center gap-1 text-center">
+          <span aria-hidden="true" className="text-2xl text-white/80">
+            <span className="lg:hidden">↓</span>
+            <span className="hidden lg:inline">⇒</span>
+          </span>
+          <span className="max-w-36 text-xs font-semibold uppercase leading-5 tracking-[0.12em] text-[#E2E6E9]/80">{labels.capture}</span>
+        </p>
         <ol className="grid gap-2">
           {labels.merged.map((step, index) => (
             <li className="grid gap-2" key={step}>
