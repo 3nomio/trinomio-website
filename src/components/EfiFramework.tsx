@@ -88,7 +88,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       local:
         "La Taxonomía de Finanzas Sostenibles de Costa Rica orienta la evaluación: criterios técnicos de cada actividad, contribución sustancial, no causar daño significativo y salvaguardas aplicables. Ser elegible no es lo mismo que demostrar alineamiento, y una evaluación de doble materialidad no equivale por sí sola a una certificación taxonómica.",
       protocol:
-        "Trinomio trabaja en un protocolo de medición y verificación inspirado en los principios IPMVP. Es una propuesta en desarrollo, no una norma certificada.",
+        "En medición y verificación, Trinomio trabaja con aliados que cuentan con profesionales certificados por EVO (PMVA/PMVE), para que los planes y reportes se ajusten al IPMVP®. Esta ruta nos permite decidir más adelante entre un marco propio integrado a EFI o la colaboración continua con terceros especializados.",
     },
     d3: {
       title: "Estructurar y transferir.",
@@ -181,7 +181,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       local:
         "Costa Rica's Sustainable Finance Taxonomy guides the assessment: the technical criteria for each activity, substantial contribution, do no significant harm and the applicable safeguards. Being eligible is not the same as demonstrating alignment, and a double-materiality assessment is not, by itself, a taxonomy certification.",
       protocol:
-        "Trinomio is working on a measurement and verification protocol inspired by IPMVP principles. It is a proposal in development, not a certified standard.",
+        "For measurement and verification, Trinomio works with partners who have EVO-certified professionals (PMVA/PMVE), so that plans and reports conform to the IPMVP®. This path lets us decide later between our own EFI-integrated framework and continued collaboration with specialized third parties.",
     },
     d3: {
       title: "Structure and transfer.",
