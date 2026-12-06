@@ -9,7 +9,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "EFI — Energy Finance Integration | Trinomio",
   description:
-    "EFI — Energy Finance Integration transforma oportunidades energéticas en activos y carteras evaluables, comparables y estructurables para el capital: descubrir, separar y normalizar, estructurar y transferir.",
+    "EFI — Energy Finance Integration transforma oportunidades energéticas en activos y carteras evaluables, comparables y estructurables para el capital: descubrimiento, evaluación y estructuración del valor.",
 };
 
 export default function SpanishEfiPage() {

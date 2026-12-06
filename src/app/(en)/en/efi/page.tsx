@@ -8,7 +8,7 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "EFI — Energy Finance Integration | Trinomio",
   description:
-    "EFI — Energy Finance Integration turns energy opportunities into assets and portfolios that capital can evaluate, compare and structure: discover, separate and normalize, structure and transfer.",
+    "EFI — Energy Finance Integration turns energy opportunities into assets and portfolios that capital can evaluate, compare and structure: value discovery, value evaluation and value structuring.",
 };
 
 export default function EnglishEfiPage() {

@@ -270,16 +270,16 @@ const content: Record<EfiLocale, EfiContent> = {
         "EFI lets us put what we think we know to the test. We turn assumptions about energy, regulation and capital into scenarios that can be evaluated, to understand when an opportunity creates value, who can capture it, what conditions it needs to last and how it can be financed. Every evaluation and every observed result strengthens the next investment decision.",
       steps: [
         {
-          title: "Read",
-          text: "We read your last five years of financial statements and operating data, plant by plant, to discover where and when value lies.",
+          title: "D1 · Read and discover",
+          text: "We read your last five years of financial statements and operating data and optimize the design and operation of your system (what to add, where and at what size, alongside your existing plants) to discover where, when and how value lies.",
         },
         {
-          title: "Simulate and value",
-          text: "The engine simulates your fleet hour by hour, values each plant, projects ten years of cash under climate, technology and regulatory scenarios, and separates the value each investment creates as an asset.",
+          title: "D2 · Evaluate",
+          text: "We value each plant and each new investment, measure how much of that value your company captures, project ten years of cash under climate, technology and regulatory scenarios, and separate the value of each investment as an asset.",
         },
         {
-          title: "Rebalance and finance",
-          text: "We turn the results into a rebalancing plan and transfer each asset to the capital best placed to finance it.",
+          title: "D3 · Structure and rebalance",
+          text: "We turn the results into a rebalancing plan and structure each asset for the capital best placed to finance it.",
         },
       ],
       engine: {
@@ -333,17 +333,17 @@ const content: Record<EfiLocale, EfiContent> = {
       waterline: "Below the surface",
       tip: [
         {
-          label: "D1 · Discover",
+          label: "D1 · Value Discovery",
           title: "Discover where value lies",
           text: "We find where and when an asset creates real value, and check that the value holds at the real price of energy.",
         },
         {
-          label: "D2 · Separate",
+          label: "D2 · Value Evaluation",
           title: "Separate it as an asset",
           text: "We isolate that value from day-to-day operations and package it in a standard format a bank can read.",
         },
         {
-          label: "D3 · Transfer",
+          label: "D3 · Value Structuring",
           title: "Transfer it to capital",
           text: "We hand it to whoever is best placed to hold it: first a bank, later bond or fund investors.",
         },
@@ -410,7 +410,7 @@ const content: Record<EfiLocale, EfiContent> = {
         adaptation: "Value of adaptation",
         yAxis: "Company value, index",
         illustrative: "Illustrative",
-        caption: "Illustrative. Adapting pays under every rulebook, by different amounts.",
+        caption: "Illustrative. Adapting can create value under each rulebook, by different amounts.",
       },
     },
     rebalance: {
@@ -593,16 +593,16 @@ const content: Record<EfiLocale, EfiContent> = {
         "EFI permite poner a prueba lo que creemos saber. Convertimos supuestos sobre energía, regulación y capital en escenarios evaluables para comprender cuándo una oportunidad crea valor, quién puede capturarlo, qué condiciones necesita para sostenerse y cómo puede financiarse. Cada evaluación y cada resultado observado fortalecen la siguiente decisión de inversión.",
       steps: [
         {
-          title: "Leer",
-          text: "Leemos sus últimos cinco años de estados financieros y datos operativos, planta por planta, para descubrir dónde y cuándo hay valor.",
+          title: "D1 · Leer y descubrir",
+          text: "Leemos sus últimos cinco años de estados financieros y datos operativos y optimizamos el diseño y la operación de su sistema —qué incorporar, dónde y de qué tamaño, junto con sus plantas actuales— para descubrir dónde, cuándo y cómo hay valor.",
         },
         {
-          title: "Simular y valorar",
-          text: "El motor simula su parque hora por hora, valora cada planta, proyecta diez años de caja bajo escenarios climáticos, tecnológicos y regulatorios y separa el valor de cada inversión como un activo.",
+          title: "D2 · Evaluar",
+          text: "Valoramos cada planta y cada nueva inversión, medimos cuánto de ese valor captura su empresa, proyectamos diez años de caja bajo escenarios climáticos, tecnológicos y regulatorios y separamos el valor de cada inversión como un activo.",
         },
         {
-          title: "Rebalancear y financiar",
-          text: "Convertimos los resultados en un plan de rebalanceo y transferimos cada activo al capital que mejor puede financiarlo.",
+          title: "D3 · Estructurar y rebalancear",
+          text: "Convertimos los resultados en un plan de rebalanceo y estructuramos cada activo para el capital que mejor puede financiarlo.",
         },
       ],
       engine: {
@@ -656,17 +656,17 @@ const content: Record<EfiLocale, EfiContent> = {
       waterline: "Bajo la superficie",
       tip: [
         {
-          label: "D1 · Descubrir",
+          label: "D1 · Descubrimiento de Valor",
           title: "Descubrir dónde hay valor",
           text: "Encontramos dónde y cuándo un activo crea valor real, y comprobamos que ese valor resiste el precio real de la energía.",
         },
         {
-          label: "D2 · Separar",
+          label: "D2 · Evaluación del Valor",
           title: "Separarlo como un activo",
           text: "Aislamos ese valor de la operación diaria y lo empaquetamos en un formato estándar que un banco puede leer.",
         },
         {
-          label: "D3 · Transferir",
+          label: "D3 · Estructuración del Valor",
           title: "Transferirlo al capital",
           text: "Lo entregamos a quien mejor puede mantenerlo: primero un banco; después, inversionistas de bonos o de fondos.",
         },
@@ -733,7 +733,7 @@ const content: Record<EfiLocale, EfiContent> = {
         adaptation: "Valor de adaptarse",
         yAxis: "Valor de la empresa, índice",
         illustrative: "Ilustrativo",
-        caption: "Ilustrativo. Adaptarse paga bajo cualquier reglamento, en distinta medida.",
+        caption: "Ilustrativo. Adaptarse puede crear valor bajo cada régimen, en distinta medida.",
       },
     },
     rebalance: {

@@ -11,9 +11,17 @@ type FrameworkCopy = {
   hero: { eyebrow: string; title: string; text: string; primary: string; secondary: string };
   dims: { eyebrow: string; title: string; description: string; gate: string; boundaryLabel: string; thread: string; caption: string };
   boundaries: readonly { code: string; name: string; boundary: string; text: string }[];
-  d1: { title: string; points: readonly string[]; index: string; indexText: string; resultLabel: string; result: string };
+  d1: {
+    title: string;
+    lead: string;
+    outcomesLabel: string;
+    outcomes: readonly Item[];
+    principle: string;
+    points: readonly string[];
+    index: string; indexText: string; resultLabel: string; result: string };
   d2: {
     title: string;
+    capture: string;
     points: readonly Item[];
     heartLabel: string;
     heart: string;
@@ -40,7 +48,7 @@ const copy: Record<Locale, FrameworkCopy> = {
     },
     dims: {
       eyebrow: "Tres dimensiones, tres fronteras",
-      title: "Descubrir en el sistema. Medir y financiar en el perímetro. Agrupar y transferir en el portafolio.",
+      title: "Descubrir el valor en el sistema. Evaluar cuánto captura la empresa. Estructurarlo para atraer capital.",
       description:
         "Cada dimensión trabaja sobre una frontera de medición declarada. Una puerta de admisión va primero; la trazabilidad recorre todo el ciclo.",
       gate: "Puerta de admisión: legalidad · elegibilidad · aceptabilidad · sostenibilidad",
@@ -50,27 +58,39 @@ const copy: Record<Locale, FrameworkCopy> = {
         "Sistema → perímetro → portafolio. La gestión energética (EMS) es una capa operativa que habilita la interfaz entre D2 y D3; no es una cuarta dimensión.",
     },
     boundaries: [
-      { code: "D1", name: "Discover · Descubrir", boundary: "Sistema", text: "Dónde y cuándo existe valor en el sistema energético." },
-      { code: "D2", name: "Separate · Evaluar, separar y normalizar", boundary: "Perímetro", text: "Qué parte de ese valor captura la empresa, medida a un estándar común." },
-      { code: "D3", name: "Transfer · Estructurar y transferir", boundary: "Portafolio", text: "Cómo se agrupa y se entrega a quien mejor puede financiarlo." },
+      { code: "D1", name: "Descubrimiento de Valor", boundary: "Energía · Sistema", text: "¿Dónde, cuándo y cómo puede crearse valor económico?" },
+      { code: "D2", name: "Evaluación del Valor", boundary: "Empresa · Perímetro", text: "¿Cuánto de ese valor puede capturar la empresa?" },
+      { code: "D3", name: "Estructuración del Valor", boundary: "Capital · Portafolio", text: "¿Cómo puede ese valor atraer capital?" },
     ],
     d1: {
-      title: "Descubrir: dónde y cuándo existe valor.",
+      title: "Descubrimiento de Valor: dónde, cuándo y cómo puede crearse valor económico.",
+      lead:
+        "Optimizamos el diseño y la operación de los sistemas energéticos para identificar dónde, cuándo y cómo puede crearse valor económico. No partimos solo de la infraestructura existente: evaluamos también qué conviene construir, dónde y de qué tamaño.",
+      outcomesLabel: "Lo que entrega D1",
+      outcomes: [
+        { title: "Selección de tecnologías", text: "Qué recursos conviene incorporar." },
+        { title: "Ubicación y capacidad", text: "Dónde y de qué tamaño." },
+        { title: "Integración", text: "Cómo se complementan las plantas actuales y los nuevos recursos." },
+        { title: "Operación eficiente", text: "Cómo opera el sistema completo, hora a hora y estación a estación." },
+        { title: "Oportunidades económicas", text: "Dónde un recurso alivia una limitación del sistema y, por eso, crea valor." },
+      ],
+      principle:
+        "El valor de un recurso no es una propiedad de su tecnología: depende de cómo se integra con los límites físicos del sistema, en cada lugar y en cada momento.",
       points: [
-        "Identificamos las restricciones que limitan el sistema energético y el valor marginal de relajarlas, mediante modelos de optimización y análisis de escenarios.",
-        "Evaluamos alternativas tecnológicas, costos evitados y señales por lugar y por momento, y las traducimos bajo las tarifas reales.",
         "Comparamos las condiciones presentes con escenarios futuros plausibles provenientes de 3Labs.",
       ],
       index: "Índice EFI = MEV / LCOE",
       indexText:
         "El índice compara el valor energético marginal (MEV) con el costo nivelado de la energía (LCOE). Es un diagnóstico: orienta. La decisión corresponde al valor presente neto incremental del portafolio, ajustado por riesgo.",
       resultLabel: "Resultado: ",
-      result: "oportunidades y evidencia de valor incremental. No es una aprobación de crédito.",
+      result: "oportunidades y evidencia de valor incremental para el sistema. Ese valor todavía no es flujo de caja para la empresa, ni una aprobación de crédito.",
     },
     d2: {
-      title: "Evaluar, separar y normalizar.",
+      title: "Evaluación del Valor: cuánto puede capturar la empresa.",
+      capture:
+        "El valor que crea un sistema energético no se convierte automáticamente en flujo de caja para una empresa. La parte que puede capturar depende de las tarifas, la regulación y los contratos, y de su propia inversión y estructura de costos.",
       points: [
-        { title: "Evaluar dentro de la empresa", text: "Flujos incrementales, liquidez, solvencia, riesgos financieros y no financieros, materialidad financiera y materialidad de impactos ambientales y sociales." },
+        { title: "Evaluar dentro de la empresa", text: "Inversión y costos de operación, flujos incrementales, rentabilidad frente al costo de capital, liquidez, solvencia, riesgos financieros y no financieros, materialidad financiera y materialidad de impactos ambientales y sociales." },
         { title: "Delimitar el perímetro", text: "Declaramos dónde se mide. Si varios recursos interactúan, evaluamos la configuración conjunta y evitamos la doble contabilización." },
         { title: "Medir y verificar", text: "Frente a líneas base declaradas, ajustando las condiciones relevantes, identificando la incertidumbre y documentando la trazabilidad, durante toda la vida de la inversión." },
       ],
@@ -91,8 +111,8 @@ const copy: Record<Locale, FrameworkCopy> = {
         "Trinomio trabaja en un protocolo de medición y verificación inspirado en los principios IPMVP. Es una propuesta en desarrollo, no una norma certificada.",
     },
     d3: {
-      title: "Estructurar y transferir.",
-      quote: "La viabilidad no garantiza la bancabilidad. La bancabilidad se construye.",
+      title: "Estructuración del Valor: cómo atraer capital.",
+      quote: "La viabilidad económica no garantiza la viabilidad financiera, y esta no garantiza la bancabilidad. La bancabilidad se construye.",
       quote2: "Tampoco la bancabilidad garantiza la elegibilidad verde.",
       points: [
         "Convertimos la información acumulada en arquitectura contractual, financiera e institucional.",
@@ -133,7 +153,7 @@ const copy: Record<Locale, FrameworkCopy> = {
     },
     dims: {
       eyebrow: "Three dimensions, three boundaries",
-      title: "Discover at the system. Measure and finance at the perimeter. Pool and transfer at the portfolio.",
+      title: "Discover value in the system. Evaluate how much the enterprise captures. Structure it to attract capital.",
       description:
         "Each dimension works on a declared measurement boundary. An admission gate comes first; traceability runs through the whole cycle.",
       gate: "Admission gate: legality · eligibility · acceptability · sustainability",
@@ -143,27 +163,39 @@ const copy: Record<Locale, FrameworkCopy> = {
         "System → perimeter → portfolio. Energy management (EMS) is an operating layer that enables the interface between D2 and D3; it is not a fourth dimension.",
     },
     boundaries: [
-      { code: "D1", name: "Discover", boundary: "System", text: "Where and when value exists in the energy system." },
-      { code: "D2", name: "Separate · Evaluate, separate and normalize", boundary: "Perimeter", text: "Which part of that value the enterprise captures, measured to a common standard." },
-      { code: "D3", name: "Transfer · Structure and transfer", boundary: "Portfolio", text: "How it is pooled and handed to whoever is best placed to finance it." },
+      { code: "D1", name: "Value Discovery", boundary: "Energy · System", text: "Where, when and how can economic value be created?" },
+      { code: "D2", name: "Value Evaluation", boundary: "Firm · Perimeter", text: "How much of that value can the enterprise capture?" },
+      { code: "D3", name: "Value Structuring", boundary: "Capital · Portfolio", text: "How can that value attract capital?" },
     ],
     d1: {
-      title: "Discover: where and when value exists.",
+      title: "Value Discovery: where, when and how economic value can be created.",
+      lead:
+        "We optimize the design and operation of energy systems to identify where, when and how economic value can be created. We do not start only from existing infrastructure: we also assess what is worth building, where and at what size.",
+      outcomesLabel: "What D1 delivers",
+      outcomes: [
+        { title: "Technology selection", text: "Which resources are worth adding." },
+        { title: "Location and capacity", text: "Where, and at what size." },
+        { title: "Integration", text: "How existing plants and new resources complement each other." },
+        { title: "Efficient operation", text: "How the whole system runs, hour by hour and season by season." },
+        { title: "Economic opportunities", text: "Where a resource relieves a limit of the system and therefore creates value." },
+      ],
+      principle:
+        "The value of a resource is not a property of its technology: it depends on how it fits the physical limits of the system, in each place and at each moment.",
       points: [
-        "We identify the constraints that bind the energy system and the marginal value of relaxing them, using optimization models and scenario analysis.",
-        "We evaluate technology alternatives, avoided costs and location- and time-specific signals, and translate them under real tariffs.",
         "We compare present conditions with plausible future scenarios coming from 3Labs.",
       ],
       index: "EFI index = MEV / LCOE",
       indexText:
         "The index compares marginal energy value (MEV) with the levelized cost of energy (LCOE). It is a diagnostic: it guides. The decision rests on the risk-adjusted incremental net present value of the portfolio.",
       resultLabel: "Result: ",
-      result: "opportunities and evidence of incremental value. It is not a credit approval.",
+      result: "opportunities and evidence of incremental value for the system. That value is not yet cash flow for the enterprise, nor a credit approval.",
     },
     d2: {
-      title: "Evaluate, separate and normalize.",
+      title: "Value Evaluation: how much the enterprise can capture.",
+      capture:
+        "The value an energy system creates does not automatically become cash flow for an enterprise. The share it can capture depends on tariffs, regulation and contracts, and on its own investment and cost structure.",
       points: [
-        { title: "Evaluate inside the enterprise", text: "Incremental cash flows, liquidity, solvency, financial and non-financial risks, financial materiality and the materiality of environmental and social impacts." },
+        { title: "Evaluate inside the enterprise", text: "Investment and operating costs, incremental cash flows, return against the cost of capital, liquidity, solvency, financial and non-financial risks, financial materiality and the materiality of environmental and social impacts." },
         { title: "Set the perimeter", text: "We declare where measurement happens. When several resources interact, we evaluate the joint configuration and avoid double counting." },
         { title: "Measure and verify", text: "Against declared baselines, adjusting for relevant conditions, identifying uncertainty and documenting traceability, over the whole life of the investment." },
       ],
@@ -184,8 +216,8 @@ const copy: Record<Locale, FrameworkCopy> = {
         "Trinomio is working on a measurement and verification protocol inspired by IPMVP principles. It is a proposal in development, not a certified standard.",
     },
     d3: {
-      title: "Structure and transfer.",
-      quote: "Viability does not guarantee bankability. Bankability is built.",
+      title: "Value Structuring: how to attract capital.",
+      quote: "Economic viability does not guarantee financial viability, and financial viability does not guarantee bankability. Bankability is built.",
       quote2: "Nor does bankability guarantee green eligibility.",
       points: [
         "We turn the accumulated information into contractual, financial and institutional architecture.",
@@ -270,7 +302,7 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
               {t.boundaries.map((item, index) => (
                 <li className="diagram-card relative p-5" key={item.code}>
                   <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">
-                    {t.dims.boundaryLabel}: {item.boundary}
+                    {item.boundary}
                   </p>
                   <p className="mt-4 text-2xl font-semibold text-trinomio-cyan">{item.code}</p>
                   <p className="mt-1 text-lg font-semibold leading-snug text-white">{item.name}</p>
@@ -299,13 +331,22 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
       <section className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32" id="d1">
         <div className="mx-auto max-w-7xl">
           <DimensionHeader code="D1" title={t.d1.title} />
-          <ul className="mt-10 grid gap-4 md:grid-cols-3">
-            {t.d1.points.map((text) => (
-              <li className="context-node border p-5 text-sm leading-6 text-[#E2E6E9]/88" key={text}>
-                {text}
+          <p className="mt-10 max-w-5xl text-xl leading-8 text-[#E2E6E9]/92">{t.d1.lead}</p>
+          <p className="mt-10 text-xs font-semibold uppercase tracking-[0.2em] text-trinomio-green">{t.d1.outcomesLabel}</p>
+          <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {t.d1.outcomes.map((item) => (
+              <li className="context-node border p-5" key={item.title}>
+                <h3 className="text-base font-semibold leading-snug text-white">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
               </li>
             ))}
           </ul>
+          <p className="mt-8 max-w-5xl border-l-2 border-trinomio-cyan pl-5 text-lg leading-8 text-white">{t.d1.principle}</p>
+          {t.d1.points.map((text) => (
+            <p className="mt-6 max-w-5xl text-sm leading-6 text-[#E2E6E9]/80" key={text}>
+              {text}
+            </p>
+          ))}
           <div className="accent-callout mt-8 grid gap-6 border p-6 md:grid-cols-[auto_1fr] md:items-center">
             <p className="text-xs font-semibold uppercase tracking-[0.2em] text-trinomio-cyan">{t.d1.index}</p>
             <p className="text-sm leading-6 text-[#E2E6E9]/90">{t.d1.indexText}</p>
@@ -322,6 +363,7 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
       <section className="institutional-section scroll-mt-24 bg-trinomio-navy px-5 py-24 sm:px-8 lg:py-32" id="d2">
         <div className="mx-auto max-w-7xl">
           <DimensionHeader code="D2" title={t.d2.title} />
+          <p className="accent-callout mt-10 max-w-5xl border p-5 text-lg leading-8 text-white">{t.d2.capture}</p>
           <ul className="mt-10 grid gap-4 md:grid-cols-3">
             {t.d2.points.map((item) => (
               <li className="context-node border p-5" key={item.title}>

@@ -68,19 +68,19 @@ const roles = [
 const valueThread = [
   {
     term: "Energy",
-    verb: "Discover",
+    verb: "Value Discovery",
     boundary: "Boundary: the system",
     text: "Relieving a physical constraint of the energy system reveals the marginal economic value: how much the system saves if that limit is relaxed. It is a signal, not yet income.",
   },
   {
     term: "Firm",
-    verb: "Separate",
+    verb: "Value Evaluation",
     boundary: "Boundary: the perimeter",
     text: "The enterprise isolates the capturable part of that value, measures it, verifies it and normalizes it to one standard. That turns it into a comparable cash flow.",
   },
   {
     term: "Capital",
-    verb: "Transfer",
+    verb: "Value Structuring",
     boundary: "Boundary: the portfolio",
     text: "Normalized cash flows are pooled into structured, investable vehicles. The investor receives a claim on those flows and, in return, capital lands on the enterprise.",
   },

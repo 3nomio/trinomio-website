@@ -20,19 +20,19 @@ import Link from "next/link";
 const valueThread = [
   {
     term: "Energía",
-    verb: "Descubrir",
+    verb: "Descubrimiento de Valor",
     boundary: "Frontera: el sistema",
     text: "Al liberar una restricción física del sistema energético aparece el valor económico marginal: cuánto ahorra el sistema si ese límite se relaja. Es una señal, no todavía un ingreso.",
   },
   {
     term: "Empresa",
-    verb: "Separar",
+    verb: "Evaluación del Valor",
     boundary: "Frontera: el perímetro",
     text: "La empresa aísla la parte de ese valor que puede capturarse, la mide, la verifica y la normaliza bajo un solo estándar. Así se convierte en un flujo comparable.",
   },
   {
     term: "Capital",
-    verb: "Transferir",
+    verb: "Estructuración del Valor",
     boundary: "Frontera: el portafolio",
     text: "Los flujos normalizados se agrupan en vehículos estructurados e invertibles. El inversionista recibe un derecho sobre esos flujos y, a cambio, el capital llega a la empresa.",
   },
