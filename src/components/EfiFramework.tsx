@@ -136,7 +136,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       mv: {
         label: "Medición y verificación",
         lead:
-          "La medición y la verificación aportan la evidencia sobre la que descansa la normalización: permiten comparar activos con criterios comunes, conservar su trazabilidad y agruparlos en portafolios.",
+          "La medición y la verificación proporcionan la evidencia que sustenta la normalización del valor aislado de cada inversión. Esto permite comparar activos bajo criterios comunes, preservar su trazabilidad y facilitar su integración en portafolios de inversión.",
         text:
           "En medición y verificación, Trinomio trabaja con aliados que cuentan con profesionales certificados por EVO (PMVA/PMVE), para que los planes y reportes se ajusten al IPMVP®. Esta ruta nos permite decidir más adelante entre un marco propio integrado a EFI o la colaboración continua con terceros especializados.",
       },
@@ -250,7 +250,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       mv: {
         label: "Measurement and verification",
         lead:
-          "Measurement and verification provide the evidence on which normalization rests: they allow assets to be compared on common criteria, keep their traceability and be pooled into portfolios.",
+          "Measurement and verification provide the evidence needed to normalize the value isolated from each investment. This enables assets to be compared against common criteria, preserves traceability and facilitates their aggregation into investment portfolios.",
         text:
           "For measurement and verification, Trinomio works with partners who have EVO-certified professionals (PMVA/PMVE), so that plans and reports conform to the IPMVP®. This path lets us decide later between our own EFI-integrated framework and continued collaboration with specialized third parties.",
       },
