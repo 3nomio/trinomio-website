@@ -45,7 +45,7 @@ type FrameworkCopy = {
     precedent: string;
     localLabel: string;
     local: string;
-    protocol: string;
+    mv: { label: string; lead: string; text: string };
   };
   d3: { title: string; quote: string; quote2: string; points: readonly string[]; note: string };
   rules: { eyebrow: string; title: string; items: readonly Item[]; outputLabel: string; output: string; back: string; backHref: string; next: string; nextHref: string };
@@ -133,8 +133,13 @@ const copy: Record<Locale, FrameworkCopy> = {
       localLabel: "La referencia local",
       local:
         "La Taxonomía de Finanzas Sostenibles de Costa Rica orienta la evaluación: criterios técnicos de cada actividad, contribución sustancial, no causar daño significativo y salvaguardas aplicables. Ser elegible no es lo mismo que demostrar alineamiento, y una evaluación de doble materialidad no equivale por sí sola a una certificación taxonómica.",
-      protocol:
-        "Trinomio trabaja en un protocolo de medición y verificación inspirado en los principios IPMVP. Es una propuesta en desarrollo, no una norma certificada.",
+      mv: {
+        label: "Medición y verificación",
+        lead:
+          "La medición y la verificación aportan la evidencia sobre la que descansa la normalización: permiten comparar activos con criterios comunes, conservar su trazabilidad y agruparlos en portafolios.",
+        text:
+          "En medición y verificación, Trinomio trabaja con aliados que cuentan con profesionales certificados por EVO (PMVA/PMVE), para que los planes y reportes se ajusten al IPMVP®. Esta ruta nos permite decidir más adelante entre un marco propio integrado a EFI o la colaboración continua con terceros especializados.",
+      },
     },
     d3: {
       title: "Estructuración del Valor: cómo atraer capital.",
@@ -242,8 +247,13 @@ const copy: Record<Locale, FrameworkCopy> = {
       localLabel: "The local reference",
       local:
         "Costa Rica's Sustainable Finance Taxonomy guides the assessment: the technical criteria for each activity, substantial contribution, do no significant harm and the applicable safeguards. Being eligible is not the same as demonstrating alignment, and a double-materiality assessment is not, by itself, a taxonomy certification.",
-      protocol:
-        "Trinomio is working on a measurement and verification protocol inspired by IPMVP principles. It is a proposal in development, not a certified standard.",
+      mv: {
+        label: "Measurement and verification",
+        lead:
+          "Measurement and verification provide the evidence on which normalization rests: they allow assets to be compared on common criteria, keep their traceability and be pooled into portfolios.",
+        text:
+          "For measurement and verification, Trinomio works with partners who have EVO-certified professionals (PMVA/PMVE), so that plans and reports conform to the IPMVP®. This path lets us decide later between our own EFI-integrated framework and continued collaboration with specialized third parties.",
+      },
     },
     d3: {
       title: "Value Structuring: how to attract capital.",
@@ -471,6 +481,11 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
                 </li>
               ))}
             </ul>
+            <div className="mt-8 border-t border-trinomio-green/35 pt-6">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-green">{t.d2.mv.label}</p>
+              <p className="mt-3 max-w-5xl text-base leading-7 text-white">{t.d2.mv.lead}</p>
+              <p className="mt-3 max-w-5xl text-sm leading-6 text-[#E2E6E9]/86">{t.d2.mv.text}</p>
+            </div>
           </div>
 
           <div className="mt-8 grid gap-4 lg:grid-cols-2">
@@ -484,7 +499,6 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
               </article>
             ))}
           </div>
-          <p className="mt-6 text-sm leading-6 text-[#E2E6E9]/72">{t.d2.protocol}</p>
         </div>
       </section>
 
