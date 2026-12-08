@@ -6,6 +6,8 @@ import { Fragment } from "react";
 
 type Locale = "es" | "en";
 type Item = { title: string; text: string };
+// focus marks the D2 normalization step, the visual centre of EFI 02.
+type Step = { label: string; detail?: readonly string[]; focus?: boolean };
 
 type FrameworkCopy = {
   homeHref: string;
@@ -19,10 +21,11 @@ type FrameworkCopy = {
     boundaryLabel: string;
     connectors: readonly [string, string];
     statement: string;
+    statement2: string;
     thread: string;
     caption: string;
   };
-  boundaries: readonly { code: string; name: string; boundary: string; text: string; steps: readonly string[] }[];
+  boundaries: readonly { code: string; name: string; boundary: string; text: string; steps: readonly Step[] }[];
   d1: {
     title: string;
     lead: string;
@@ -75,14 +78,15 @@ const copy: Record<Locale, FrameworkCopy> = {
       boundaryLabel: "Frontera",
       connectors: ["Tarifas · regulación · contratos", "Estructuración · riesgos"],
       statement: "El valor del sistema no se convierte automáticamente en flujo de caja de la empresa.",
+      statement2: "La normalización permite comparar; la estructuración financiera permite transferir valor.",
       thread: "Hilo de trazabilidad durante toda la vida de la inversión",
       caption:
         "Sistema → perímetro → portafolio. La gestión energética (EMS) es una capa operativa que habilita la interfaz entre D2 y D3; no es una cuarta dimensión.",
     },
     boundaries: [
-      { code: "D1", name: "Descubrimiento de Valor", boundary: "Energía · Sistema", text: "¿Dónde, cuándo y cómo puede crearse valor económico?", steps: ["Potencial de los recursos", "Valor económico para el sistema"] },
-      { code: "D2", name: "Evaluación del Valor", boundary: "Empresa · Perímetro", text: "¿Cuánto de ese valor puede capturar la empresa?", steps: ["Valor económico capturable", "Flujos de caja de la empresa", "Oportunidades de inversión normalizadas"] },
-      { code: "D3", name: "Estructuración del Valor", boundary: "Capital · Portafolio", text: "¿Cómo puede ese valor atraer capital?", steps: ["Asignación de riesgos y financiamiento", "Activos estructurados para ser financiables e invertibles"] },
+      { code: "D1", name: "Descubrimiento de Valor", boundary: "Energía · Sistema", text: "¿Dónde, cuándo y cómo puede crearse valor económico?", steps: [{ label: "Potencial de los recursos" }, { label: "Optimización integral del sistema", detail: ["Diseño · Operación"] }, { label: "Valor económico para el sistema" }] },
+      { code: "D2", name: "Evaluación del Valor", boundary: "Empresa · Perímetro", text: "¿Cuánto de ese valor puede capturar la empresa?", steps: [{ label: "Captura y aislamiento de valor", detail: ["Flujos incrementales por inversión"] }, { label: "Normalización", detail: ["Desempeño · Riesgo · Materialidad", "Criterios comunes · Evidencia verificada"], focus: true }, { label: "Perfiles de inversión comparables", detail: ["Formación de portafolios"] }] },
+      { code: "D3", name: "Estructuración del Valor", boundary: "Capital · Portafolio", text: "¿Cómo puede ese valor atraer capital?", steps: [{ label: "Estructuración financiera y jurídica", detail: ["Contratos · Asignación de riesgos"] }, { label: "Movilización de capital", detail: ["Financiamiento · Transferencia de valor"] }, { label: "Activos financieros invertibles", detail: ["Sujetos a bancabilidad"] }] },
     ],
     d1: {
       title: "Descubrimiento de Valor: dónde, cuándo y cómo puede crearse valor económico.",
@@ -181,16 +185,17 @@ const copy: Record<Locale, FrameworkCopy> = {
       figureTitle: "From energy potential to investable value",
       gate: "Admission gate: legality · eligibility · acceptability · sustainability",
       boundaryLabel: "Boundary",
-      connectors: ["Tariffs · regulation · contracts", "Structuring · risk"],
+      connectors: ["Tariffs · regulation · contracts", "Structuring · risk allocation"],
       statement: "System value does not automatically become enterprise cash flow.",
+      statement2: "Normalization enables comparability; financial structuring enables value transfer.",
       thread: "Traceability thread over the whole life of the investment",
       caption:
         "System → perimeter → portfolio. Energy management (EMS) is an operating layer that enables the interface between D2 and D3; it is not a fourth dimension.",
     },
     boundaries: [
-      { code: "D1", name: "Value Discovery", boundary: "Energy · System", text: "Where, when and how can economic value be created?", steps: ["Physical resource potential", "Economic value for the system"] },
-      { code: "D2", name: "Value Evaluation", boundary: "Firm · Perimeter", text: "How much of that value can the enterprise capture?", steps: ["Capturable economic value", "Enterprise cash flows", "Normalized investment opportunities"] },
-      { code: "D3", name: "Value Structuring", boundary: "Capital · Portfolio", text: "How can that value attract capital?", steps: ["Risk allocation and financing", "Assets structured to be bankable and investable"] },
+      { code: "D1", name: "Value Discovery", boundary: "Energy · System", text: "Where, when and how can economic value be created?", steps: [{ label: "Physical resource potential" }, { label: "Integrated system optimization", detail: ["Design · Operation"] }, { label: "Economic value for the system" }] },
+      { code: "D2", name: "Value Evaluation", boundary: "Firm · Perimeter", text: "How much of that value can the enterprise capture?", steps: [{ label: "Capture and isolate value", detail: ["Incremental cash flows by investment"] }, { label: "Normalization", detail: ["Performance · Risk · Materiality", "Common criteria · Verified evidence"], focus: true }, { label: "Comparable investment profiles", detail: ["Portfolio formation"] }] },
+      { code: "D3", name: "Value Structuring", boundary: "Capital · Portfolio", text: "How can that value attract capital?", steps: [{ label: "Financial and legal structuring", detail: ["Contracts · Risk allocation"] }, { label: "Mobilize capital", detail: ["Financing · Value transfer"] }, { label: "Investable financial assets", detail: ["Subject to bankability"] }] },
     ],
     d1: {
       title: "Value Discovery: where, when and how economic value can be created.",
@@ -329,29 +334,54 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
                 const tone = DIMENSION_TONES[index];
                 return (
                   <Fragment key={item.code}>
-                    <li className={`diagram-card relative flex flex-col border-t-4 p-5 ${tone.border}`}>
+                    <li
+                      className={`diagram-card relative flex flex-col border-t-4 p-5 ${tone.border} ${
+                        index === 1 ? "ring-1 ring-trinomio-green/45" : ""
+                      }`}
+                    >
                       <p className={`text-xs font-semibold uppercase tracking-[0.18em] ${tone.text}`}>
                         {item.boundary} · {item.code}
                       </p>
                       <h3 className="mt-3 text-xl font-semibold leading-snug text-white">{item.name}</h3>
                       <p className="mt-2 text-sm leading-6 text-[#E2E6E9]/86">{item.text}</p>
                       <ol className="mt-5 grid gap-1">
-                        {item.steps.map((step, stepIndex) => (
-                          <li className="grid gap-1" key={step}>
-                            <span
-                              className={`border border-white/12 bg-white/[0.05] px-3 py-2 text-center text-sm leading-5 ${
-                                stepIndex === item.steps.length - 1 ? "font-semibold text-white" : "text-[#E2E6E9]/90"
-                              }`}
-                            >
-                              {step}
-                            </span>
-                            {stepIndex < item.steps.length - 1 ? (
-                              <span aria-hidden="true" className={`text-center text-sm leading-none ${tone.text}`}>
-                                ↓
+                        {item.steps.map((step, stepIndex) => {
+                          const last = stepIndex === item.steps.length - 1;
+                          return (
+                            <li className="grid gap-1" key={step.label}>
+                              <span
+                                className={
+                                  step.focus
+                                    ? "border-2 border-trinomio-green bg-trinomio-green/[0.16] px-3 py-3 text-center shadow-[0_0_24px_rgba(63,224,131,0.18)]"
+                                    : "border border-white/12 bg-white/[0.05] px-3 py-2 text-center"
+                                }
+                              >
+                                <span
+                                  className={`block ${
+                                    step.focus
+                                      ? "text-lg font-semibold leading-6 text-white"
+                                      : `text-sm leading-5 ${last ? "font-semibold text-white" : "text-[#E2E6E9]/90"}`
+                                  }`}
+                                >
+                                  {step.label}
+                                </span>
+                                {step.detail?.map((line) => (
+                                  <span
+                                    className={`mt-0.5 block text-xs leading-5 ${step.focus ? "text-white/90" : "text-[#E2E6E9]/70"}`}
+                                    key={line}
+                                  >
+                                    {line}
+                                  </span>
+                                ))}
                               </span>
-                            ) : null}
-                          </li>
-                        ))}
+                              {!last ? (
+                                <span aria-hidden="true" className={`text-center text-sm leading-none ${tone.text}`}>
+                                  ↓
+                                </span>
+                              ) : null}
+                            </li>
+                          );
+                        })}
                       </ol>
                     </li>
                     {index < t.boundaries.length - 1 ? (
@@ -374,6 +404,7 @@ export function EfiFramework({ locale = "es" }: { locale?: Locale }) {
             </ol>
             <p className="relative mt-5 border border-trinomio-green/40 bg-trinomio-green/[0.07] px-4 py-3 text-center text-base font-semibold leading-7 text-white">
               {t.dims.statement}
+              <span className="mt-1 block text-sm font-normal leading-6 text-[#E2E6E9]/88">{t.dims.statement2}</span>
             </p>
             <p className="relative mt-4 border-t border-trinomio-cyan/35 pt-3 text-center text-xs font-semibold uppercase tracking-[0.18em] text-trinomio-cyan">
               {t.dims.thread}
