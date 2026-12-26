@@ -29,6 +29,10 @@ const macroForces = [
     title: "Cambio regulatorio",
     text: "Los mercados se reestructuran. Las reformas eléctricas apuntan hacia señales por lugar, tiempo, flexibilidad y asignación de riesgo.",
   },
+  {
+    title: "Cambio climático",
+    text: "Sequías y cambios en las lluvias sobre un parque basado en hidroelectricidad: cuando falta agua, la energía que la sustituye cuesta más.",
+  },
 ] as const;
 
 const methodLinks = [
@@ -123,10 +127,10 @@ export default function EnergySectorThesisPage() {
           <div className="mx-auto max-w-7xl">
             <SectionHeading
               eyebrow="Por qué ahora"
-              title="Tres fuerzas reordenan el sector al mismo tiempo."
-              description="El cambio climático es el detonante, pero la oportunidad aparece porque la geopolítica, la tecnología y la regulación se mueven juntas. Un proyecto calculado una sola vez nace obsoleto; una empresa puede medir, adaptarse y capturar valor cada día."
+              title="Cuatro fuerzas reordenan el sector al mismo tiempo."
+              description="La geopolítica, la tecnología, la regulación y el clima se mueven juntos, y donde confluyen aparece la oportunidad. Un proyecto calculado una sola vez nace obsoleto; una empresa puede medir, adaptarse y capturar valor cada día."
             />
-            <div className="mt-14 grid gap-5 lg:grid-cols-3">
+            <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
               {macroForces.map((force, index) => (
                 <article className="diagram-card min-h-72 p-6" key={force.title}>
                   <p className="text-sm text-trinomio-cyan">0{index + 1}</p>

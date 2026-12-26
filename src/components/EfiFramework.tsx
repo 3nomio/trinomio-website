@@ -107,7 +107,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       ],
       index: "Índice EFI = MEV / LCOE",
       indexText:
-        "El índice compara el valor energético marginal (MEV) con el costo nivelado de la energía (LCOE). Es un diagnóstico: orienta. La decisión corresponde al valor presente neto incremental del portafolio, ajustado por riesgo.",
+        "El índice compara el valor energético marginal (MEV) con el costo nivelado de la energía (LCOE). Es un diagnóstico referencial y provisional: orienta, pero no decide. La decisión corresponde al valor presente neto incremental del portafolio, ajustado por riesgo.",
       resultLabel: "Resultado: ",
       result: "oportunidades y evidencia de valor incremental para el sistema. Ese valor todavía no es flujo de caja para la empresa, ni una aprobación de crédito.",
     },
@@ -221,7 +221,7 @@ const copy: Record<Locale, FrameworkCopy> = {
       ],
       index: "EFI index = MEV / LCOE",
       indexText:
-        "The index compares marginal energy value (MEV) with the levelized cost of energy (LCOE). It is a diagnostic: it guides. The decision rests on the risk-adjusted incremental net present value of the portfolio.",
+        "The index compares marginal energy value (MEV) with the levelized cost of energy (LCOE). It is a reference, provisional diagnostic: it guides but does not decide. The decision rests on the risk-adjusted incremental net present value of the portfolio.",
       resultLabel: "Result: ",
       result: "opportunities and evidence of incremental value for the system. That value is not yet cash flow for the enterprise, nor a credit approval.",
     },

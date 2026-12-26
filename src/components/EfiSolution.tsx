@@ -163,9 +163,17 @@ const content: Record<EfiLocale, EfiContent> = {
       },
     },
     questions: {
-      eyebrow: "Six questions EFI answers",
-      title: "The questions your board is already asking.",
+      eyebrow: "Eight questions EFI answers",
+      title: "The questions your management and your board are already asking.",
       items: [
+        {
+          title: "How much are we overpaying today, running what we already own?",
+          text: "EFI compares what your system costs to run today with what it would cost to run it as well as possible, with the same plants and the same contracts. The difference is value you can capture without investing.",
+        },
+        {
+          title: "Which limit costs us the most?",
+          text: "A congested line, a plant at its ceiling, a rigid contract, the reservoir in the dry season. EFI measures how much your cost would fall if each limit were eased, and so shows where to invest first.",
+        },
         {
           title: "Which of our plants pay for themselves, and which drain cash?",
           text: "Each plant gets two ledgers: the cash it earns and the debt it carries. Netting them shows contributors and drains.",
@@ -176,7 +184,7 @@ const content: Record<EfiLocale, EfiContent> = {
         },
         {
           title: "What do cheaper solar, batteries and electric vehicles do to what we already own?",
-          text: "They change both what a new plant costs and what your existing plants earn, hour by hour.",
+          text: "They change both what a new plant costs and what your existing plants earn, hour by hour. That is why every investment is tested against your whole system, never on its own.",
         },
         {
           title: "What happens in a dry year?",
@@ -296,13 +304,13 @@ const content: Record<EfiLocale, EfiContent> = {
         bypass: "goes straight to valuation",
         capture: "Tariffs · regulation · contracts",
         merged: ["Capturable value by plant (EFI)", "Ten-year organic growth", "Reports"],
-        caption: "Energy and finance meet in one engine, which no existing tool does.",
+        caption: "Energy and finance meet in one engine: what the optimization discovers is read directly as cash flow.",
       },
-      note: "Built in open, inspectable code. Proven solar, wind and storage models; hydro and dispatch developed by Trinomio. AI helps us build and run the engine; the judgement stays with people.",
+      note: "Built in open, inspectable code, without depending on a commercial package. It uses proven solar, wind and storage models; the hydro and dispatch modules are being developed by Trinomio and are under validation. What Trinomio brings is not the software but the ability to read what the optimization says: which limit costs most, why an asset cannot be judged on its own, and why that value shifts with prices and hydrology. AI helps us build and run the engine; the judgement stays with people.",
     },
     esg: {
       eyebrow: "ESG–Energy Finance",
-      title: "Three forces move your value. Three obligations make them visible.",
+      title: "Four forces move your value. Three obligations make them visible.",
       forcesLabel: "The forces",
       forces: [
         {
@@ -310,6 +318,10 @@ const content: Record<EfiLocale, EfiContent> = {
           text: "Cheaper solar, batteries, electric vehicles and smarter demand.",
         },
         { title: "Regulatory change", text: "New laws and new prices for grid services." },
+        {
+          title: "Geopolitical change",
+          text: "Fuel prices, supply chains and tariffs on equipment, and the cost of capital.",
+        },
         {
           title: "Physical climate risk",
           text: "Droughts and changing rainfall on a hydro-based fleet.",
@@ -489,9 +501,17 @@ const content: Record<EfiLocale, EfiContent> = {
       },
     },
     questions: {
-      eyebrow: "Seis preguntas que EFI responde",
-      title: "Las preguntas que su junta directiva ya se está haciendo.",
+      eyebrow: "Ocho preguntas que EFI responde",
+      title: "Las preguntas que su gerencia y su junta directiva ya se están haciendo.",
       items: [
+        {
+          title: "¿Cuánto estamos pagando de más hoy, operando lo que ya tenemos?",
+          text: "EFI compara lo que cuesta operar su sistema hoy con lo que costaría operarlo de la mejor forma posible, con las mismas plantas y los mismos contratos. Esa diferencia es valor que se puede capturar sin invertir.",
+        },
+        {
+          title: "¿Cuál es el límite que más nos cuesta?",
+          text: "Una línea saturada, una planta al tope, un contrato rígido, el embalse en época seca. EFI mide cuánto bajaría su costo si cada límite se aflojara, y así señala dónde conviene invertir primero.",
+        },
         {
           title: "¿Cuáles de nuestras plantas se pagan solas y cuáles consumen caja?",
           text: "Cada planta recibe dos libros: el efectivo que genera y la deuda que carga. Al netearlos aparecen las que aportan y las que drenan.",
@@ -502,7 +522,7 @@ const content: Record<EfiLocale, EfiContent> = {
         },
         {
           title: "¿Qué le hacen la solar, las baterías y los vehículos eléctricos más baratos a lo que ya tenemos?",
-          text: "Cambian tanto lo que cuesta una planta nueva como lo que ganan sus plantas existentes, hora por hora.",
+          text: "Cambian tanto lo que cuesta una planta nueva como lo que ganan sus plantas existentes, hora por hora. Por eso cada inversión se evalúa contra su sistema completo, nunca por separado.",
         },
         {
           title: "¿Qué pasa en un año seco?",
@@ -625,13 +645,13 @@ const content: Record<EfiLocale, EfiContent> = {
         bypass: "pasa directo a la valoración",
         capture: "Tarifas · regulación · contratos",
         merged: ["Valor capturable por planta (EFI)", "Crecimiento orgánico a diez años", "Reportes"],
-        caption: "La energía y las finanzas se encuentran en un solo motor, algo que ninguna herramienta existente hace.",
+        caption: "La energía y las finanzas se encuentran en un solo motor: lo que la optimización descubre se lee directamente como flujo de caja.",
       },
-      note: "Construido en código abierto e inspeccionable. Modelos probados de solar, eólica y almacenamiento; la hidroeléctrica y el despacho los desarrolló Trinomio. La inteligencia artificial nos ayuda a construir y operar el motor; el criterio sigue siendo de las personas.",
+      note: "Construido en código abierto e inspeccionable, sin depender de un programa comercial. Usa modelos probados de solar, eólica y almacenamiento; los módulos de hidroeléctrica y despacho los está desarrollando Trinomio y están en validación. Lo que aporta Trinomio no es el software, sino saber leer lo que la optimización dice: qué límite cuesta más, por qué un activo no se evalúa aislado y por qué ese valor cambia con los precios y la hidrología. La inteligencia artificial nos ayuda a construir y operar el motor; el criterio sigue siendo de las personas.",
     },
     esg: {
       eyebrow: "ESG–Energy Finance",
-      title: "Tres fuerzas mueven su valor. Tres obligaciones las hacen visibles.",
+      title: "Cuatro fuerzas mueven su valor. Tres obligaciones las hacen visibles.",
       forcesLabel: "Las fuerzas",
       forces: [
         {
@@ -639,6 +659,10 @@ const content: Record<EfiLocale, EfiContent> = {
           text: "Solar, baterías y vehículos eléctricos más baratos, y una demanda más inteligente.",
         },
         { title: "Cambio regulatorio", text: "Nuevas leyes y nuevos precios para los servicios a la red." },
+        {
+          title: "Cambio geopolítico",
+          text: "El precio de los combustibles, las cadenas de suministro y los aranceles sobre los equipos, y el costo del capital.",
+        },
         {
           title: "Riesgo climático físico",
           text: "Sequías y cambios en las lluvias sobre un parque basado en hidroelectricidad.",
@@ -960,7 +984,7 @@ function EfiSolutionBody({ t }: { t: EfiContent }) {
 
       <OrbitalDivider />
 
-      {/* 3. Six questions */}
+      {/* 3. Eight questions */}
       <section className="institutional-section scroll-mt-24 bg-trinomio-navy-deep px-5 py-24 sm:px-8 lg:py-32" id="questions">
         <div className="mx-auto max-w-7xl">
           <SectionHeading eyebrow={t.questions.eyebrow} title={t.questions.title} />
