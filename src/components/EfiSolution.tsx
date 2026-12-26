@@ -77,6 +77,11 @@ type EfiContent = {
     cards: readonly Card[];
     gap: GrowthGapLabels;
     flow: PlantsToCapitalLabels;
+    bridge: {
+      title: string;
+      items: readonly Card[];
+      closing: string;
+    };
   };
   how: {
     eyebrow: string;
@@ -269,6 +274,25 @@ const content: Record<EfiLocale, EfiContent> = {
         title: "From plants to capital",
         steps: ["Your plants and books", "EFI", "Financeable projects", "Institutional capital"],
         caption: "EFI is the bridge between your assets and the investors who can finance them.",
+      },
+      bridge: {
+        title: "The same number, read from both banks of the river.",
+        items: [
+          {
+            title: "For the utility: your lowest possible cost.",
+            text: "You buy energy, run your plants and manage your reservoir. There is one way of combining all of that which costs you the least. We show you how far above that minimum you are, what keeps you from going lower, and what it could cost you if you add a battery, a contract or a solar plant.",
+          },
+          {
+            title: "For the investor: a measured risk.",
+            text: "We present investments whose risk has been measured against water, prices and contracts, so they can be compared with any other investment: how much risk is taken for each unit of return.",
+          },
+          {
+            title: "A risk that moves can still be measured.",
+            text: "An insurer does not know which car will crash, but it knows how many crashes there will be in a year and what they will cost. We work the same way: we run your system many times (dry, normal and wet years, expensive oil, high interest rates, a reform passed or not) and deliver the expected result, the result in a bad year and the reasonable worst case. Then we keep measuring the real cash flows.",
+          },
+        ],
+        closing:
+          "What lowers the utility's cost is the same thing that gives the investor a risk it can measure. We do not promise that risk stands still: we show how it moves, we measure it while it moves, and we structure for the bad year, not the average one.",
       },
     },
     how: {
@@ -610,6 +634,25 @@ const content: Record<EfiLocale, EfiContent> = {
         title: "De las plantas al capital",
         steps: ["Sus plantas y sus libros", "EFI", "Proyectos financiables", "Capital institucional"],
         caption: "EFI es el puente entre sus activos y los inversionistas que pueden financiarlos.",
+      },
+      bridge: {
+        title: "El mismo número, leído desde las dos orillas.",
+        items: [
+          {
+            title: "Para la distribuidora: su menor costo posible.",
+            text: "Usted compra energía, opera sus plantas y maneja su embalse. Hay una forma de combinar todo eso que le cuesta lo menos posible. Le mostramos cuánto está por encima de ese mínimo, qué le impide bajar más y cuánto podría llegar a costarle si agrega una batería, un contrato o una planta solar.",
+          },
+          {
+            title: "Para el inversionista: un riesgo medido.",
+            text: "Le presentamos inversiones cuyo riesgo está medido con agua, precios y contratos, para que pueda compararlas con cualquier otra inversión: cuánto riesgo asume por cada colón de rendimiento.",
+          },
+          {
+            title: "Un riesgo que se mueve también se mide.",
+            text: "Una aseguradora no sabe qué carro va a chocar, pero sabe cuántos choques habrá en un año y cuánto costarán. Así trabajamos: corremos su sistema muchas veces (año seco, normal y lluvioso, petróleo caro, tasas altas, reforma aprobada o no) y entregamos el resultado esperado, el de un año malo y el peor caso razonable. Después seguimos midiendo los flujos reales.",
+          },
+        ],
+        closing:
+          "Lo que le baja el costo a la distribuidora es lo mismo que le da al inversionista un riesgo que puede medir. No prometemos que el riesgo sea fijo: mostramos cómo se mueve, lo medimos mientras se mueve y estructuramos para el año malo, no para el promedio.",
       },
     },
     how: {
@@ -1032,6 +1075,9 @@ function EfiSolutionBody({ t }: { t: EfiContent }) {
             <GrowthGapChart labels={t.capital.gap} />
             <PlantsToCapital labels={t.capital.flow} />
           </div>
+          <h3 className="mt-20 max-w-4xl text-3xl font-semibold leading-tight text-white">{t.capital.bridge.title}</h3>
+          <NumberedCards items={t.capital.bridge.items} />
+          <p className="mt-10 max-w-4xl text-lg leading-8 text-[#E2E6E9]/92">{t.capital.bridge.closing}</p>
         </div>
       </section>
 
