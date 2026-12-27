@@ -164,7 +164,7 @@ export const homeEs: HomeCopy = {
     eyebrow: "Quiénes somos",
     title:
       "Nacimos en el mercado de capitales. Ahora llevamos su método a los portafolios de energía.",
-    text: "Durante décadas estructuramos financiamientos con una idea central de las finanzas: el mejor portafolio no es la suma de los mejores activos, sino la combinación que da más valor para el riesgo que se acepta. Hoy aplicamos esa misma idea a plantas, embalses, baterías y contratos. Así el puente entre la energía y el capital deja de ser una metáfora.",
+    text: "Durante décadas, nuestro fundador estructuró financiamientos con una idea central de las finanzas: el mejor portafolio no es la suma de los mejores activos, sino la combinación que da más valor para el riesgo que se acepta. Hoy aplicamos esa misma idea a plantas, embalses, baterías y contratos. Así el puente entre la energía y el capital deja de ser una metáfora.",
     figure: "US$350+",
     figureText:
       "millones estructurados por nuestro fundador en el mercado de capitales costarricense, en colones y en dólares.",
@@ -207,7 +207,7 @@ export const homeEs: HomeCopy = {
   links: {
     contact: "/es/contacto",
     efi: "/es/efi",
-    about: "/es/sobre-trinomio",
+    about: "/es/quienes-somos",
     insights: "/es/insights",
   },
 };
@@ -315,7 +315,7 @@ export const homeEn: HomeCopy = {
   about: {
     eyebrow: "Who we are",
     title: "We were born in the capital markets. Now we bring their method to energy portfolios.",
-    text: "For decades we structured financing around one central idea in finance: the best portfolio is not the sum of the best assets, but the combination that gives the most value for the risk accepted. Today we apply that same idea to plants, reservoirs, batteries and contracts. That is how the bridge between energy and capital stops being a metaphor.",
+    text: "For decades, our founder structured financing around one central idea in finance: the best portfolio is not the sum of the best assets, but the combination that gives the most value for the risk accepted. Today we apply that same idea to plants, reservoirs, batteries and contracts. That is how the bridge between energy and capital stops being a metaphor.",
     figure: "US$350+",
     figureText:
       "million structured by our founder in the Costa Rican capital market, in colones and in dollars.",
@@ -335,7 +335,7 @@ export const homeEn: HomeCopy = {
       },
     ],
     motto: "Understand before you invest.",
-    cta: "Trinomio in brief",
+    cta: "Learn who we are",
   },
   insights: {
     eyebrow: "Insights",
@@ -355,7 +355,7 @@ export const homeEn: HomeCopy = {
   links: {
     contact: "/en/contact",
     efi: "/en/efi",
-    about: "/en/synthesis",
+    about: "/en/about",
     insights: "/en/insights",
   },
 };

@@ -10,7 +10,7 @@ export const spanishNav = [
 
 // Rutas existentes que salen de la navegación principal pero se conservan.
 export const spanishSecondaryLinks = [
-  { label: "Sobre Trinomio", href: "/es/sobre-trinomio" },
+  { label: "Quiénes somos", href: "/es/quienes-somos" },
   { label: "Sector energético", href: "/es/sector-energetico" },
   { label: "Glosario", href: "/es/glosario" },
   { label: "Síntesis", href: "/es/sintesis" },

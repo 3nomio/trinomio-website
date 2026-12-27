@@ -3,6 +3,7 @@ import Link from "next/link";
 
 type EnglishNavKey =
   | "home"
+  | "about"
   | "opportunity"
   | "3labs"
   | "efi"
