@@ -1,44 +1,81 @@
-import { ButtonLink } from "@/components/ButtonLink";
+import Image from "next/image";
+import Link from "next/link";
 import { LanguageGatewayDiagram } from "@/components/LanguageGatewayDiagram";
-import { Logo } from "@/components/Logo";
+import { TRINOMIO_LOGO_SRC } from "@/components/Logo";
+
+const headingClass =
+  "[font-family:var(--font-gateway-display)] text-2xl font-bold leading-[1.22] text-white lg:text-[1.875rem]";
+const eyebrowClass = "mb-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.12em]";
+const audienceClass = "mt-[1.125rem] text-[1.0625rem] leading-[1.55] text-[#BED2E9]";
+const buttonClass =
+  "inline-flex min-h-[3.25rem] items-center justify-center rounded-full border px-[1.875rem] text-base font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00C7F5]";
 
 export default function Home() {
   return (
-    <main className="relative grid min-h-svh place-items-center overflow-hidden bg-trinomio-navy-deep px-5 py-10 text-white sm:py-12">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_28%,rgba(23,215,255,0.16),transparent_30rem),radial-gradient(circle_at_70%_72%,rgba(96,157,255,0.18),transparent_32rem),linear-gradient(180deg,var(--navy),var(--navy-deep))]" />
-      <div className="orbital-field absolute left-1/2 top-1/2 size-[44rem] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-30" />
-      <div className="spiral-divider absolute inset-x-0 top-1/2 h-32 -translate-y-1/2 opacity-70" />
-      <div className="flow-line absolute left-0 right-0 top-1/2" />
+    <main className="flex min-h-svh flex-col items-center bg-[radial-gradient(circle_at_50%_30%,#0B2142_0%,#031837_62%)] px-[6%] pb-12 pt-10 [font-family:var(--font-gateway-sans)] lg:pt-14">
+      <Image
+        alt="Trinomio | ESG–Energy Finance"
+        className="h-11 w-auto"
+        height={355}
+        priority
+        src={TRINOMIO_LOGO_SRC}
+        unoptimized
+        width={1610}
+      />
 
-      <section className="relative z-10 flex w-full max-w-6xl flex-col items-center text-center">
-        <Logo
-          className="rounded-full bg-white/[0.04] p-3 ring-1 ring-white/12"
-          height={355}
-          href="/"
-          imageClassName="h-auto w-[min(82vw,18.5rem)] max-w-full sm:w-[22rem]"
-          priority
-          width={1610}
-        />
+      <LanguageGatewayDiagram />
 
-        <LanguageGatewayDiagram />
-
-        <p className="mt-7 max-w-2xl text-base font-semibold leading-7 text-white sm:text-lg">
-          Value moves. We create business models — Energy Enterprises — to capture it.
-          <span className="block text-[#E2E6E9]/86" lang="es">
-            El valor se mueve. Creamos Modelos de Negocio —Empresas Energéticas— para capturarlo.
-          </span>
-        </p>
-
-        <nav
-          aria-label="Choose language / Seleccionar idioma"
-          className="mt-8 flex flex-col gap-3 sm:flex-row"
+      <div className="mt-12 grid w-full max-w-lg lg:mt-[3.75rem] lg:max-w-[72.5rem] lg:grid-cols-2">
+        <section
+          className="flex flex-col items-start border-b border-[#14294A] pb-10 lg:border-b-0 lg:border-r lg:py-2 lg:pr-14"
+          lang="es"
         >
-          <ButtonLink href="/es">Español</ButtonLink>
-          <ButtonLink href="/en" variant="secondary">
-            English
-          </ButtonLink>
-        </nav>
-      </section>
+          <p className={`${eyebrowClass} text-[#9ECE03]`}>Español</p>
+          <h1 className={headingClass}>
+            Medimos cuánto vale cada recurso de su sistema eléctrico, y lo convertimos en
+            inversiones que el capital puede financiar.
+          </h1>
+          <p className={`${audienceClass} mb-7`}>
+            Para distribuidoras, cooperativas y el capital que las financia.
+          </p>
+          <Link
+            className={`${buttonClass} mt-auto border-transparent bg-[#9ECE03] text-[#031837]! hover:bg-[#B4E31A]`}
+            href="/es"
+          >
+            Entrar en español
+          </Link>
+        </section>
+
+        <section
+          className="flex flex-col items-start pt-10 lg:py-2 lg:pl-14"
+          lang="en"
+        >
+          <p className={`${eyebrowClass} text-[#00C7F5]`}>English</p>
+          <h2 className={headingClass}>
+            We measure what every resource in your power system is worth, and turn it into
+            investments that capital can finance.
+          </h2>
+          <p className={`${audienceClass} mb-7`}>
+            For distribution utilities, cooperatives and the capital that funds them.
+          </p>
+          <Link
+            className={`${buttonClass} mt-auto border-[#3A8BFE] text-white! hover:bg-[#3A8BFE]/20`}
+            href="/en"
+          >
+            Enter in English
+          </Link>
+        </section>
+      </div>
+
+      <p className="mt-14 text-center text-[0.9375rem] leading-6 text-[#8EA5C3] lg:mt-16">
+        <span className="block sm:inline">Antes de invertir, comprender.</span>{" "}
+        <span aria-hidden="true" className="hidden text-[#3A5478] sm:inline">
+          ·
+        </span>{" "}
+        <span className="block sm:inline" lang="en">
+          Understand before you invest.
+        </span>
+      </p>
     </main>
   );
 }
