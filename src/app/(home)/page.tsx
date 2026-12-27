@@ -4,7 +4,7 @@ import { LanguageGatewayDiagram } from "@/components/LanguageGatewayDiagram";
 import { TRINOMIO_LOGO_SRC } from "@/components/Logo";
 
 const headingClass =
-  "[font-family:var(--font-gateway-display)] text-2xl font-bold leading-[1.22] text-white lg:text-[1.875rem]";
+  "[font-family:var(--font-brand-display)] text-2xl font-bold leading-[1.22] text-white lg:text-[1.875rem]";
 const eyebrowClass = "mb-3.5 text-[0.8125rem] font-semibold uppercase tracking-[0.12em]";
 const audienceClass = "mt-[1.125rem] text-[1.0625rem] leading-[1.55] text-[#BED2E9]";
 const buttonClass =
@@ -14,7 +14,7 @@ const shortcutClass =
 
 export default function Home() {
   return (
-    <main className="flex min-h-svh flex-col items-center bg-[radial-gradient(circle_at_50%_30%,#0B2142_0%,#031837_62%)] px-[6%] pb-12 pt-10 [font-family:var(--font-gateway-sans)] lg:pt-14">
+    <main className="flex min-h-svh flex-col items-center bg-[radial-gradient(circle_at_50%_30%,#0B2142_0%,#031837_62%)] px-[6%] pb-12 pt-10 [font-family:var(--font-brand-sans)] lg:pt-14">
       <Image
         alt="Trinomio | ESG–Energy Finance"
         className="h-11 w-auto"

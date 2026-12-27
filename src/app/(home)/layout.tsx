@@ -1,22 +1,6 @@
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { brandFonts } from "../fonts";
 import "../globals.css";
-
-const gatewaySans = localFont({
-  src: [
-    { path: "../fonts/ibm-plex-sans-latin-400-normal.woff2", weight: "400" },
-    { path: "../fonts/ibm-plex-sans-latin-600-normal.woff2", weight: "600" },
-  ],
-  variable: "--font-gateway-sans",
-  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
-});
-
-const gatewayDisplay = localFont({
-  src: "../fonts/montserrat-latin-700-normal.woff2",
-  weight: "700",
-  variable: "--font-gateway-display",
-  fallback: ["Helvetica Neue", "Arial", "sans-serif"],
-});
 
 export const metadata: Metadata = {
   title: "Trinomio | ESG–Energy Finance",
@@ -30,7 +14,7 @@ export default function HomeRootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html className={`${gatewaySans.variable} ${gatewayDisplay.variable}`} lang="es">
+    <html className={brandFonts} lang="es">
       <body>{children}</body>
     </html>
   );
