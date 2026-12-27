@@ -9,6 +9,8 @@ const eyebrowClass = "mb-3.5 text-[0.8125rem] font-semibold uppercase tracking-[
 const audienceClass = "mt-[1.125rem] text-[1.0625rem] leading-[1.55] text-[#BED2E9]";
 const buttonClass =
   "inline-flex min-h-[3.25rem] items-center justify-center rounded-full border px-[1.875rem] text-base font-semibold transition duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00C7F5]";
+const shortcutClass =
+  "inline-flex min-h-11 items-center px-4 underline-offset-4 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#00C7F5]";
 
 export default function Home() {
   return (
@@ -22,6 +24,21 @@ export default function Home() {
         unoptimized
         width={1610}
       />
+
+      <nav
+        aria-label="Seleccionar idioma / Choose language"
+        className="mt-4 flex items-center text-[0.9375rem] font-semibold lg:hidden"
+      >
+        <Link className={`${shortcutClass} text-[#9ECE03]!`} href="/es">
+          Español
+        </Link>
+        <span aria-hidden="true" className="text-[#8EA5C3]">
+          ·
+        </span>
+        <Link className={`${shortcutClass} text-[#00C7F5]!`} href="/en" lang="en">
+          English
+        </Link>
+      </nav>
 
       <LanguageGatewayDiagram />
 

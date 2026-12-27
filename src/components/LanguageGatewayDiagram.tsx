@@ -50,7 +50,7 @@ function archY(x: number, center: number, half: number, base: number, rise: numb
 
 export function LanguageGatewayDiagram() {
   return (
-    <figure className="mt-10 w-full max-w-lg lg:mt-14 lg:max-w-[72.5rem]">
+    <figure className="mt-6 w-full max-w-lg lg:mt-14 lg:max-w-[72.5rem]">
       <p className="text-center text-[1.0625rem] font-bold leading-7 text-white [font-family:var(--font-gateway-display)]">
         Un mismo número, dos orillas{" "}
         <span
