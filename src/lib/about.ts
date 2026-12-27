@@ -29,6 +29,12 @@ export type AboutCopy = {
   };
   work: { eyebrow: string; title: string; text: string };
   capabilities: { eyebrow: string; title: string; items: HomeCopy["about"]["capabilities"] };
+  philosophy: {
+    eyebrow: string;
+    title: string;
+    principles: readonly { title: string; text: string }[];
+    quote: string;
+  };
   closing: { motto: string; cta: string; href: string };
 };
 
@@ -108,6 +114,26 @@ export const aboutEs: AboutCopy = {
     title: "Lo que nos permite hacerlo, una y otra vez.",
     items: homeEs.about.capabilities,
   },
+  philosophy: {
+    eyebrow: "Nuestra filosofía",
+    title: "La convicción de transformar la incertidumbre en oportunidades",
+    principles: [
+      {
+        title: "Visión",
+        text: "Reconocer nuevas posibilidades incluso cuando los resultados todavía no son evidentes.",
+      },
+      {
+        title: "Convicción",
+        text: "Sostener un propósito fundamentado frente a la incertidumbre.",
+      },
+      {
+        title: "Perseverancia",
+        text: "Transformar esa visión en realidad mediante conocimiento, disciplina y acción.",
+      },
+    ],
+    quote:
+      "«La incertidumbre pone a prueba nuestras convicciones; la perseverancia transforma nuestra visión en realidad».",
+  },
   closing: { motto: "Antes de invertir, comprender.", cta: "Conversemos", href: "/es/contacto" },
 };
 
@@ -186,6 +212,26 @@ export const aboutEn: AboutCopy = {
     eyebrow: "Three capabilities",
     title: "What lets us do it, time and again.",
     items: homeEn.about.capabilities,
+  },
+  philosophy: {
+    eyebrow: "Our philosophy",
+    title: "The conviction to turn uncertainty into opportunity",
+    principles: [
+      {
+        title: "Vision",
+        text: "Recognizing new possibilities even when the results are not yet evident.",
+      },
+      {
+        title: "Conviction",
+        text: "Holding a well-founded purpose in the face of uncertainty.",
+      },
+      {
+        title: "Perseverance",
+        text: "Turning that vision into reality through knowledge, discipline and action.",
+      },
+    ],
+    quote:
+      "“Uncertainty tests our convictions; perseverance turns our vision into reality.”",
   },
   closing: { motto: "Understand before you invest.", cta: "Let's talk", href: "/en/contact" },
 };

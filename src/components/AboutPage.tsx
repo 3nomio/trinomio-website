@@ -22,7 +22,7 @@ const capabilityAccents = [
 ] as const;
 
 export function AboutPage({ copy }: { copy: AboutCopy }) {
-  const { capabilities, closing, founder, hero, line, structuring, work } = copy;
+  const { capabilities, closing, founder, hero, line, philosophy, structuring, work } = copy;
 
   return (
     <main
@@ -162,6 +162,26 @@ export function AboutPage({ copy }: { copy: AboutCopy }) {
               );
             })}
           </ol>
+        </div>
+      </section>
+
+      <section className={`${section} bg-[#EDF1F7]`}>
+        <div className={container}>
+          <Eyebrow>{philosophy.eyebrow}</Eyebrow>
+          <h2 className={`${h2} max-w-[56rem] text-[#031837]`}>{philosophy.title}</h2>
+          <dl className="mt-10 grid gap-8 border-t border-[#C7D1DE] pt-8 lg:grid-cols-3">
+            {philosophy.principles.map((principle) => (
+              <div key={principle.title}>
+                <dt className={`${display} text-[1.3125rem] text-[#031837]`}>{principle.title}</dt>
+                <dd className="mt-2.5 text-base leading-[1.55]">{principle.text}</dd>
+              </div>
+            ))}
+          </dl>
+          <p
+            className={`${display} mt-10 max-w-[54rem] border-l-4 border-[#9ECE03] pl-6 text-xl leading-[1.4] text-[#031837] lg:text-2xl`}
+          >
+            {philosophy.quote}
+          </p>
         </div>
       </section>
 
