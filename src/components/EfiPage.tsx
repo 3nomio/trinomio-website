@@ -232,13 +232,23 @@ export function EfiPage({ copy }: { copy: EfiCopy }) {
         <div className={container}>
           <Eyebrow>{board.eyebrow}</Eyebrow>
           <h2 className={title}>{board.title}</h2>
-          <ul className="mt-8 grid gap-x-8 lg:mt-10 lg:grid-cols-2">
-            {board.questions.map((question) => (
-              <li
-                className="border-b border-[#DBE2EC] py-[1.125rem] text-[1.0625rem] font-semibold leading-[1.45] text-[#031837]"
-                key={question}
-              >
-                {question}
+          <ul className="mt-8 grid items-start gap-x-8 lg:mt-10 lg:grid-cols-2">
+            {board.questions.map((item) => (
+              <li className="border-b border-[#DBE2EC]" key={item.question}>
+                <details className="group">
+                  <summary
+                    className={`flex cursor-pointer list-none items-start justify-between gap-4 py-[1.125rem] text-[1.0625rem] font-semibold leading-[1.45] text-[#031837] hover:text-[#005DCC] [&::-webkit-details-marker]:hidden ${focus}`}
+                  >
+                    {item.question}
+                    <span
+                      aria-hidden="true"
+                      className="shrink-0 text-2xl leading-6 text-[#005DCC] transition-transform duration-200 group-open:rotate-45"
+                    >
+                      +
+                    </span>
+                  </summary>
+                  <p className="pb-5 pr-9 pt-1 text-base leading-[1.6]">{item.answer}</p>
+                </details>
               </li>
             ))}
           </ul>
@@ -264,6 +274,15 @@ export function EfiPage({ copy }: { copy: EfiCopy }) {
           </ol>
           <p className="mt-5 max-w-[54rem] text-sm leading-[1.55] text-[#8EA5C3]">
             {after.disclaimer}
+          </p>
+          <p className="mt-6 text-base leading-[1.55] text-[#DCE7F4]">
+            {after.article.text}{" "}
+            <Link
+              className={`font-semibold text-[#9ECE03]! underline! underline-offset-4 hover:text-white! ${focus}`}
+              href={after.article.href}
+            >
+              {after.article.label}
+            </Link>
           </p>
           <h3 className={`${label} mt-12 text-[#8EA5C3]`}>{after.cycleLabel}</h3>
           <ol className="mt-4 flex flex-wrap gap-2.5">

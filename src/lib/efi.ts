@@ -39,12 +39,17 @@ export type EfiCopy = {
     insurer: { label: string; text: string; results: readonly string[]; closing: string };
   };
   flexibility: { eyebrow: string; title: string; text: string; steps: readonly string[] };
-  board: { eyebrow: string; title: string; questions: readonly string[] };
+  board: {
+    eyebrow: string;
+    title: string;
+    questions: readonly { question: string; answer: string }[];
+  };
   after: {
     eyebrow: string;
     title: string;
     steps: readonly [Step, Step, Step];
     disclaimer: string;
+    article: { text: string; label: string; href: string };
     cycleLabel: string;
     cycle: readonly string[];
     closing: string;
@@ -146,14 +151,38 @@ export const efiEs: EfiCopy = {
     eyebrow: "Pregunta 5",
     title: "Ocho preguntas que la gerencia debería traer respondidas a la junta.",
     questions: [
-      "¿Cuánto estamos pagando de más hoy, operando lo que ya tenemos?",
-      "¿Cuál es el límite que más nos cuesta?",
-      "¿Cuáles de nuestras plantas se pagan solas y cuáles consumen caja?",
-      "¿Cuánto podemos crecer sin contraer deuda nueva?",
-      "¿Qué le hacen la solar, las baterías y los vehículos eléctricos a lo que ya tenemos?",
-      "¿Qué pasa en un año seco?",
-      "¿Qué puede ganar el almacenamiento ahora que los servicios a la red se están tarifando?",
-      "¿Cómo cambian nuestra posición los proyectos de ley en discusión?",
+      {
+        question: "¿Cuánto estamos pagando de más hoy, operando lo que ya tenemos?",
+        answer: "EFI compara lo que cuesta operar su sistema hoy con lo que costaría operarlo de la mejor forma posible, con las mismas plantas y los mismos contratos. Esa diferencia es valor que se puede capturar sin invertir.",
+      },
+      {
+        question: "¿Cuál es el límite que más nos cuesta?",
+        answer: "Una línea saturada, una planta al tope, un contrato rígido, el embalse en época seca. EFI mide cuánto bajaría su costo si cada límite se aflojara, y así señala dónde conviene invertir primero.",
+      },
+      {
+        question: "¿Cuáles de nuestras plantas se pagan solas y cuáles consumen caja?",
+        answer: "Cada planta recibe dos libros: el efectivo que genera y la deuda que carga. Al netearlos aparecen las que aportan y las que drenan.",
+      },
+      {
+        question: "¿Cuánto podemos crecer sin contraer deuda nueva?",
+        answer: "EFI proyecta diez años del efectivo que queda para invertir después del financiamiento.",
+      },
+      {
+        question: "¿Qué le hacen la solar, las baterías y los vehículos eléctricos a lo que ya tenemos?",
+        answer: "Cambian tanto lo que cuesta una planta nueva como lo que ganan sus plantas existentes, hora por hora. Por eso cada inversión se evalúa contra su sistema completo, nunca por separado.",
+      },
+      {
+        question: "¿Qué pasa en un año seco?",
+        answer: "Cuando su generación hidroeléctrica produce menos, la tarifa de generación que usted paga tiende a subir. EFI evalúa ambas cosas juntas.",
+      },
+      {
+        question: "¿Qué puede ganar el almacenamiento ahora que los servicios a la red se están tarifando?",
+        answer: "EFI valora la reserva y la flexibilidad bajo las nuevas reglas, con las tarifas todavía en revisión.",
+      },
+      {
+        question: "¿Cómo cambian nuestra posición los proyectos de ley en discusión?",
+        answer: "EFI corre su empresa bajo la ley vigente y bajo cada proyecto que está en la Asamblea Legislativa.",
+      },
     ],
   },
   after: {
@@ -178,6 +207,11 @@ export const efiEs: EfiCopy = {
     ],
     disclaimer:
       "EFI no garantiza la aprobación de un financiamiento, una reducción del costo de capital ni el acceso al capital: prepara los activos para que los financiadores puedan evaluarlos.",
+    article: {
+      text: "¿Por qué un buen proyecto no siempre llega al capital?",
+      label: "Lea «Elegible no es financiable»",
+      href: "/es/insights/elegible-no-es-financiable",
+    },
     cycleLabel: "Cómo trabajamos con cada distribuidora",
     cycle: [
       "Mapa de escenarios",
@@ -284,14 +318,38 @@ export const efiEn: EfiCopy = {
     eyebrow: "Question 5",
     title: "Eight questions management should bring to the board already answered.",
     questions: [
-      "How much are we overpaying today, running what we already own?",
-      "Which limit costs us the most?",
-      "Which of our plants pay for themselves, and which consume cash?",
-      "How much can we grow without taking on new debt?",
-      "What do solar, batteries and electric vehicles do to what we already own?",
-      "What happens in a dry year?",
-      "What can storage earn now that grid services are being priced?",
-      "How do the bills under discussion change our position?",
+      {
+        question: "How much are we overpaying today, running what we already own?",
+        answer: "EFI compares what your system costs to run today with what it would cost to run it as well as possible, with the same plants and the same contracts. The difference is value you can capture without investing.",
+      },
+      {
+        question: "Which limit costs us the most?",
+        answer: "A congested line, a plant at its ceiling, a rigid contract, the reservoir in the dry season. EFI measures how much your cost would fall if each limit were eased, and so shows where to invest first.",
+      },
+      {
+        question: "Which of our plants pay for themselves, and which consume cash?",
+        answer: "Each plant gets two ledgers: the cash it earns and the debt it carries. Netting them shows contributors and drains.",
+      },
+      {
+        question: "How much can we grow without taking on new debt?",
+        answer: "EFI projects ten years of cash left for investment after financing.",
+      },
+      {
+        question: "What do solar, batteries and electric vehicles do to what we already own?",
+        answer: "They change both what a new plant costs and what your existing plants earn, hour by hour. That is why every investment is tested against your whole system, never on its own.",
+      },
+      {
+        question: "What happens in a dry year?",
+        answer: "When your hydro produces least, the generation tariff you pay tends to rise. EFI tests both together.",
+      },
+      {
+        question: "What can storage earn now that grid services are being priced?",
+        answer: "EFI values reserve and flexibility under the new rules, with tariffs still under review.",
+      },
+      {
+        question: "How do the bills under discussion change our position?",
+        answer: "EFI runs your company under today's law and under each bill before the Assembly.",
+      },
     ],
   },
   after: {
@@ -316,6 +374,11 @@ export const efiEn: EfiCopy = {
     ],
     disclaimer:
       "EFI does not guarantee a financing approval, a lower cost of capital or access to capital: it prepares assets so that financiers can evaluate them.",
+    article: {
+      text: "Why does a good project not always reach capital?",
+      label: "Read “Eligible Is Not Bankable”",
+      href: "/en/insights/eligible-is-not-bankable",
+    },
     cycleLabel: "How we work with each utility",
     cycle: [
       "Scenario map",
