@@ -147,15 +147,12 @@ export function EfiPage({ copy }: { copy: EfiCopy }) {
             </div>
           </div>
           <div
-            className={`${lightCard} mt-5 grid gap-x-7 gap-y-4 p-7 lg:grid-cols-[auto_1fr] lg:items-center lg:px-8`}
+            className={`${lightCard} mt-5 grid gap-x-10 gap-y-3 p-7 lg:grid-cols-2 lg:items-center lg:p-8`}
           >
-            <p className={`${display} text-[2.5rem] leading-none text-[#005DCC] lg:text-[2.75rem]`}>
-              {time.example.figure}
-            </p>
-            <p className="max-w-[52rem] text-base leading-[1.55]">
-              <strong className="font-semibold text-[#031837]">{time.example.strong}</strong>{" "}
-              {time.example.text} <span className="text-[#5A6A84]">{time.example.tag}</span>
-            </p>
+            <h3 className={`${display} text-[1.3125rem] leading-[1.3] text-[#005DCC]`}>
+              {time.contract.title}
+            </h3>
+            <p className="text-base leading-[1.55]">{time.contract.text}</p>
           </div>
         </div>
       </section>

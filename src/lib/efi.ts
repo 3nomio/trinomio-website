@@ -28,7 +28,7 @@ export type EfiCopy = {
       description: string;
       text: string;
     };
-    example: { figure: string; strong: string; text: string; tag: string };
+    contract: { title: string; text: string };
   };
   scenarios: {
     eyebrow: string;
@@ -104,11 +104,9 @@ export const efiEs: EfiCopy = {
         "Ilustrativo: el nivel del embalse de julio a junio. Baja durante la temporada seca, de diciembre a abril, y se recupera con las lluvias.",
       text: "El agua del embalse, la energía de una batería y un contrato con mínimos de compra tienen valor a lo largo del tiempo.",
     },
-    example: {
-      figure: "US$19.000",
-      strong: "por día",
-      text: "encarece la operación un contrato que obliga a consumir casi el doble de lo que el sistema necesita. Medir ese costo convierte una renegociación en aritmética.",
-      tag: "Ejemplo de manual, sin datos de clientes.",
+    contract: {
+      title: "Un contrato rígido también tiene un costo, y ese costo se puede medir.",
+      text: "Cuando un contrato obliga a comprar más de lo que el sistema necesita, encarece la operación de todo el portafolio. Medir ese costo convierte una renegociación en aritmética.",
     },
   },
   scenarios: {
@@ -245,11 +243,9 @@ export const efiEn: EfiCopy = {
         "Illustrative: the reservoir level from July to June. It falls during Costa Rica's dry season, December to April, and recovers with the rains.",
       text: "The water in the reservoir, the energy in a battery and a contract with minimum purchases all have value over time.",
     },
-    example: {
-      figure: "US$19,000",
-      strong: "per day",
-      text: "is what a contract adds to operating cost when it requires consuming almost twice what the system needs. Measuring that cost turns a renegotiation into arithmetic.",
-      tag: "Textbook example, no client data.",
+    contract: {
+      title: "A rigid contract has a cost too, and that cost can be measured.",
+      text: "When a contract requires buying more than the system needs, it raises the operating cost of the whole portfolio. Measuring that cost turns a renegotiation into arithmetic.",
     },
   },
   scenarios: {
