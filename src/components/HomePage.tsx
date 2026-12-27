@@ -161,7 +161,7 @@ export function HomePage({ copy, insights, locale }: HomePageProps) {
         </div>
       </section>
 
-      <section className={section}>
+      <section className={`${section} lg:scroll-mt-5`} id="puente">
         <div className={container}>
           <Eyebrow>{bridge.eyebrow}</Eyebrow>
           <h2 className={`${h2} max-w-[56rem] text-[#031837]`}>{bridge.title}</h2>

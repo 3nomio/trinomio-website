@@ -153,9 +153,9 @@ function getEnglishRelatedFrameworks(): readonly ContextualLink[] {
   // For English articles point toward contact and opportunity pages
   return [
     {
-      label: "Explore the transition",
-      href: "/en/costa-rica-opportunity",
-      meta: "Why the economy is changing, with Costa Rica as the application environment",
+      label: "The question has changed",
+      href: "/en",
+      meta: "From separate assets to a portfolio managed over time",
     },
     {
       label: "Reach out to Trinomio",

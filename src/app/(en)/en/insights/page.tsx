@@ -123,9 +123,9 @@ export default function EnglishInsightsPage() {
             <div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
               <Link
                 className="inline-flex items-center justify-center border border-trinomio-cyan/40 bg-trinomio-cyan/10 px-5 py-3 text-sm font-semibold text-white transition hover:-translate-y-0.5 hover:border-trinomio-cyan hover:bg-trinomio-cyan/16"
-                href="/en/costa-rica-opportunity"
+                href="/en"
               >
-                Explore the transition -&gt;
+                See what we measure -&gt;
               </Link>
               <Link
                 className="inline-flex items-center justify-center border border-white/12 bg-white/[0.04] px-5 py-3 text-sm font-semibold text-[#E2E6E9] transition hover:-translate-y-0.5 hover:border-trinomio-green/55 hover:text-trinomio-green"

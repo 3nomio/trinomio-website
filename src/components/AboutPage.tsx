@@ -129,7 +129,7 @@ export function AboutPage({ copy }: { copy: AboutCopy }) {
         </div>
       </section>
 
-      <section className="px-[6%] pt-16 lg:pt-24">
+      <section className="px-[6%] pt-16 lg:scroll-mt-5 lg:pt-24" id="trabajo-en-curso">
         <div className={`${container} ${lightCard} border-l-4 border-[#9ECE03] p-7 lg:p-10`}>
           <Eyebrow>{work.eyebrow}</Eyebrow>
           <h2 className={`${display} text-[1.5rem] leading-[1.25] text-[#031837] lg:text-[1.75rem]`}>

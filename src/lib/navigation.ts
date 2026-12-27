@@ -1,19 +1,15 @@
 export const spanishNav = [
   { label: "Inicio", href: "/es" },
-  { label: "Transición", href: "/es/transicion" },
-  { label: "3Labs", href: "/es/3labs" },
   { label: "EFI", href: "/es/efi" },
-  { label: "Empresas", href: "/es/energia-empresa-capital" },
+  { label: "Quiénes somos", href: "/es/quienes-somos" },
   { label: "Insights", href: "/es/insights" },
   { label: "Contacto", href: "/es/contacto" },
 ] as const;
 
-// Rutas existentes que salen de la navegación principal pero se conservan.
+// Pie de página. Las páginas retiradas se redirigen en next.config.ts.
 export const spanishSecondaryLinks = [
-  { label: "Quiénes somos", href: "/es/quienes-somos" },
-  { label: "Sector energético", href: "/es/sector-energetico" },
   { label: "Glosario", href: "/es/glosario" },
-  { label: "Síntesis", href: "/es/sintesis" },
+  { label: "Contacto", href: "/es/contacto" },
 ] as const;
 
 export type ContextualLink = {
@@ -24,14 +20,14 @@ export type ContextualLink = {
 
 export const primaryLoopLinks = [
   {
-    label: "Explorar la transición",
-    href: "/es/transicion",
-    meta: "Régimen, señales y repricing",
+    label: "La pregunta cambió",
+    href: "/es",
+    meta: "De activos sueltos a un portafolio en el tiempo",
   },
   {
-    label: "Estructurar oportunidad energética",
-    href: "/es/energia-empresa-capital#empresa",
-    meta: "De greenfield a activo bancable",
+    label: "Conocer quiénes somos",
+    href: "/es/quienes-somos",
+    meta: "Del portafolio de energía al mercado de capitales",
   },
   {
     label: "Explorar EFI",
@@ -39,9 +35,9 @@ export const primaryLoopLinks = [
     meta: "Demostrar y estructurar el valor energético",
   },
   {
-    label: "Ver ejecución SANSES",
-    href: "/es/energia-empresa-capital#sanses-ee",
-    meta: "EE#1 como prueba institucional",
+    label: "Ver el trabajo en curso",
+    href: "/es/quienes-somos#trabajo-en-curso",
+    meta: "SANSES: contrato firmado con Coopesantos",
   },
   {
     label: "Leer Insight relacionado",
@@ -64,9 +60,9 @@ export const frameworkLinks = {
   transition: [
     primaryLoopLinks[1],
     {
-      label: "Ver arquitectura EE",
-      href: "/es/energia-empresa-capital#arquitectura-ee",
-      meta: "Project Finance, EE, HoldCo y SPVs",
+      label: "Ver el puente al capital",
+      href: "/es#puente",
+      meta: "Del diagnóstico a la estructuración",
     },
     {
       label: "Leer resiliencia estructural",
@@ -77,9 +73,9 @@ export const frameworkLinks = {
   doctrine: [
     primaryLoopLinks[0],
     {
-      label: "Ver arquitectura EE",
-      href: "/es/energia-empresa-capital#arquitectura-ee",
-      meta: "Mapa de empresa, activos y capital",
+      label: "Ver el puente al capital",
+      href: "/es#puente",
+      meta: "Del diagnóstico a la estructuración",
     },
     {
       label: "De Project Finance a FICR",
@@ -104,7 +100,7 @@ export const frameworkLinks = {
     primaryLoopLinks[3],
     {
       label: "De Project Finance a FICR",
-      href: "/es/energia-empresa-capital#capa-capital",
+      href: "/es/insights/underwriting-activos-distribuidos",
       meta: "De EE a capital-market intermediation",
     },
     {
@@ -119,7 +115,7 @@ export const audienceLoops = [
   {
     match: "Propietarios de tierra",
     label: "Estructurar tierra energética",
-    href: "/es/contacto#propietarios-de-tierra",
+    href: "/es/contacto",
   },
   {
     match: "Instituciones Financieras",
@@ -129,22 +125,22 @@ export const audienceLoops = [
   {
     match: "Entidades Distribuidoras",
     label: "Ver la tesis para distribuidoras",
-    href: "/es/sector-energetico",
+    href: "/es/efi",
   },
   {
     match: "Utilities y operadores energéticos",
     label: "Ver la tesis para el sector",
-    href: "/es/sector-energetico",
+    href: "/es/efi",
   },
   {
     match: "Generadores privados",
-    label: "Ver arquitectura EE",
-    href: "/es/energia-empresa-capital#arquitectura-ee",
+    label: "Ver el puente al capital",
+    href: "/es#puente",
   },
   {
     match: "Grandes consumidores energéticos",
-    label: "Ver el método 3Labs",
-    href: "/es/3labs",
+    label: "Ver cómo trabajamos",
+    href: "/es/efi",
   },
 ] as const;
 
